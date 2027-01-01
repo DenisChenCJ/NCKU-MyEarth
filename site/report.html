@@ -5,29 +5,216 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<title>我的地球：ESG 報告書</title>
-<meta name="description" content="地球和各國的 ESG 報告書正在搬過來，結論會跟著每週的新資料自動改寫。">
+<title>ESG 報告書｜我的地球</title>
+<meta name="description" content="整個地球和 24 個國家的 ESG 報告書：和 2015 年比，17 項目標哪些變好、哪些變差、接下來最該改什麼。結論每週跟著新資料自動改寫。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="preload" href="data/home.json" as="fetch" crossorigin>
+<link rel="preload" href="data/report.json" as="fetch" crossorigin>
+<style>
+.pg{background:#BFE7F7;overflow:clip}.in{max-width:1240px;margin:0 auto;box-sizing:border-box}
+main{padding:0 32px 44px}main h1,main h2,main h3{font-weight:400}
+.so{display:none}
+/* 封面 */
+.cv{display:grid;grid-template-columns:minmax(0,1fr) min(44%,500px);gap:0 44px;padding-top:26px;align-items:center}
+.cv>*{min-width:0}.ct1{align-self:end}.ct2{align-self:start}.cg{grid-column:2;grid-row:1/3}
+.kk{margin:0;font-size:21px;line-height:1.4}.cv h1{margin:6px 0 0;font-size:50px;line-height:1.26}.cv h1 span{display:block}
+.sm{margin:14px 0 0;font-size:20px;line-height:1.65}.sm2{margin:8px 0 0;font-size:16px;line-height:1.65;color:#33506A}
+.bs{display:grid;grid-template-columns:1.1fr 1.25fr 1fr;gap:9px;margin-top:18px}.bs>a{display:flex;flex-direction:column;gap:7px;padding:10px 12px 11px;border:3px solid #17344C;border-radius:20px;line-height:1.25}.bs>a:hover{filter:brightness(.97);color:#17344C}
+.bh{position:relative;display:flex;flex-direction:column;padding-left:41px;font-size:18px}.bh .lt{position:absolute;left:0;top:50%;margin-top:-16px}.lt{flex:none;display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:10px;font-size:20px;line-height:1}
+.bm{display:flex;flex-wrap:wrap;gap:4px 7px}.bm span{display:flex;flex-direction:column;align-items:center;min-width:20px;font-size:13px;line-height:1.35}
+.ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ac .tc,.pdf{display:flex;align-items:center;min-height:46px;box-sizing:border-box;padding:0 15px;border:2px solid #17344C;border-radius:23px;background:#FFFFFF;color:#17344C;font-family:inherit;font-size:16px;line-height:1.2}.pdf{flex:none;border-width:3px;background:#FFD34D}.kr{display:flex;align-items:center;gap:10px 20px}.ac .tc:hover{background:#FFF3C9}
+.cg{text-align:center}.gl{position:relative;aspect-ratio:860/760}.gc{margin:2px 0 0;font-size:17px;line-height:1.45}.gc b{display:block;font-size:42px;line-height:1.1;font-weight:400}
+/* 每一段 */
+.bx{margin-top:30px;padding:26px 30px 28px;border:3px solid #17344C;border-radius:28px;background:#FFFFFF}.bx h2,.sh h2{margin:0;font-size:31px;line-height:1.3}.le{margin:7px 0 0;font-size:17px;line-height:1.6;color:#33506A}
+.ln{display:inline-block;padding:9px 0;font-size:16px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:8px 40px;margin-top:20px;padding-top:20px;border-top:2px solid #D5DEE5}
+.th{display:flex;align-items:center;gap:10px;margin:0;font-size:23px;line-height:1.3}.no{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#17344C;color:#FFFFFF;font-size:18px}
+.tt{margin:9px 0 0;font-size:19px;line-height:1.55}.tw{margin:3px 0 0;font-size:16px;line-height:1.55;color:#B4470F}
+.nm3{display:flex;flex-wrap:wrap;gap:8px 30px;margin:12px 0 0}.nm3 div{display:flex;flex-direction:column}.nm3 dt{font-size:15px;line-height:1.4;color:#33506A}.nm3 dd{margin:0;font-size:25px;line-height:1.3}
+.dc{margin:0;font-size:17px;line-height:1.45}.dr{margin-top:11px}.dt2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:17px;line-height:1.35}.dt2 small{font-size:14px;color:#33506A}
+.dl{position:relative;height:24px;margin-top:3px;border-radius:12px;background:#EEF4F8}.dl i{position:absolute;box-sizing:border-box}.dl .d0{top:10px;height:4px;background:#17344C}.dl .d1,.dl .d2{top:2px;width:20px;height:20px;margin-left:-10px;border:3px solid #17344C;border-radius:50%;background:#FFFFFF}.dl .dm{top:-3px;bottom:-3px;border-left:2px dashed #17344C}
+.lg{display:flex;flex-wrap:wrap;gap:3px 18px;margin-top:11px;font-size:15px;line-height:1.45}.lg span{display:flex;align-items:center;gap:7px}.lg i{flex:none;box-sizing:border-box;width:16px;height:16px;border:3px solid #17344C;border-radius:50%;background:#FFFFFF}.lg .f{background:#17344C}.lg .v{width:0;height:18px;border:0;border-left:2px dashed #17344C;border-radius:0}.lg .p1,.lg .p2{width:26px;height:14px;border:0;border-radius:7px;background:#1F7656}.lg .p2{background:#9BD3B4}.lg .p3{width:4px;height:18px;border:0;border-radius:2px;background:#17344C}
+.ft2.fx{margin:10px auto 0}.fx{margin:9px 0 0;font-size:15px;line-height:1.55;color:#33506A}
+.go2{display:grid;grid-template-columns:330px minmax(0,1fr) 104px;gap:3px 20px;align-items:center;margin-top:14px}.go2 .gn{display:flex;align-items:center;gap:9px;font-size:18px;line-height:1.35}.go2 .gn svg{flex:none}.go2 .gv{grid-column:2;font-size:15px;line-height:1.4;color:#33506A}.go2 .gr{font-size:19px;line-height:1.3}
+.pb{position:relative;height:20px;border-radius:10px;background:#E1E9EF}.pb i{position:absolute;left:0;top:0;height:20px;border-radius:10px;background:#9BD3B4}.pb .p{background:#1F7656}.pb::after{content:"";position:absolute;right:-2px;top:-5px;bottom:-5px;width:4px;border-radius:2px;background:#17344C}
+/* 17 項 */
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:36px}.sh .lt{width:48px;height:48px;border:3px solid #17344C;border-radius:15px;font-size:29px;box-sizing:border-box}.sh span:last-child{font-size:18px}
+.tb{margin-top:12px;border:3px solid #17344C;border-radius:24px;background:#FFFFFF;overflow:hidden}.rw{display:grid;grid-template-columns:122px minmax(0,1fr) 164px 96px 112px 122px 92px;gap:0 14px;align-items:center;padding:9px 20px;border-top:1px solid #C9D5DE;font-size:17px;line-height:1.45}.rw.hh{border-top:0;border-bottom:2px solid #17344C;padding:10px 20px;font-size:15px}
+.r1{display:flex;align-items:center;gap:8px;white-space:nowrap}.r1 svg{flex:none}.r3 svg{display:block;width:100%;height:auto}.r4,.r5,.r6{text-align:right}.rw small{display:block;font-size:14px;line-height:1.4;color:#33506A}.r5 b{font-weight:400;font-size:20px;line-height:1.3}.r7{display:flex;align-items:center;gap:7px;white-space:nowrap}.r7 svg{flex:none}.r6{font-size:15px}
+.mo{display:none!important}.wide{grid-column:2/7}.rn{padding:12px 20px 13px;border-top:1px solid #C9D5DE;font-size:16px;line-height:1.55;color:#33506A}
+/* 24 國 */
+.ls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin-top:16px}.ls button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 9px;border:3px solid #17344C;border-radius:18px;background:#FFFFFF;color:#17344C;font-family:inherit;font-size:17px;line-height:1.3}.ls button:hover{background:#FFF8DC}.l3{display:flex;gap:7px}.l3 span{display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.3}
+/* 都像某一國 */
+.hh2{position:relative;margin-top:16px;padding-top:26px}.hr2{display:grid;grid-template-columns:118px minmax(0,1fr) 84px;gap:0 16px;align-items:center;min-height:42px;padding:0 12px;border-radius:14px;font-size:18px;line-height:1.3}.hr2>b{font-weight:400;font-size:20px;text-align:right}
+.tk2{position:relative;height:22px}.tk2 i{position:absolute;box-sizing:border-box}.tk2 .a{top:7px;height:8px;border-radius:4px;background:#C2CFD9}.tk2 .o{top:0;width:22px;height:22px;margin-left:-11px;border:3px solid #17344C;border-radius:50%}
+.ax{position:absolute;left:146px;right:112px;top:0;height:22px}.ax em{position:absolute;transform:translateX(-50%);font-style:normal;font-size:15px;line-height:20px;white-space:nowrap}.tk2 .g{top:-10px;bottom:-10px;border-left:2px dashed #7C93A3}
+/* 結論怎麼算 */
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 30px;margin:16px 0 0;padding:0;list-style:none;font-size:17px;line-height:1.6}.st li{display:flex;gap:11px}.bx h3:not(.th){margin:24px 0 0;font-size:23px;line-height:1.35}
+.pt{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:13px;font-size:16px;line-height:1.35;text-align:center}.pt>div{display:contents}.pt>div>*{display:flex;align-items:center;justify-content:center;min-height:38px;padding:2px 4px;border-radius:10px}.pt>div:first-child>*{justify-content:flex-start;text-align:left}
+.nt{margin:12px 0 0;padding:0 0 0 1.5em;font-size:17px;line-height:1.65}.nt li{padding-left:4px}.nt li+li{margin-top:4px}
+@media screen and (max-width:1080px){
+.cv{grid-template-columns:minmax(0,1fr) 40%;gap:0 24px}.cv h1{font-size:38px}.bs{grid-template-columns:minmax(0,1fr)}
+.td{grid-template-columns:minmax(0,1fr)}.go2{grid-template-columns:250px minmax(0,1fr) 96px;gap:3px 14px}.ls{grid-template-columns:repeat(6,minmax(0,1fr))}.st{grid-template-columns:minmax(0,1fr)}
+.rw{grid-template-columns:108px minmax(0,1fr) 110px 74px 88px 86px 82px;gap:0 10px;padding:9px 13px;font-size:16px}.rw.hh{padding:9px 13px;font-size:14px}
+}
+@media screen and (max-width:760px){
+main{padding:0 14px 30px}.hg{display:none}.so{display:block;margin-bottom:12px}.so .sc1{gap:8px;font-size:15px}.so .sc2{flex:1}.so .sc2>button{flex:1;padding:0 4px}.so .sc2>.ar{flex:none}
+.cv{display:flex;flex-direction:column;align-items:stretch;padding-top:12px}.cv h1{font-size:32px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}.kk{font-size:18px}.sm{margin-top:10px;font-size:18px}
+.cg{width:100%}.gl{width:112%;margin:4px -6% 0}.gc b{font-size:38px}.bs{gap:8px}.bs>a{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px}.bh{flex:none;width:100px;font-size:17px}.bm{flex-wrap:nowrap;justify-content:flex-end;gap:3px}
+.ac .tc{padding:0 14px}.kr{justify-content:space-between}
+.bx{margin-top:20px;padding:18px 15px 20px;border-radius:24px}.bx h2,.sh h2{font-size:25px;word-break:keep-all;overflow-wrap:anywhere}.nm3{gap:6px 22px}.nm3 dd{font-size:23px}
+.go2{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin-top:17px}.go2 .gn{font-size:17px}.go2 .pb{grid-row:2;grid-column:1/-1}.go2 .gv{grid-row:3;grid-column:1/-1}
+.sh{margin-top:26px;gap:4px 11px}.sh .lt{width:44px;height:44px}.sh h2{flex:1}.sh span:last-child{width:100%;font-size:16px}
+.rw.hh{display:none}.rw{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:13px 14px;border-top-width:2px}.tb .rw:nth-child(2){border-top:0}.r1{grid-column:1/3;font-size:19px}.r7{grid-column:3;grid-row:1;justify-content:flex-end}.r2,.r3,.wide{grid-column:1/-1}.r3 svg{max-width:330px;margin:0 auto}.r4,.r5,.r6{text-align:left;font-size:17px}.r5 b{font-size:19px}.mo{display:block!important}.rn{padding:12px 14px}
+.ls{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hr2{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:6px 8px 9px}.hr2>.tk2{grid-row:2;grid-column:1/-1}.ax{left:8px;right:8px}.tk2 .g{top:-2px;bottom:-4px}
+.pt{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1.05fr 1fr 1fr 1.15fr;font-size:15px}.pt>div:first-child>*{justify-content:center;text-align:center;font-size:14px}
+.st{font-size:16px}.nt{font-size:16px}
+}
+.po{display:none}
+/* 印出來或存成 PDF：拿掉按鈕，一段不要切成兩頁 */
+@page{size:A4;margin:11mm 10mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body,.pg{background:#FFFFFF}.pg{zoom:.62;overflow:visible;padding-right:3px}.po{display:block!important}.bm{gap:4px}
+.hd{position:static;padding:0 0 8px}.hg,.hr,.ac,.pdf,.ln,.ft,.tip,dialog{display:none!important}main{padding:0}.in{max-width:none}
+.bx,.tb{break-inside:avoid}.td,.rw,.go2,.hr2{break-inside:avoid}.long{break-inside:auto}.sh{break-after:avoid}.bx{margin-top:22px}
+}
+</style>
 </head>
 <body>
 <div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
 <noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
 <template id="view">
-<header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><a class="bt" :href="{{ home }}">回首頁</a></header>
-<main class="soon">
-<img src="icon.svg" width="150" height="134" alt="">
-<h1>{{ who }} ESG 報告書</h1>
-<p>地球和各國的 ESG 報告書正在搬過來，結論會跟著每週的新資料自動改寫。</p>
-<div class="row"><a class="pill" href="index.html">看地球</a><a class="pill" href="energy.html" style="background: #D6F2C8">看能源</a></div>
+<div class="pg">
+<header class="hd">
+<a :href="{{ home }}"><x-part name="logo"></x-part></a>
+<button type="button" class="bt qc" aria-haspopup="dialog" :aria-label="{{ c.now }}的報告，換一個國家" @click="open">{{ c.now }}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5L8 10.5L13 5.5" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="hg"><x-part name="scope"></x-part></div>
+<div class="hr"><a class="bt" :href="{{ home }}">回首頁</a><x-part name="help"></x-part></div>
+</header>
+<main>
+<section class="in cv" id="cover">
+<div class="ct1">
+<div class="so"><x-part name="scope"></x-part></div>
+<div class="kr"><p class="kk">{{ n }} ESG 報告書</p><button type="button" class="pdf" @click="print">存成 PDF</button></div>
+<h1><span>{{ t1 }}</span><span>{{ t2 }}</span></h1>
+<p class="sm">{{ sum }}{{ best }}</p>
+<p class="sm2">「變好」是和自己的 2015 年比，不代表已經夠好。標題和下面的每一句結論，都是電腦照固定的規則，用 {{ date }}的資料算出來的。</p>
+</div>
+<div class="cg">
+<div class="gl" id="earth"><x-part name="globe"></x-part><x-if test="tip"><div class="tip" role="status">{{ tip }}</div></x-if></div>
+<p class="gc">{{ warm }}<b :style="color: {{ ink }}">{{ warmt }}</b></p>
+</div>
+<div class="ct2">
+<div class="bs"><x-for each="blocks" as="b"><a :href="{{ b.href }}" :style="background: {{ b.bg }}"><span class="bh"><span class="lt" :style="background: {{ b.dot }}">{{ b.p }}</span><span>{{ b.t }}</span><span :style="color: {{ b.ink }}">{{ b.v }}</span></span><span class="bm"><x-for each="b.list" as="q"><span role="img" :aria-label="{{ q.say }}"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ q.b }}"></circle><path :d="{{ q.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span aria-hidden="true">{{ q.n }}</span></span></x-for></span></a></x-for></div>
+<div class="ac"><a class="tc" href="#todo">最該改的事</a><a class="tc" href="#aim">2030 年做得到嗎</a><a class="tc" href="#like">全世界都像某一國</a><a class="tc" href="#rule">結論怎麼算</a></div>
+</div>
+</section>
+
+<section class="in bx long" id="todo">
+<h2>{{ todot }}</h2>
+<p class="le">{{ todos }}</p>
+<x-for each="todo" as="q"><div class="td">
+<div>
+<h3 class="th"><span class="no" aria-hidden="true">{{ q.i }}</span><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path :d="{{ q.d }}" fill="none" :stroke="{{ q.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ q.n }} {{ q.name }}</span></h3>
+<p class="tt">{{ q.t }}</p>
+<p class="tw">{{ q.why }}</p>
+<x-if test="q.has"><dl class="nm3"><x-for each="q.nums" as="m"><div><dt>{{ m.k }}</dt><dd>{{ m.v }}</dd></div></x-for></dl></x-if>
+<x-if test="q.energy"><a class="ln" :href="{{ q.energy }}">{{ q.eng }}</a></x-if>
+</div>
+<div>
+<x-if test="q.has">
+<p class="dc">{{ q.cap }}，從 2015 年到現在</p>
+<x-for each="q.rows" as="r"><div class="dr" role="img" :aria-label="{{ r.say }}"><div class="dt2" aria-hidden="true"><span>{{ r.n }}</span><span>{{ r.v }} <small>{{ r.y }}</small></span></div>
+<div class="dl" aria-hidden="true"><x-if test="q.mean"><i class="dm" :style="left: {{ q.mean }}"></i></x-if><i class="d0" :style="left: {{ r.l }}; width: {{ r.w }}"></i><i class="d1" :style="left: {{ r.a }}"></i><i class="d2" :style="left: {{ r.b }}; background: {{ r.fill }}"></i></div></div></x-for>
+<div class="lg" aria-hidden="true"><span><i></i>2015 年</span><span><i class="f"></i>最新</span><x-if test="q.mean"><span><i class="v"></i>世界平均 {{ q.w }}</span></x-if></div>
+</x-if>
+<x-if test="q.learn"><dl class="nm3"><x-for each="q.nums" as="m"><div><dt>{{ m.k }}</dt><dd>{{ m.v }}</dd></div></x-for></dl><p class="fx">{{ q.learn }}</p></x-if>
+<x-if test="q.other"><p class="fx">{{ q.other }}</p></x-if>
+</div>
+</div></x-for>
+<p class="fx">這裡只比數字。別國為什麼做得到、適不適合照做，還要再查那個國家的政策和生活條件。</p>
+</section>
+
+<section class="in bx" id="aim">
+<h2>{{ race }}</h2>
+<p class="le">{{ tos }}長條的左邊是 2015 年，右邊的黑線是目標。</p>
+<x-for each="to" as="q"><div class="go2">
+<div class="gn"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path :d="{{ q.d }}" fill="none" :stroke="{{ q.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ q.name }}</span></div>
+<div class="pb" aria-hidden="true"><i :style="width: {{ q.q }}"></i><i class="p" :style="width: {{ q.p }}"></i></div>
+<div class="gr" :style="color: {{ q.ink2 }}">{{ q.r }}</div>
+<div class="gv">{{ q.v }}</div>
+</div></x-for>
+<div class="lg" aria-hidden="true"><span><i class="p1"></i>現在走到這裡</span><span><i class="p2"></i>照現在的速度，2030 年會走到這裡</span><span><i class="p3"></i>目標</span></div>
+<p class="fx">「做到」的標準：赤貧不到 1%，長期吃不飽的人不到 2.5%，活不到 5 歲的孩子每 1,000 個不超過 25 個，用得到安全的水和電的人超過 99%。</p>
+</section>
+
+<x-for each="sections" as="g"><section class="in" :id="{{ g.p }}">
+<div class="sh"><span class="lt" :style="background: {{ g.bg }}" aria-hidden="true">{{ g.p }}</span><h2>{{ g.t }}</h2><span>{{ g.sub }}</span></div>
+<div class="tb" role="table" :aria-label="{{ g.t }}">
+<div class="rw hh" role="row" :style="background: {{ g.soft }}"><div role="columnheader">目標</div><div role="columnheader">現在的樣子</div><div role="columnheader">2000 年到現在</div><div role="columnheader" class="r4">2015 年</div><div role="columnheader" class="r5">最新</div><div role="columnheader" class="r6">{{ last }}</div><div role="columnheader">變化</div></div>
+<x-for each="g.rows" as="q"><div class="rw" role="row">
+<div class="r1" role="rowheader"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path :d="{{ q.d }}" fill="none" :stroke="{{ q.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ q.n }} {{ q.name }}</span></div>
+<x-if test="q.has"><div class="r2" role="cell">{{ q.t }}</div>
+<div class="r3" role="cell"><svg viewBox="0 0 160 40" aria-hidden="true" :html="{{ q.art }}"></svg></div>
+<div class="r4" role="cell">{{ q.a }}<small :class="{{ q.ac }}">{{ q.ay }}</small></div>
+<div class="r5" role="cell"><b>{{ q.b }}</b><small>{{ q.by }}</small></div>
+<div class="r6" role="cell">{{ q.w }}<small class="mo">{{ last }}</small></div></x-if>
+<x-if test="q.hasnt"><div class="wide" role="cell">{{ q.t }}</div></x-if>
+<div class="r7" role="cell"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ q.c }}"></circle><path :d="{{ q.m }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ q.r }}</span></div>
+</div></x-for>
+<x-if test="g.none"><div class="rn">{{ g.none }}</div></x-if>
+</div>
+</section></x-for>
+<p class="in fx ft2">走勢線從 2000 年畫到現在：空心圓是 2015 年，實心圓是最新的一年。「變好」是往理想的方向走，所以像貧窮這種越少越好的項目，線往下才是變好。</p>
+
+<x-if test="isW"><section class="in bx" id="lands">
+<h2>24 個國家的結論</h2>
+<p class="le">{{ tally }}點一個國家，就會打開它的報告書。</p>
+<div class="ls"><x-for each="lands" as="q"><button type="button" @click="q.pick" :aria-label="{{ q.say }}"><svg width="62" height="52" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" :html="{{ q.icon }}"></g></svg><span>{{ q.n }}</span><span class="l3" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ q.e.c }}"></circle><path :d="{{ q.e.m }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>環境</span><span><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ q.s.c }}"></circle><path :d="{{ q.s.m }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>社會</span><span><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ q.g.c }}"></circle><path :d="{{ q.g.m }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>治理</span></span></button></x-for></div>
+<div class="lg" aria-hidden="true"><x-for each="keys" as="k"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ k.c }}"></circle><path :d="{{ k.m }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ k.t }}</span></x-for></div>
+</section></x-if>
+
+<section class="in bx" id="like">
+<h2>如果全世界都像某一國，2050 年會多熱？</h2>
+<p class="le">{{ hots }}</p>
+<div class="hh2"><div class="ax" aria-hidden="true"><em :style="left: {{ l15 }}">1.5°C</em><em :style="left: {{ l2 }}">2°C</em><em :style="left: {{ l3 }}">3°C</em></div>
+<x-for each="hot" as="q"><div class="hr2" role="img" :aria-label="{{ q.n }}，{{ q.say }}" :style="background: {{ q.bg }}"><span>{{ q.n }}</span><div class="tk2"><i class="g" :style="left: {{ l15 }}"></i><i class="g" :style="left: {{ l2 }}"></i><i class="g" :style="left: {{ l3 }}"></i><i class="a" :style="left: {{ q.l }}; width: {{ q.w }}"></i><i class="o" :style="left: {{ q.x }}; background: {{ q.c }}"></i></div><b>{{ q.v }}</b></div></x-for></div>
+<p class="fx">各國約好把升溫控制在 1.5°C 左右，最多不超過 2°C。「都不改變」是指全世界每個人排的碳，平均起來和現在一樣多。</p>
+<a class="ln" :href="{{ index }}">回地球，自己換一個國家看看</a>
+</section>
+
+<section class="in bx" id="rule">
+<h2>結論是怎麼算出來的？</h2>
+<ol class="st"><li><span class="no" aria-hidden="true">1</span><span>每一項目標選一份資料，看它離理想還有多遠。例如識字率，就是看離 100% 還差多少。</span></li><li><span class="no" aria-hidden="true">2</span><span>和 2015 年比，這段距離縮短超過 3% 是變好，拉長超過 3% 是變差，其他算差不多。</span></li><li><span class="no" aria-hidden="true">3</span><span>一組裡超過一半變好，就寫「變好了」；超過一半變差，就寫「變差了」。有資料的沒有超過一半，就不下結論。不過，赤貧、吃不飽或排碳明顯變差的時候，就算其他大多變好，也只寫「有好有壞」。</span></li></ol>
+<a class="ln" :href="{{ rule }}">看完整的規則和公式</a>
+<h3>用以前的資料算，結論會是什麼？</h3>
+<p class="le">{{ turn }}這是用今天找得到的歷史資料倒回去算，不是當年公布的版本。</p>
+<div class="pt" role="table" aria-label="每一年的結論"><div role="row"><span role="columnheader">資料到</span><span role="columnheader">社會</span><span role="columnheader">環境</span><span role="columnheader">治理與經濟</span></div><x-for each="past" as="y"><div role="row"><span role="rowheader">{{ y.y }}</span><x-for each="y.cells" as="q"><span role="cell" :style="background: {{ q.bg }}">{{ q.t }}</span></x-for></div></x-for></div>
+<h3>看這份報告時，要注意這幾件事</h3>
+<ol class="nt"><x-for each="notes" as="q"><li>{{ q.t }}</li></x-for></ol>
+</section>
+<p class="in fx ft2 po">這份報告來自「我的地球」，資料更新日期是 {{ date }}。最新的版本和每一項資料的出處，請看 {{ url }}</p>
 </main>
-<footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
+<footer class="ft">
+<div class="fw">
+<h2>看報告之前，先知道三件事</h2>
+<dl class="fg">
+<div class="fc"><div><dt>為什麼和 2015 年比？</dt><dd>聯合國在 2015 年訂下 17 項目標，各國約好在 2030 年以前做到。拿 2015 年當起點，才看得出這段時間有沒有真的前進。</dd></div></div>
+<div class="fc"><div><dt>升溫是換算，不是預言</dt><dd>科學家發現，升溫多少大致和總共排出多少二氧化碳成正比，所以能從排碳量換算。這裡只算二氧化碳，還沒有算甲烷等其他氣體。</dd></div></div>
+<div class="fc"><div><dt>資料誰都可以查</dt><dd>這份報告用的全部是公開的免費資料，每一項的出處和算法都寫在<a :href="{{ src }}">數據來源和公式</a>。</dd></div></div>
+</dl>
+<x-part name="links"></x-part>
+</div>
 <x-part name="end"></x-part>
 </footer>
+<x-part name="picker"></x-part>
+</div>
 </template>
-<script type="module" src="js/soon.js"></script>
+<script type="module" src="js/report.js"></script>
 </body>
 </html>

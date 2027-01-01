@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""從 earth.sqlite 算出首頁和能源頁要用的數字，存成 data/home.json 和 data/energy.json。
+"""從 earth.sqlite 算出首頁、能源頁和報告書要用的數字，存成 data/home.json、data/energy.json 和 data/report.json。
 
 畫面上會跟著資料變的數字都在這裡算，網頁只負責顯示。
 算出來的東西不合理就直接停下來，網站會留在上一版，不會放出錯的數字。
@@ -55,9 +55,13 @@ GOALS = {
     15: [("red-list-index", 1)], 16: [("homicide-rate-unodc", 0), ("ti-corruption-perception-index", 100)],
     17: [("foreign-aid-given-net", None)]}  # None：越多越好，沒有上限
 
+IDEAL = {name: ideal for rows in GOALS.values() for name, ideal in rows}
+IDEAL["co-emissions-per-capita"] = 0
+
 n0 = lambda v: "{:,.0f}".format(v)
 n1 = lambda v: "{:,.1f}".format(v)
 poor_line = lambda v: "每 100 人約 %s 人赤貧" % n0(v) if v >= 1 else "每 1,000 人約 %s 人赤貧" % n0(v * 10) if v >= 0.05 else "幾乎沒有人赤貧"
+tons = lambda v: (n0(v / 1e8) + " 億噸") if v >= 1e10 else (n1(v / 1e8) + " 億噸") if v >= 1e8 else (n0(v / 1e4) + " 萬噸")
 # 資料名稱 → （一句話, 數字怎麼寫）
 WORDS = {
     "share-of-population-in-extreme-poverty": (lambda v: poor_line(v) + "。赤貧就是一天不到 3 美元。", lambda v: n1(v) + "%"),
@@ -76,14 +80,38 @@ WORDS = {
     "pm25-air-pollution": (lambda v: "空氣裡的 PM2.5 平均 %s 微克。WHO 建議不超過 5。" % n0(v), lambda v: n1(v) + " 微克"),
     "material-footprint-per-capita": (lambda v: "每人一年用掉 %s 噸原料，包括砂石、金屬、木材和燃料。" % n1(v), lambda v: n1(v) + " 噸"),
     "domestic-material-consumption-per-capita": (lambda v: "每人一年用掉 %s 噸原料，包括砂石、金屬、木材和燃料。" % n1(v), lambda v: n1(v) + " 噸"),
-    "annual-co2-emissions-per-country": (lambda v: "一年排出 %s 億噸 CO₂。" % (n0(v / 1e8) if v >= 1e9 else n1(v / 1e8)), lambda v: (n0(v / 1e8) if v >= 1e10 else n1(v / 1e8)) + " 億噸"),
+    "annual-co2-emissions-per-country": (lambda v: "一年排出 %s CO₂。" % tons(v), lambda v: tons(v)),
     "fish-stocks-within-sustainable-levels": (lambda v: "每 100 個魚群有 %s 個沒被抓過頭。" % n0(v), lambda v: n1(v) + "%"),
     "marine-protected-areas": (lambda v: "%s%% 的海域設成保護區。" % n0(v), lambda v: n1(v) + "%"),
     "red-list-index": (lambda v: "物種安全分數 %.2f。滿分 1 代表都沒有滅絕危機。" % v, lambda v: "%.2f" % v),
     "homicide-rate-unodc": (lambda v: "每 10 萬人一年約 %s 人遭人殺害。" % n1(v), lambda v: n1(v) + " 人"),
     "ti-corruption-perception-index": (lambda v: "清廉分數 %s 分，滿分 100。" % n0(v), lambda v: n0(v) + " 分"),
-    "foreign-aid-given-net": (lambda v: "一年對外援助 %s 億美元。" % n1(v / 1e8), lambda v: n1(v / 1e8) + " 億"),
+    "foreign-aid-given-net": (lambda v: "一年對外援助 %s 億美元。" % n1(v / 1e8), lambda v: n1(v / 1e8) + " 億美元"),
 }
+PER = "co-emissions-per-capita"
+WORDS[PER] = (lambda v: "平均每人一年排出 %s 噸 CO₂。" % n1(v), lambda v: n1(v) + " 噸")
+
+# ---------- 報告書 ----------
+GROUPS = dict(E=[6, 7, 12, 13, 14, 15], S=[1, 2, 3, 4, 5, 10, 11], G=[8, 9, 16, 17])
+# 最要緊的項目：赤貧、吃不飽、排碳只要變差，就算其他項目大多變好，也只寫「有好有壞」
+VITAL = {1, 2, 13}
+# 聯合國訂了明確數字的目標：看哪份資料、2030 年要到多少、到多少就算已經做到
+TARGETS = {1: ("share-of-population-in-extreme-poverty", 0, 1), 2: ("prevalence-of-undernourishment", 0, 2.5), 3: ("child-mortality", 2.5, 2.5),
+    6: ("proportion-using-safely-managed-drinking-water", 100, 99), 7: ("share-of-the-population-with-access-to-electricity", 100, 99)}
+# 到這個程度就算做得不錯，小小的變化不當成「該改的事」
+FINE = {"share-of-population-in-extreme-poverty": (-1, 3), "prevalence-of-undernourishment": (-1, 2.5), "child-mortality": (-1, 1), "homicide-rate-unodc": (-1, 2), "unemployment-rate": (-1, 3),
+    "share-of-the-population-with-access-to-electricity": (1, 99), "proportion-using-safely-managed-drinking-water": (1, 99), "cross-country-literacy-rates": (1, 99)}
+# 「可以看看誰」不列入的國家：數字變好是因為戰爭或危機，不是做得好
+CRISIS = {"UKR", "SYR", "YEM", "VEN", "SDN", "SSD", "AFG", "LBN", "HTI", "LBY", "SOM", "PRK", "MMR", "COD", "CAF", "ZWE"}
+# 薩爾瓦多的兇殺案變少，是靠緊急狀態大量抓人；阿聯的議員有一半是指派的
+NOT_HERE = {("homicide-rate-unodc", "SLV"), ("share-of-women-in-parliament", "ARE"), ("marine-protected-areas", "KAZ")}
+# 各國貧窮調查的方法常常換，不適合拿來比誰進步多
+NO_PEER = {"share-of-population-in-extreme-poverty"}
+# 這幾項只從「日子過得好」的國家和 24 國裡找，避免把經濟崩潰或資料不穩的國家當榜樣
+STRICT = {PER, "domestic-material-consumption-per-capita", "share-electricity-renewables", "share-of-women-in-parliament", "homicide-rate-unodc", "cross-country-literacy-rates", "unemployment-rate", "pm25-air-pollution"}
+
+# 這幾項本來就會一次變很多（選舉、劃保護區），其他的如果一年內突然跳一大截，多半是統計方法改了
+JUMPY = {"share-of-women-in-parliament", "marine-protected-areas", "gini-coefficient-wb"}
 
 # ---------- 能源頁 ----------
 FUEL = dict(coal="煤", oil="石油", gas="天然氣")
@@ -127,7 +155,7 @@ class Data:
         return (y, d[y]) if y is not None and y >= least else (None, None)
 
 
-def compare(d, place, goal, end):
+def compare(d, place, goal, end, same=SAME):
     """這一項從 2015 年到現在，離理想值變近還是變遠。1 變好、-1 變差、0 差不多。"""
     for name, ideal in GOALS[goal]:
         x = d.of(name, place)
@@ -146,8 +174,16 @@ def compare(d, place, goal, end):
                 r = 0  # 本來就做到了
             else:
                 r = (now - was) / was
-        return dict(name=name, state=1 if r < -SAME else -1 if r > SAME else 0, base=base, year=y, was=x[base], now=x[y])
+        if WORDS[name][1](x[base]) == WORDS[name][1](x[y]):
+            r = 0  # 寫出來的數字一樣，就不說它變好或變差
+        return dict(name=name, state=1 if r < -same else -1 if r > same else 0, r=r, base=base, year=y, was=x[base], now=x[y])
     return None
+
+
+def fine(name, v):
+    """這個數字已經做得不錯了嗎？"""
+    way, line = FINE.get(name, (0, 0))
+    return bool(way) and way * v >= way * line
 
 
 def whole(parts):
@@ -224,6 +260,124 @@ class Site:
                     people={y: round(v, 4) for y, v in self.people.items()}, heat={y: round(v, 2) for y, v in self.heat.items()}, life=self.life,
                     alone=self.alone(), places={c: self.place(c) for c in ["WLD"] + list(PLACES)},
                     use=sorted((self.knob(c) for c in KNOB_USE), key=lambda r: r["kwh"]), clean=sorted((self.knob(c) for c in KNOB_CLEAN), key=lambda r: r["ci"]))
+
+    # ---------- 報告書 ----------
+    def verdict(self, place, end, same=SAME):
+        """環境、社會、治理各一個結論。一半以上的項目有資料才下結論。"""
+        out = ""
+        for goals in GROUPS.values():
+            rows = {g: r for g, r in ((g, compare(self.d, place, g, end, same)) for g in goals) if r}
+            q = [r["state"] for r in rows.values()]
+            hurt = any(g in rows and rows[g]["state"] == -1 and not fine(rows[g]["name"], rows[g]["now"]) for g in VITAL)
+            up, down = q.count(1), q.count(-1)
+            # g 變好、b 變差、m 有好有壞、u 一部分變好、d 一部分變差、s 差不多、n 資料不夠
+            out += "n" if len(q) * 2 <= len(goals) else "g" if up * 2 > len(q) and not hurt else "b" if down * 2 > len(q) else "m" if up and down else "u" if up else "d" if down else "s"
+        return out
+
+    def since(self, name, place):
+        """2015 年前後和最新的數字。"""
+        x = self.d.of(name, place)
+        base = min((y for y in x if abs(y - BASE_YEAR) <= 2), key=lambda y: (abs(y - BASE_YEAR), y), default=None)
+        y = max((y for y in x if y <= self.today.year), default=None)
+        return (base, x[base], y, x[y]) if base is not None and y >= BASE_YEAR + 4 else None
+
+    def target(self, place, g):
+        """照 2015 年以來的速度，2030 年到不到得了。p 是現在走了幾成，q 是 2030 年會走到幾成。"""
+        name, goal, done = TARGETS[g]
+        y, now = self.d.last(name, place)
+        if y is None or y < BASE_YEAR + 4:
+            return None
+        up = goal > 50
+        if now >= done if up else now <= done:
+            return dict(g=g, s=2, b=WORDS[name][1](now), y=y)
+        q = self.since(name, place)
+        if not q:
+            return None
+        p = (q[1] - q[3]) / (q[1] - goal) if q[1] != goal else 0
+        end = p * (2030 - q[0]) / (q[2] - q[0])
+        return dict(g=g, s=1 if end >= 1 else 0, p=round(max(0, p) * 100), q=round(min(1, max(0, end)) * 100), a=WORDS[name][1](q[1]), ay=q[0], b=WORDS[name][1](now), y=y, back=p < 0)
+
+    def peers(self, name, place, now, good):
+        """2015 年時和這裡現在差不多（或更差），後來明顯變好的國家，進步最多的排前面。"""
+        gap, out = (lambda v: abs(IDEAL[name] - v)), []
+        use = lambda c: self.d.last("per-capita-energy-use", c)[1] or 0
+        for c in NAME:
+            if c in (place, "WLD") or c in CRISIS or (name, c) in NOT_HERE or name in NO_PEER or self.d.of("population-with-un-projections", c).get(self.full, 0) < 5e6 or (name in STRICT and c not in good and c not in PLACES):
+                continue
+            if not use(place) / 4 <= use(c) <= use(place) * 4:  # 每人用的能源差太多，生活條件不一樣，不好比
+                continue
+            q = self.since(name, c)
+            if q and IDEAL[name] > now and q[1] > now * 1.25:  # 數字越大越好的資料，起點不能比這裡現在高太多
+                continue
+            if q and name not in JUMPY:
+                x = self.d.of(name, c)
+                ys = [y for y in sorted(x) if q[0] <= y <= q[2]]
+                if max(abs(x[b] - x[a]) for a, b in zip(ys, ys[1:])) > 0.6 * abs(q[3] - q[1]):
+                    continue
+            if q and gap(q[1]) >= gap(now) * 0.85 and gap(q[3]) < gap(now) * 0.97 and gap(q[3]) < gap(q[1]) * 0.9:
+                out.append((gap(q[3]) / gap(q[1]), c, q))
+        return [dict(n=NAME[c], a=WORDS[name][1](q[1]), ay=q[0], b=WORDS[name][1](q[3]), by=q[2], x=[round(q[1], 3), round(q[3], 3)]) for _, c, q in sorted(out)[:2]]
+
+    def improve(self, place, good):
+        """接下來最該改的事：變差的，或是比世界平均差的。回傳前三項。"""
+        d, out = self.d, []
+        for g in GOALS:
+            r = compare(d, place, g, self.today.year)
+            if not r or g == 17:  # 援助金額跟國家大小有關，不能直接比
+                continue
+            name = PER if g == 13 and place != "WLD" else r["name"]
+            q = self.since(name, place)
+            if not q:
+                continue
+            now, all_ = q[3], d.last(name, "WLD")[1]
+            if fine(name, now):
+                continue
+            gap = lambda v: abs(IDEAL[name] - v)
+            behind = gap(now) / gap(all_) - 1 if place != "WLD" and all_ is not None and gap(all_) else 0
+            # 排碳和用的原料比世界平均少的國家，增加是合理的，不算該改的事
+            if place != "WLD" and g in (12, 13) and behind <= 0:
+                continue
+            worse = max(0, gap(now) / gap(q[1]) - 1) if r["state"] == -1 and gap(q[1]) else 0
+            if not worse and behind <= 0.1:
+                continue
+            look = {"annual-co2-emissions-per-country": PER, "material-footprint-per-capita": "domestic-material-consumption-per-capita"}.get(name, name)
+            near = self.since(look, place)  # 找別國時用各國都有的那份資料
+            out.append((min(worse, 0.5) * (2 if behind > 0 else 1) + min(max(behind, 0), 1), -g, dict(g=g, k=name, t=WORDS[name][0](now), a=WORDS[name][1](q[1]), ay=q[0], b=WORDS[name][1](now), by=q[2],
+                        w=None if place == "WLD" or all_ is None else WORDS[name][1](all_), bad=r["state"] == -1, far=behind > 0.1, no=look in NO_PEER, lk=look, who=self.peers(look, place, near[3], good),
+                        me=dict(a=WORDS[look][1](near[1]), ay=near[0], b=WORDS[look][1](near[3]), by=near[2], x=[round(near[1], 3), round(near[3], 3)]), wx=round(d.last(look, "WLD")[1], 3) if d.last(look, "WLD")[1] is not None and place != "WLD" else None)))
+        return [x for _, _, x in sorted(out, key=lambda q: q[:2], reverse=True)][:4 if place == "WLD" else 3]
+
+    def best(self, place):
+        """進步最多的一項。本來就做得很好的、只看總金額的不算。"""
+        out = []
+        for g in GOALS:
+            r = compare(self.d, place, g, self.today.year)
+            if r and r["state"] == 1 and g != 17:
+                if not fine(r["name"], r["was"]):
+                    out.append((r["r"], g))
+        return min(out)[1] if out else None
+
+    def lines(self, place):
+        """每一項從 2000 年到現在的走勢，以及全世界現在的數字。"""
+        out = {}
+        for g in GOALS:
+            r = compare(self.d, place, g, self.today.year)
+            if not r:
+                continue
+            x = {y: v for y, v in self.d.of(r["name"], place).items() if 2000 <= y <= self.today.year}
+            a, b = min(x), max(x)
+            small = lambda v: float("%.3g" % v)
+            w = None if place == "WLD" else self.d.last(PER if g == 13 else r["name"], "WLD")[1]
+            out[g] = dict(y=a, v=[small(x[y]) if y in x else None for y in range(a, b + 1)], w=None if w is None else WORDS[PER if g == 13 else r["name"]][1](w))
+        return out
+
+    def report(self):
+        good, end, out = set(self.good()), self.today.year, {}
+        for c in ["WLD"] + list(PLACES):
+            v = self.verdict(c, end)
+            out[c] = dict(v=v, old={y: self.verdict(c, y) for y in range(BASE_YEAR + 5, end)}, same=[self.verdict(c, end, s) == v for s in (0.01, 0.05)], best=self.best(c),
+                          todo=self.improve(c, good), to=[t for t in (self.target(c, g) for g in TARGETS) if t], line=self.lines(c), per=WORDS[PER][0](self.d.last(PER, c)[1]))
+        return dict(date=self.today.isoformat(), places=out)
 
     # ---------- 能源頁 ----------
     def good(self):
@@ -364,7 +518,7 @@ class Site:
                     countries=[self.country(c, sun_world) for c in ENERGY_ORDER], top=top, recipes=recipes, fast=fast, race=self.race(), less=less, taiwanOil=taiwan_oil)
 
 
-def check(home, energy):
+def check(home, energy, report):
     """算出來的數字合不合理。不合理就停下來，網站留在上一版。"""
     bad = []
     need = lambda ok, text: ok or bad.append(text)
@@ -388,6 +542,10 @@ def check(home, energy):
     need(all(len(energy["top"][f]) >= 3 for f in FUEL), "資優生不到三名")
     need(len(energy["race"]) == 3 and all(50 < r["v"] < 5000 for r in energy["race"]), "三種能源最快的國家算不出來")
     need(sum(r["s"] is not None for r in energy["recipes"]) >= 3 and len(energy["fast"]) == len(energy["less"]) == 2, "照抄的比例不夠")
+    for c, p in report["places"].items():
+        need(len(p["v"]) == 3 and len(p["line"]) == sum(g["a"] is not None for g in home["places"][c]["goals"].values() if "a" in g), "%s 報告書的項目和首頁對不起來" % c)
+        need(len(p["to"]) >= 2 and len(p["old"]) >= 5, "%s 報告書缺資料" % c)
+    need(len(report["places"]) == 25 and len(report["places"]["WLD"]["to"]) == 5, "報告書少了國家或目標")
     return bad
 
 
@@ -401,12 +559,12 @@ def main():
         with open(os.path.join(a.out, "check.json"), encoding="utf-8") as f:
             a.date = json.load(f)["checked_at_taipei"][:10]
     site = Site(Data(a.db), dt.date.fromisoformat(a.date))
-    home, energy = site.home(), site.energy()
-    bad = check(home, energy)
+    home, energy, report = site.home(), site.energy(), site.report()
+    bad = check(home, energy, report)
     if bad:
         print("::error::網站的數字沒過檢查：" + "；".join(bad[:10]))
         return 1
-    for name, body in (("home", home), ("energy", energy)):
+    for name, body in (("home", home), ("energy", energy), ("report", report)):
         path = os.path.join(a.out, name + ".json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(body, f, ensure_ascii=False, separators=(",", ":"))

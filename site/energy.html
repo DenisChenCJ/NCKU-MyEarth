@@ -23,7 +23,7 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:38px;height:38px
 html{scroll-padding-top:69px}@media (max-width:760px){html{scroll-padding-top:62px}}
 .pg{container:pg/inline-size}
 .sk{display:none}
-.tg{font-size:19px;line-height:1.35}.tg2{display:none}.hr{display:flex;gap:10px}.hr .qb{background:#FFFFFF}
+.tg{font-size:19px;line-height:1.35}.tg2{display:none}.hr .qb{background:#FFFFFF}
 @media (max-width:1000px){.tg{display:none}.tg2{display:block;margin:0;text-align:center;font-size:17px;line-height:1.4}}
 @media (max-width:760px){.hr .qb{display:none}}
 .kt{min-height:2.7em;display:flex;align-items:flex-end}
@@ -61,7 +61,7 @@ html{scroll-padding-top:69px}@media (max-width:760px){html{scroll-padding-top:62
 <a :href="{{ home }}"><x-part name="logo"></x-part></a>
 <div class="tg">地球變熱，四分之三是因為我們用能源</div>
 <a class="bt qc" href="#top" :aria-label="現在看的是{{ k.n }}，回到上面換一個國家">{{ k.n }}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5L8 10.5L13 5.5" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<div class="hr"><a class="bt qb" href="#top" :aria-label="現在看的是{{ k.n }}，回到上面換一個國家">現在看：{{ k.n }}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5L8 10.5L13 5.5" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="bt" :href="{{ home }}">回首頁</a></div>
+<div class="hr"><a class="bt qb" href="#top" :aria-label="現在看的是{{ k.n }}，回到上面換一個國家">現在看：{{ k.n }}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5L8 10.5L13 5.5" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="bt" :href="{{ home }}">回首頁</a><x-part name="help"></x-part></div>
 </header>
 <main id="top">
 <section class="sec" style="background: #BFE7F7; padding: 20px 40px 28px">

@@ -5,7 +5,7 @@
 - 網站：<https://black-cliff-0bbbfa200.5.azurestaticapps.net>
 - 備用網址：<https://denischencj.github.io/NCKU-MyEarth/>
 
-目前做好首頁、能源頁，以及「數據來源和公式」頁。報告書和其他頁面陸續加入。
+目前做好首頁、能源頁、地球和 24 國的 ESG 報告書，以及「數據來源和公式」頁。其他頁面陸續加入。
 
 ## 資料怎麼更新
 
@@ -23,7 +23,7 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 |---|---|
 | [earth.sqlite](https://github.com/DenisChenCJ/NCKU-MyEarth/releases/tag/data) | 全部國家、全部年份的 SQLite 資料庫。查詢 `data` 這個檢視表最方便 |
 | [data/countries.json](data/countries.json) | 24 個國家和全世界，1960 年以後的資料 |
-| [data/home.json](data/home.json)、[data/energy.json](data/energy.json) | 首頁和能源頁用的數字 |
+| [data/home.json](data/home.json)、[data/energy.json](data/energy.json)、[data/report.json](data/report.json) | 首頁、能源頁和報告書用的數字。報告書的結論由規則算出來，不是人寫的 |
 | [data/check.json](data/check.json) | 每一項資料的最新年份，以及這次有沒有沿用舊資料 |
 
 例如，查台灣每人一年排多少二氧化碳：

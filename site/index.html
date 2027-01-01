@@ -22,8 +22,6 @@ input[type=range]::-moz-range-track{box-sizing:border-box;height:20px;border:3px
 input[type=range]::-moz-range-thumb{box-sizing:border-box;width:36px;height:36px;border:3px solid #17344C;border-radius:50%;background:#FFFFFF}
 .pg{container:pg/inline-size}
 .bt svg{flex:none}.hg{flex:1;min-width:0}.tw2{display:flex;gap:9px}
-.sc1{display:flex;align-items:center;gap:10px;font-size:17px}.sc1>span{flex:none}.sc2{display:flex;border:3px solid #17344C;border-radius:27px;padding:2px;background:#FFFFFF}
-.sc2>button{min-height:44px;padding:0 16px;border:0;border-radius:22px;font-family:inherit;font-size:17px;white-space:nowrap}.sc2>.ar{width:44px;padding:0;background:#FFFFFF}.ar svg{display:block;margin:0 auto}
 .sdg{display:flex;flex-direction:column;gap:9px;background:#FFFFFF;border-bottom:3px solid #17344C;padding:10px max(24px,calc(50vw - 696px)) 12px}.hd#hd{border-bottom-color:#FFFFFF}.hd#hd.stuck{border-bottom-color:#17344C}
 .so,.mt,.av{display:none}
 .ml{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-size:15px;line-height:1.4}.ml>div:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
@@ -46,7 +44,6 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 .tk{position:relative;height:20px;font-size:15px;line-height:20px}.tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .cl2{display:flex;flex-wrap:wrap;gap:8px}.cl2 .bt{min-height:44px;font-size:16px}
 .tile{padding:0;border:0;color:#17344C;font-family:inherit;cursor:pointer}.tile:hover{filter:brightness(.96)}
-.grab{position:absolute;left:19.53%;top:17.1%;width:60.94%;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.grab:active{cursor:grabbing}.grab:focus-visible{outline:4px solid #17344C;outline-offset:3px}
 .tip{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:max-content;max-width:60%;padding:9px 16px;border:3px solid #17344C;border-radius:18px;background:#FFFFFF;font-size:16px;line-height:1.4;text-align:center;pointer-events:none}
 /* 電腦：兩邊的卡片比地球高時，地球跟著畫面走；地球的大小看螢幕高度，才能和時間拉桿一起放進一個畫面 */
 @container pg (min-width: 1081px){.hw{flex-wrap:nowrap!important;align-items:flex-start!important}.lc,.rc{flex:1 0 256px!important}.gl{position:sticky;top:78px;max-width:max(560px,calc((100vh - 206px)*1.1316))}.bx{padding:10px 5px!important}}
@@ -63,7 +60,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 .tx{display:none}.sc1>span{display:none}.lx{display:none}
 }
 @container pg (max-width: 760px){
-.hg{display:none}.tw2{margin-left:auto;gap:7px}.tw2 svg{width:17px;height:21px}.stuck .tw2 svg{display:none}.stuck .tw2{margin-left:0}
+.hg{display:none}.tw2{margin-left:auto;gap:6px}.tw2 svg{display:none}.stuck .tw2{margin-left:0}
 .sdg{padding:0 14px 12px;gap:10px}.so{display:block}.so .sc1{gap:8px;font-size:15px}.so .sc1>span{display:block}.so .sc2{flex:1}.so .sc2>button{flex:1;padding:0 4px}.so .sc2>.ar{flex:none}
 .ml{display:block;font-size:14px;line-height:1.35}.ml>div:first-child{gap:4px 8px}
 .mu{display:grid;grid-template-rows:0fr;text-align:center;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,.7,.25,1),opacity .3s ease}.mu.on{grid-template-rows:1fr;opacity:1}.mu>div{min-height:0;overflow:hidden}.mu span{display:block;padding-top:4px}
@@ -95,7 +92,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 <a href="index.html" @click="fresh"><x-part name="logo"></x-part></a>
 <button type="button" class="bt qc" aria-haspopup="dialog" :aria-label="{{ c.now }}，換一個國家" @click="open">{{ c.now }}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5L8 10.5L13 5.5" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 <div class="hg"><x-part name="scope"></x-part></div>
-<div class="tw2"><a :href="{{ energy }}" class="bt" aria-label="能源從哪裡來、怎麼換" style="background: #D6F2C8"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M13 2L3 16H10L8 26L19 11H12Z" fill="#FFD34D" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path></svg><span>能源<span class="lx">從哪來</span></span></a><a :href="{{ rep.href }}" class="bt"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M4 3H17L23 9V25H4Z" fill="#FFFFFF" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path><path d="M9 20V16M13.5 20V11M18 20V14" stroke="#17344C" stroke-width="2.5" stroke-linecap="round"></path></svg><span><span class="lx">{{ rep.n }} ESG </span>報告書</span></a></div>
+<div class="tw2"><a :href="{{ energy }}" class="bt" aria-label="能源從哪裡來、怎麼換" style="background: #D6F2C8"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M13 2L3 16H10L8 26L19 11H12Z" fill="#FFD34D" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path></svg><span>能源<span class="lx">從哪來</span></span></a><a :href="{{ rep.href }}" class="bt"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M4 3H17L23 9V25H4Z" fill="#FFFFFF" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path><path d="M9 20V16M13.5 20V11M18 20V14" stroke="#17344C" stroke-width="2.5" stroke-linecap="round"></path></svg><span><span class="lx">{{ rep.n }} ESG </span>報告書</span></a><x-part name="help"></x-part></div>
 </header>
 <section class="sdg" id="sdg" aria-label="聯合國的 17 項永續發展目標">
 <div class="so"><x-part name="scope"></x-part></div>
@@ -181,13 +178,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 </x-if>
 </div>
 <div class="gl" id="earth">
-<svg viewBox="0 0 860 760" width="100%" height="100%" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M408 41Q430 56 452 41Q474 27 492 46Q510 66 535 57Q560 48 573 71Q586 94 613 92Q639 89 646 115Q653 141 679 144Q705 148 706 175Q707 201 731 211Q756 221 750 247Q744 273 766 288Q787 304 775 328Q764 351 781 372Q798 392 781 412Q764 433 775 456Q787 480 766 496Q744 511 750 537Q756 563 731 573Q707 583 706 609Q705 636 679 640Q653 643 646 669Q639 695 613 692Q586 690 573 713Q560 736 535 727Q510 718 492 738Q474 757 452 743Q430 728 408 743Q386 757 368 738Q350 718 325 727Q300 736 287 713Q274 690 247 692Q221 695 214 669Q207 643 181 640Q155 636 154 609Q153 583 129 573Q104 563 110 537Q116 511 94 496Q73 480 85 456Q96 433 79 412Q62 392 79 372Q96 351 85 328Q73 304 94 288Q116 273 110 247Q104 221 129 211Q153 201 154 175Q155 148 181 144Q207 141 214 115Q221 89 247 92Q274 94 287 71Q300 48 325 57Q350 66 368 46Q386 27 408 41Z" :fill="{{ halo.a }}"></path><path d="M406 72Q430 84 454 72Q478 59 497 78Q517 96 543 91Q570 86 583 110Q597 133 623 135Q650 138 656 164Q663 190 688 200Q713 210 711 237Q710 264 731 281Q752 297 744 323Q735 348 750 370Q766 392 750 414Q735 436 744 461Q752 487 731 503Q710 520 711 547Q713 574 688 584Q663 594 656 620Q650 646 623 649Q597 651 583 674Q570 698 543 693Q517 688 497 706Q478 725 454 712Q430 700 406 712Q382 725 363 706Q343 688 317 693Q290 698 277 674Q263 651 237 649Q210 646 204 620Q197 594 172 584Q147 574 149 547Q150 520 129 503Q108 487 116 461Q125 436 110 414Q94 392 110 370Q125 348 116 323Q108 297 129 281Q150 264 149 237Q147 210 172 200Q197 190 204 164Q210 138 237 135Q263 133 277 110Q290 86 317 91Q343 96 363 78Q382 59 406 72Z" :fill="{{ halo.b }}"></path></svg>
-<x-for each="people" as="p">
-<svg viewBox="0 0 40 46" aria-hidden="true" :style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 3.05%; aspect-ratio: 40 / 46; transform-origin: 50% 100%; transform: {{ p.t }}"><path d="M7 47 C7 27 33 27 33 47Z" :fill="{{ p.c }}" stroke="#17344C" stroke-width="2.4" stroke-linejoin="round"></path><circle cx="20" cy="18" r="12" :fill="{{ p.skin }}" stroke="#17344C" stroke-width="2.4"></circle><path d="M8 17 C7 2 33 2 32 17 C26 10 14 10 8 17Z" :fill="{{ p.hair }}"></path><circle cx="16" cy="19" r="1.8" fill="#17344C"></circle><circle cx="24" cy="19" r="1.8" fill="#17344C"></circle><path :d="{{ p.d }}" fill="#4DB3E2"></path><path :d="{{ p.b }}" fill="none" stroke="#17344C" stroke-width="1.8" stroke-linecap="round"></path><path :d="{{ p.m }}" fill="none" stroke="#17344C" stroke-width="2.2" stroke-linecap="round"></path></svg>
-</x-for>
-<svg viewBox="0 0 860 760" width="100%" height="100%" aria-hidden="true" style="position: absolute; left: 0; top: 0"><g stroke="#17344C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" :html="{{ town }}"></g></svg>
-<svg viewBox="0 0 860 760" width="100%" height="100%" id="globe" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none"></svg>
-<div id="grab" class="grab" tabindex="0" role="img" aria-label="可以轉動的世界地圖地球。左右拖曳或按方向鍵轉動，點一個國家就會換成它的資料。也可以用「換一個國家」按鈕選。"></div>
+<x-part name="globe"></x-part>
 <x-if test="tip"><div class="tip" role="status">{{ tip }}</div></x-if>
 </div>
 <div class="rc" style="flex: 1 1 250px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
@@ -197,7 +188,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 <div style="margin-top: -6px; font-size: 15px; line-height: 1.45">{{ heat.range }}</div>
 <div class="cmp"><div class="cmt">和現在比一比</div>
 <x-for each="heat.rows" as="b"><div class="cm"><span>{{ b.k }}</span><b>{{ b.v }}</b><div><i :style="width: {{ b.w }}; background: {{ b.c }}"></i></div></div></x-for>
-<div class="cmn">虛線是 1.5°C：各國約好，盡量不要超過這條線。</div>
+<div class="cmn">這幾條都是整個地球的溫度。虛線是 1.5°C：各國約好，盡量不要超過這條線。</div>
 </div>
 <a class="how" :href="{{ formula }}">升溫是怎麼算出來的？</a>
 </div>
@@ -282,14 +273,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 <x-part name="end"></x-part>
 </footer>
 </div>
-<dialog class="dlg" data-open="pick" aria-labelledby="pick-t">
-<div class="dh"><h2 id="pick-t">換一個國家</h2><button type="button" class="x" aria-label="關閉" @click="shut"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div>
-<label class="find"><span>找國家</span><input type="search" placeholder="輸入國名，例如肯亞" autocomplete="off" :value="{{ find.q }}" @input="find.set"></label>
-<div class="chips"><x-for each="find.areas" as="a"><button type="button" class="chip" :aria-pressed="{{ a.on }}" @click="a.pick">{{ a.n }}</button></x-for></div>
-<div class="lands"><x-for each="find.list" as="q"><button type="button" class="land" :aria-pressed="{{ q.on }}" @click="q.pick"><svg width="74" height="62" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" :html="{{ q.icon }}"></g></svg><b>{{ q.n }}</b><span>17 項有 {{ q.cnt }} 項能比</span></button></x-for></div>
-<x-if test="find.none"><p>還沒有這個國家的資料。目前有 24 國，之後會再增加。</p></x-if>
-<p>也可以直接點地球上深綠色的國家。</p>
-</dialog>
+<x-part name="picker"></x-part>
 <dialog class="dlg small" data-open="goal" aria-labelledby="goal-t">
 <div class="dh"><h2 id="goal-t"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" :stroke="{{ goal.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="{{ goal.d }}"></path></svg>{{ goal.n }} {{ goal.t }}</h2><button type="button" class="x" aria-label="關閉" @click="shut"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div>
 <div class="gs"><span class="gw">{{ goal.who }}</span><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ goal.b }}"></circle><path :d="{{ goal.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ goal.state }}</span></div>

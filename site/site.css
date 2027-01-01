@@ -13,8 +13,15 @@ html{scroll-padding-top:86px}
 .hd>a:first-child{display:flex;align-items:center;gap:10px;font-size:27px;line-height:1.1;white-space:nowrap}
 .bt{display:flex;align-items:center;gap:8px;min-height:50px;box-sizing:border-box;padding:0 18px;border:3px solid #17344C;border-radius:26px;background:#FFD34D;color:#17344C;font-family:inherit;font-size:18px;line-height:1.2;white-space:nowrap}
 .qc{display:none}
-@media (max-width:760px){html{scroll-padding-top:74px}.hd{padding:8px 14px;gap:8px}.hd>a:first-child{font-size:23px;gap:7px}.hd>a:first-child svg{width:44px;height:40px}.bt{min-height:46px;padding:0 12px;font-size:16px;gap:6px}
+.hr{display:flex;gap:9px}.bk{background:#FFFFFF}
+.qm{flex:none;width:50px;height:50px;padding:0;border:3px solid #17344C;border-radius:50%;background:#FFFFFF;color:#17344C;font-family:inherit;font-size:25px;line-height:1}.qm:hover{background:#FFF3C9}
+@media (max-width:760px){html{scroll-padding-top:74px}.hd{padding:8px 14px;gap:8px}.hd>a:first-child{font-size:23px;gap:7px}.hd>a:first-child svg{width:44px;height:40px}.bt{min-height:46px;padding:0 11px;font-size:16px;gap:6px}.qm{width:46px;height:46px;font-size:23px}.hr{gap:6px}.hd:has(.bk) .nm{display:none}
 .stuck .nm{display:none}.stuck .qc{display:flex;margin-right:auto;background:#FFFFFF}}
+
+/* 切換「整個地球」和國家、會轉的地球 */
+.sc1{display:flex;align-items:center;gap:10px;font-size:17px}.sc1>span{flex:none}.sc2{display:flex;border:3px solid #17344C;border-radius:27px;padding:2px;background:#FFFFFF}
+.sc2>button{min-height:44px;padding:0 16px;border:0;border-radius:22px;font-family:inherit;font-size:17px;white-space:nowrap}.sc2>.ar{width:44px;padding:0;background:#FFFFFF}.ar svg{display:block;margin:0 auto}
+.grab{position:absolute;left:19.53%;top:17.1%;width:60.94%;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.grab:active{cursor:grabbing}.grab:focus-visible{outline:4px solid #17344C;outline-offset:3px}
 
 /* 底部 */
 .ft{background:#17344C;color:#FFFFFF;padding:26px 0 0}
@@ -38,6 +45,8 @@ html{scroll-padding-top:86px}
 .end{padding:4px 15px max(22px,env(safe-area-inset-bottom))}.cw{flex-direction:column;text-align:center;gap:4px}.c1{display:contents}.lw{order:1;margin-bottom:6px}.dt{order:2}.ow{order:3}.by{order:4}
 }
 
+.cl3{display:inline-block;padding:12px 2px;margin:-12px 0;color:#FFFFFF;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.cl3:hover{color:#FFE9A8}
+
 /* 小視窗 */
 .dlg{width:min(820px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));box-sizing:border-box;padding:22px 26px 24px;border:3px solid #17344C;border-radius:28px;background:#D9EEF9;color:#17344C;font-size:16px;line-height:1.5;overscroll-behavior:contain}
 .dlg::backdrop{background:rgba(23,52,76,.55)}.dlg.small{width:min(480px,calc(100vw - 24px));background:#FFFFFF}
@@ -53,5 +62,6 @@ html{scroll-padding-top:86px}
 .dlg .go{margin-top:16px;width:100%}.dlg .src{display:inline-block;margin-top:12px;padding:8px 0;font-size:15px;text-decoration:underline}
 @media (max-width:760px){.dlg{padding:16px 15px 20px;border-radius:24px}.dh h2{font-size:24px}.lands{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.land svg{width:58px;height:49px}.land{font-size:13px}.land b{font-size:18px}.chips{gap:6px}.chip{padding:0 12px;font-size:15px}.dlg .gl2{font-size:19px}}
 
+.hp p{font-size:17px;line-height:1.6}.hp dl{margin:14px 0 0}.hp dl>div{padding:10px 0;border-top:1px solid #AEBECB}.hp dt{font-size:18px;line-height:1.4}.hp dd{margin:2px 0 0;font-size:16px;line-height:1.55;color:#33506A}
 /* 還在準備的頁面 */
 .soon{min-height:58vh;box-sizing:border-box;padding:56px 20px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}.soon h1{margin:0;font-size:38px;line-height:1.25;font-weight:400}.soon p{margin:0;max-width:560px;font-size:19px;line-height:1.6}.soon .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}

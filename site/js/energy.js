@@ -1,6 +1,7 @@
 // 能源頁：能源從哪裡來、換掉煤油氣要再蓋多少
 // 會變的數字都在 data/energy.json，這裡只有換算和句子
-import { mount, load, fail, homeLink, stick } from './page.js';
+import { mount, load, fail, homeLink, stick, before } from './page.js';
+import { help } from './help.js';
 import { ICON } from './icons.js';
 import { SRC, TINT, sum, join, divide, wait, percent } from './mix.js';
 
@@ -114,7 +115,7 @@ function start(D) {
     const need = burnt * D.swap / 365, home = need / 6.4;
     const t0 = n1(heat(tot)), t1 = n1(warm);
     return {
-    home: homeLink(state.k === first0 ? '' : c.c),
+    home: homeLink(state.k === state.first ? '' : c.c),
     hasGap: gap > 0, noGap: gap <= 0, cutAny: burnt > 0, moreAll: gap > 0 && times >= 1.15,
     k: { n: c.n, c: c.c, day: Math.round(day), life, tot: n1(tot),
     say: inMix === null ? c.n + '排的碳有 ' + share + '% 來自' + names[big] + '，是最大的來源。' : share - inMix >= 5 && inMix < 50 ? names[big] + '只提供' + c.n + ' ' + inMix + '% 的能源，卻占了全部排碳的 ' + share + '%。' : names[big] + '提供' + c.n + ' ' + inMix + '% 的能源，占了全部排碳的 ' + share + '%。' },
@@ -164,10 +165,11 @@ function start(D) {
   }
   mount(view, {
     date: D.date,
-    state: { k: first0, coal: null, oil: null, gas: null, f: null, pick: [true, true, false], way: 'fast', copy: 0, mine: [0.5, 0.5, 0], u: 0, more: false },
+    state: { k: first0, first: first0, coal: null, oil: null, gas: null, f: null, pick: [true, true, false], way: 'fast', copy: 0, mine: [0.5, 0.5, 0], u: 0, more: false, ...before().state },
     after: (state) => { const to = state.k ? '?c=' + K[state.k].c : ''; if (to !== location.search) history.replaceState(null, '', to || location.pathname); },
   });
   stick('.who');
+  help('energy');
   // 手機上國家是一排可以滑的按鈕，把選到的那一國滑到中間
   const row = document.querySelector('.who'), on = row.querySelector('[aria-pressed=true]');
   row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;

@@ -96,13 +96,13 @@ html{scroll-padding-top:69px}
 <div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
 <noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
 <template id="view">
-<header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><a class="bt" :href="{{ home }}">回首頁</a></header>
+<header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><div class="hr"><x-part name="back"></x-part><a class="bt" :href="{{ home }}">回首頁</a><x-part name="help"></x-part></div></header>
 <main>
 <section class="sx top"><div class="in">
 <h1>數據來源和公式</h1>
 <p>這個網站的每一個數字，都是用公開的免費資料算出來的。公式怎麼算、數字從哪裡來，都寫在這一頁。</p>
 <div class="pkc"><label for="who">用哪一個國家當例子？</label><select id="who" :value="{{ k }}" @change="pick"><x-for each="list" as="q"><option :value="{{ q.i }}">{{ q.n }}</option></x-for></select><span>下面的算式都會換成它的數字</span></div>
-<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#warm">升溫怎麼算</a><a class="tc" href="#good">怎樣算過得好</a><a class="tc" href="#sdg">17 項變好還是變差</a><a class="tc" href="#build">要再蓋多少才夠</a><a class="tc" href="#mix">怎麼分配最快蓋好</a><a class="tc" href="#star">誰是資優生</a><a class="tc" href="#hand">手動填的數字</a><a class="tc" href="#data">自動更新的資料</a><a class="tc" href="#limit">沒有算到的事</a></nav>
+<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#warm">升溫怎麼算</a><a class="tc" href="#good">怎樣算過得好</a><a class="tc" href="#sdg">17 項變好還是變差</a><a class="tc" href="#build">要再蓋多少才夠</a><a class="tc" href="#mix">怎麼分配最快蓋好</a><a class="tc" href="#star">誰是資優生</a><a class="tc" href="#report">報告書的結論</a><a class="tc" href="#hand">手動填的數字</a><a class="tc" href="#data">自動更新的資料</a><a class="tc" href="#limit">沒有算到的事</a></nav>
 </div></section>
 
 <section class="sx" id="warm"><div class="in">
@@ -116,7 +116,7 @@ html{scroll-padding-top:69px}
 <li>現在已經升高的溫度：{{ from }} 到 {{ full }} 年的平均，和 1861 到 1890 年比。資料來自 <a href="https://ourworldindata.org/grapher/temperature-anomaly" target="_blank" rel="noopener">HadCRUT5</a>。用五年平均，是因為單獨一年會忽冷忽熱。</li>
 <li>每多排 1 兆噸升溫 {{ best }}°C：這是聯合國氣候專家小組（IPCC）的最佳估計，寫在<a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" target="_blank" rel="noopener">第六次評估報告第一工作組決策者摘要 D.1.1</a>。</li>
 <li>「科學家估計大約落在」的範圍：同一份報告說，每多排 1 兆噸，升溫可能在 {{ low }} 到 {{ high }}°C 之間。把這兩個數字放進同一條算式，{{ n }}的例子就是 {{ range }}。</li>
-<li>「照現在這樣下去」：把每人一年的排碳，換成全世界現在的平均。</li>
+<li>「全世界都不改變」：把每人一年的排碳，換成全世界現在的平均。</li>
 <li>這裡假設從今年到 2050 年，每個人每年都排一樣多。所以它是換算，不是預測。</li>
 </ul>
 <h3>想守住 1.5°C，每人一年最多能排多少？</h3>
@@ -139,7 +139,7 @@ html{scroll-padding-top:69px}
 <section class="sx" id="sdg"><div class="in">
 <h2>17 項變好還是變差</h2>
 <p>聯合國在 2015 年訂下 <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">17 項永續發展目標</a>。每一項我們選一個最能代表它的數字，看它從 2015 年到現在，離理想的樣子變近還是變遠。</p>
-<ul class="ls"><li>離理想變近超過 3%，就是「變好」；變遠超過 3%，就是「變差」；其他是「差不多」。</li><li>沒有 2015 年的數字，就用前後兩年內最接近的那一年。最新的數字至少要到 2019 年，不然就不比較。</li></ul>
+<ul class="ls"><li>離理想變近超過 3%，就是「變好」；變遠超過 3%，就是「變差」；其他是「差不多」。如果寫出來的數字一模一樣，也算「差不多」。</li><li>沒有 2015 年的數字，就用前後兩年內最接近的那一年。最新的數字至少要到 2019 年，不然就不比較。</li></ul>
 <h3>{{ goalNote }}</h3>
 <div class="gt" role="table" :aria-label="{{ goalNote }}"><div class="gr gh" role="row"><span role="columnheader">目標</span><span role="columnheader">看哪一個數字</span><span role="columnheader">從前</span><span role="columnheader">現在</span><span role="columnheader">結果</span></div>
 <x-for each="goals" as="g"><div class="gr" role="row"><span role="cell">{{ g.g }}. {{ g.t }}</span><span role="cell"><a :href="{{ g.href }}" target="_blank" rel="noopener">{{ g.name }}</a>{{ g.wish }}</span><span role="cell">{{ g.a }}</span><span role="cell">{{ g.b }}</span><span role="cell"><b class="st" :style="background: {{ g.bg }}">{{ g.s }}</b></span></div></x-for>
@@ -185,6 +185,19 @@ html{scroll-padding-top:69px}
 <p>能源頁的「別人真的做到了」，是電腦照下面的條件，從全世界挑出來的。資料一更新，名單就會重排。</p>
 <ul class="ls"><li>人口五百萬以上，赤貧不到 1%，平均壽命不低於世界平均。</li><li>2015 年燒這種燃料排的碳，不低於世界平均。本來就很少燒的不算。</li><li>現在每人一年的排碳比 2015 年少，而且不到世界平均的兩倍。</li><li>把進口商品在國外排的碳也算進來，還是比 2015 年少 3% 以上。這樣就不會把工廠搬去國外，也算成減碳。</li><li>符合條件的國家，照每人少燒的比例排前三名。因為戰爭才少用能源的國家不列入。</li></ul>
 <p>卡片上「為什麼做得到」的說明是人工查證的，每一則都附出處。還沒查證的國家只放數字。</p>
+</div></section>
+
+<section class="sx" id="report"><div class="in">
+<h2>報告書的結論怎麼來</h2>
+<p>報告書的標題和每一段結論，都是電腦照下面的規則寫的。資料一更新，結論就會重寫，沒有人手動改。</p>
+<h3>環境、社會、治理與經濟，變好還是變差？</h3>
+<ul class="ls"><li>先看一組裡有幾項比得出來。沒有超過一半，就寫「資料還不夠」，不下結論。</li><li>比得出來的項目裡，超過一半變好就寫「變好了」，超過一半變差就寫「變差了」。</li><li>兩邊都沒有過半的時候，有好也有壞就寫「有好有壞」；只有變好的寫「好了一點」，只有變差的寫「差了一點」。</li><li>赤貧、吃不飽和排碳最要緊。這三項只要變差，就算其他大多變好，那一組也只會寫「有好有壞」。赤貧不到 3%、吃不飽不到 2.5% 的國家，小小的變化不算。</li></ul>
+<h3>「最該改的事」怎麼挑？</h3>
+<ul class="ls"><li>比 2015 年差，或是離理想的距離比世界平均多一成以上，差得越多排得越前面。國家最多列 3 件，整個地球最多列 4 件。</li><li>已經做得很好的項目不列，例如失業率不到 3%、用得到電的人超過 99%。</li><li>每人排碳和用掉的原料比世界平均少的國家，增加了也不列，因為那裡的人還需要更多東西才過得好。</li><li>對外援助的金額跟國家大小有關，不拿來比。</li></ul>
+<h3>「學習的對象」怎麼挑？</h3>
+<ul class="ls"><li>人口五百萬以上，每人用的能源和這個國家相差不到 4 倍。</li><li>2015 年的時候，和這個國家現在差不多或更差；後來離理想近了一成以上，現在也比這個國家好。</li><li>因為戰爭或危機，數字才變好的國家不列。一年之內突然跳一大截的，多半是統計方法改了，也不列。</li><li>排碳、再生能源、失業率、治安這些項目，只從日子過得好的國家和我們的 24 國裡面挑。</li><li>有三個國家是另外拿掉的：薩爾瓦多的兇殺案變少，是因為緊急狀態大量抓人；阿拉伯聯合大公國的國會議員有一半是指派的；哈薩克是內陸國，「海域」算的是裏海。</li><li>各國調查貧窮的方法不一樣，所以赤貧這一項不列學習的對象。</li></ul>
+<h3>「2030 年做得到嗎」怎麼算？</h3>
+<ul class="ls"><li>走了幾成 ＝（2015 年的數字 − 現在的數字）÷（2015 年的數字 − 目標）。</li><li>假設以後每年進步的速度，和 2015 年到現在一樣快，推算 2030 年會走到幾成。到了 100% 就是「來得及」。</li><li>這只是照現在的速度往前推。政策改變、戰爭或疫情，都會讓結果不一樣。</li></ul>
 </div></section>
 
 <section class="sx" id="hand"><div class="in">

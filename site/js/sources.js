@@ -1,5 +1,7 @@
 // 數據來源和公式：每個公式都用現在的資料算一次給人看
-import { mount, load, fail } from './page.js';
+import { mount, load, fail, before } from './page.js';
+import { help } from './help.js';
+import { TITLE } from './goals.js';
 import { SRC, TINT, sum, divide, wait, percent } from './mix.js';
 
 const OWID = 'https://ourworldindata.org/grapher/';
@@ -7,17 +9,6 @@ const OWID = 'https://ourworldindata.org/grapher/';
 const GOALS = [[1, '消除貧窮', 'low'], [2, '消除飢餓', 'low'], [3, '健康', 'low'], [4, '教育', 'high'], [5, '性別平等', 'half'], [6, '乾淨的水', 'high'], [7, '能源', 'high'], [8, '就業', 'low'], [9, '創新', 'high'],
   [10, '減少不平等', 'low'], [11, '城市', 'low'], [12, '負責任的消費', 'low'], [13, '氣候行動', 'low'], [14, '海洋生態', 'high'], [15, '陸地生態', 'high'], [16, '和平與正義', 'low'], [17, '全球夥伴', 'high']];
 const WISH = { low: '越低越好', high: '越高越好', half: '越接近一半越好' };
-// 資料的中文名稱
-const TITLE = {
-  'temperature-anomaly': '全球平均溫度', 'annual-co2-emissions-per-country': '一年排出的二氧化碳', 'co-emissions-per-capita': '每人一年排出的二氧化碳', 'population-with-un-projections': '人口，到 2100 年的推估',
-  'life-expectancy': '平均壽命', 'share-of-population-in-extreme-poverty': '赤貧人口的比例', 'prevalence-of-undernourishment': '長期吃不飽的人口比例', 'child-mortality': '每 1,000 個孩子有幾個活不到 5 歲',
-  'cross-country-literacy-rates': '識字的大人比例', 'completion-rate-of-lower-secondary-education': '讀完國中的比例', 'share-of-women-in-parliament': '國會議員裡的女性比例', 'proportion-using-safely-managed-drinking-water': '喝得到安全飲水的人口比例',
-  'share-of-the-population-with-access-to-electricity': '用得到電的人口比例', 'share-electricity-renewables': '電裡面再生能源的比例', 'unemployment-rate': '失業率', 'share-of-individuals-using-the-internet': '會上網的人口比例', 'gini-coefficient-wb': '貧富差距指數',
-  'pm25-air-pollution': '空氣中的 PM2.5', 'material-footprint-per-capita': '每人一年用掉的原料', 'domestic-material-consumption-per-capita': '每人一年用掉的原料（國內）', 'fish-stocks-within-sustainable-levels': '沒有被抓過頭的魚群比例', 'marine-protected-areas': '設成保護區的海域比例',
-  'red-list-index': '物種安全分數（紅色名錄指數）', 'homicide-rate-unodc': '每 10 萬人有幾人遭人殺害', 'ti-corruption-perception-index': '清廉分數', 'foreign-aid-given-net': '對外援助的金額',
-  'per-capita-energy-use': '每人一年用掉的能源', 'wind-generation': '風力發電量', 'solar-energy-consumption': '太陽能發電量', 'nuclear-energy-generation': '核能發電量', 'installed-solar-pv-capacity': '太陽能板的總裝置量',
-  'cumulative-installed-wind-energy-capacity-gigawatts': '風車的總裝置量', 'land-area-km': '土地面積',
-};
 const GROUPS = [['地球和能源', ['temperature-anomaly', 'co-emissions-per-capita', 'annual-co2-emissions-per-country', 'population-with-un-projections', 'per-capita-energy-use', 'wind-generation', 'solar-energy-consumption', 'nuclear-energy-generation', 'installed-solar-pv-capacity', 'cumulative-installed-wind-energy-capacity-gigawatts', 'land-area-km']]];
 GROUPS.push(['人和社會', Object.keys(TITLE).filter((k) => !GROUPS[0][1].includes(k))]);
 const FUEL = ['煤', '石油', '天然氣'];
@@ -72,10 +63,11 @@ function start([H, E, C]) {
       goalNote: '「' + c.n + '」的 17 項',
     };
   }
-  mount(view, { date: H.date, state: { k: Math.max(0, list.findIndex((q) => q.c === want)) }, after: (state) => history.replaceState(null, '', (state.k || want ? '?c=' + list[state.k].c : location.pathname) + location.hash) });
+  mount(view, { date: H.date, state: { k: Math.max(0, list.findIndex((q) => q.c === want)), ...before().state }, after: (state) => history.replaceState(null, '', (state.k || want ? '?c=' + list[state.k].c : location.pathname) + location.hash) });
+  help('sources');
   // 內容是後來才長出來的，所以要自己捲到網址指定的那一段
   const mark = location.hash && document.getElementById(location.hash.slice(1));
-  if (mark) document.fonts.ready.then(() => mark.scrollIntoView());
+  if (mark && !before().y) document.fonts.ready.then(() => mark.scrollIntoView());
 }
 
 Promise.all(['home', 'energy', 'check'].map((n) => load('data/' + n + '.json'))).then(start).catch(fail);

@@ -117,6 +117,35 @@ export function stick(mark) {
   look();
 }
 
+// <dialog data-open="名稱">：狀態裡的同名欄位有值就打開，關掉就清成 0
+export function dialogs(state, set) {
+  for (const d of document.querySelectorAll('dialog[data-open]')) {
+    const want = Boolean(state[d.dataset.open]);
+    if (want && !d.open) d.showModal(); else if (!want && d.open) d.close();
+    if (d.dataset.ready) continue;
+    d.dataset.ready = '1';
+    d.addEventListener('close', () => { if (state[d.dataset.open]) set({ [d.dataset.open]: 0 }); });
+    d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
+  }
+}
+
+// 從本站其他頁面進來的，才有「回上一頁」
+const here = new URL('.', location.href).href, came = document.referrer.startsWith(here) && document.referrer.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0] && history.length > 1;
+// 按「回上一頁」回來的時候，把剛才的狀態和捲到哪裡還原
+const again = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward', slot = 'at:' + location.pathname.split('/').pop();
+export const before = () => { try { return again ? JSON.parse(sessionStorage.getItem(slot)) || {} : {}; } catch { return {}; } };
+const note = (state) => { try { sessionStorage.setItem(slot, JSON.stringify({ state, y: Math.round(scrollY) })); } catch { /* 瀏覽器不給存也沒關係 */ } };
+
+// 頁面裡面的連結（#開頭）只捲動，不多留一筆瀏覽紀錄，「回上一頁」才會真的回到上一頁
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a[href^="#"]'), to = a && document.getElementById(a.getAttribute('href').slice(1));
+  if (!to || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1');
+  to.focus({ preventScroll: true });
+});
+
 // 把頁面長出來。view(狀態, 改狀態) 回傳畫面要用的所有資料
 export function mount(view, { state = {}, date = '', after } = {}) {
   const root = document.getElementById('app'), from = document.getElementById('view').content;
@@ -124,8 +153,11 @@ export function mount(view, { state = {}, date = '', after } = {}) {
   root.textContent = '';
   const tree = build(from.childNodes, root, null);
   const set = (change) => { Object.assign(state, change); draw(); };
-  const draw = () => { tree.update({ date: date && day(date), home: homeLink(), ...view(state, set) }); if (after) after(state, set); };
+  const draw = () => { tree.update({ date: date && day(date), home: homeLink(), came, back: () => history.back(), ...view(state, set) }); if (after) after(state, set); };
   draw();
+  addEventListener('pagehide', () => note(state));
+  const was = before();
+  if (was.y) { const go = () => scrollTo(0, was.y); go(); document.fonts.ready.then(go); }
   return { state, set };
 }
 
