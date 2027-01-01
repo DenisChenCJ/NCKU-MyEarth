@@ -207,7 +207,7 @@ def main():
     changed = [n for n in sorted(series) if old and key(series[n]) != key(old.get(n, []))]
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     with open(os.path.join(a.out, "check.json"), "w", encoding="utf-8") as f:
-        json.dump({"checked_at_taipei": now, "series": len(status), "rows": sum(q["rows"] for q in status.values()), "kept_old": kept, "changed": changed,
+        json.dump({"checked_at_taipei": now, "series": len(status), "rows": sum(q["rows"] for q in status.values()), "compared_with_last": bool(old), "kept_old": kept, "changed": changed,
                    "detail": {n: {k: status[n][k] for k in ("state", "latest_year", "rows", "note")} for n in sorted(status)}},
                   f, ensure_ascii=False, indent=1)
     line = "%d 項資料、%s 筆，和上次不同 %d 項，沿用舊資料 %d 項，資料庫 %.1f MB，花了 %.0f 秒" % (
