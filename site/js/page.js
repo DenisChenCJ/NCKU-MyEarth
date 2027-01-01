@@ -1,0 +1,114 @@
+// 小型畫面程式，不靠任何套件。
+// 頁面的內容寫在 <template id="view"> 裡：
+//   {{ 名稱 }}            換成資料（名稱可以有點，例如 halo.t）
+//   :屬性="… {{ 名稱 }}"  屬性跟著資料變；:html 放插圖
+//   @click="名稱"         按下去要做的事
+//   <x-if test="名稱">、<x-for each="名稱" as="別名">
+//   <x-part name="名稱">  每頁共用的區塊，內容在 parts.js
+// 資料一變，只改有變的地方，拉桿和動畫才不會中斷。
+import { PARTS } from './parts.js';
+
+const get = (path, scope) => path.reduce((o, k) => (o == null ? undefined : o[k]), scope);
+
+function words(text) {
+  const bits = text.split(/\{\{\s*([\w$.]+)\s*\}\}/);
+  const paths = bits.map((b, i) => (i % 2 ? b.split('.') : b));
+  const alone = bits.length === 3 && !bits[0] && !bits[2];
+  return (scope) => {
+    if (alone) return get(paths[1], scope);
+    let out = '';
+    for (let i = 0; i < paths.length; i++) out += i % 2 ? get(paths[i], scope) ?? '' : paths[i];
+    return out;
+  };
+}
+
+function setter(el, name) {
+  if (name === 'html') return (v) => { el.innerHTML = v ?? ''; };
+  if (name === 'value') return (v) => { if (el.value !== String(v)) el.value = v; };
+  return (v) => {
+    if (v === false || v == null) el.removeAttribute(name);
+    else el.setAttribute(name, v === true ? '' : v);
+  };
+}
+
+// 照範本長出一段畫面。回傳 update（填資料）和 clear（整段拿掉）
+function build(list, parent, before) {
+  const nodes = [], updates = [], clears = [];
+  const add = (n) => { nodes.push(n); parent.insertBefore(n, before); return n; };
+  const watch = (read, write) => {
+    let was;
+    updates.push((scope) => { const v = read(scope); if (v !== was) write((was = v)); });
+  };
+  for (const t of list) {
+    if (t.nodeType === 3) {
+      const n = add(document.createTextNode(t.data));
+      if (t.data.includes('{{')) watch(words(t.data), (v) => { n.data = v ?? ''; });
+    } else if (t.nodeType !== 1) {
+      continue;
+    } else if (t.localName === 'x-if') {
+      const mark = add(document.createComment('')), path = t.getAttribute('test').split('.');
+      let on = null;
+      updates.push((scope) => {
+        const want = Boolean(get(path, scope));
+        if (want && !on) on = build(t.childNodes, mark.parentNode, mark);
+        if (!want && on) { on.clear(); on = null; }
+        if (on) on.update(scope);
+      });
+      clears.push(() => on && on.clear());
+    } else if (t.localName === 'x-for') {
+      const mark = add(document.createComment('')), path = t.getAttribute('each').split('.'), as = t.getAttribute('as'), made = [];
+      updates.push((scope) => {
+        const rows = get(path, scope) || [];
+        while (made.length > rows.length) made.pop().clear();
+        while (made.length < rows.length) made.push(build(t.childNodes, mark.parentNode, mark));
+        rows.forEach((row, i) => { const inner = Object.create(scope); inner[as] = row; made[i].update(inner); });
+      });
+      clears.push(() => made.forEach((m) => m.clear()));
+    } else {
+      const el = document.importNode(t, false), live = [];
+      for (const a of [...t.attributes]) {
+        if (a.name[0] === ':' || a.name[0] === '@') { el.removeAttribute(a.name); live.push(a); }
+      }
+      add(el);
+      if (t.childNodes.length) {
+        const inside = build(t.childNodes, el, null);
+        updates.push(inside.update);
+      }
+      for (const a of live) {
+        if (a.name[0] === ':') { watch(words(a.value), setter(el, a.name.slice(1))); continue; }
+        const path = a.value.split('.');
+        let now;
+        updates.push((scope) => { now = get(path, scope); });
+        el.addEventListener(a.name.slice(1), (ev) => now && now(ev));
+      }
+    }
+  }
+  return {
+    update: (scope) => { for (const u of updates) u(scope); },
+    clear: () => { clears.forEach((c) => c()); nodes.forEach((n) => n.remove()); },
+  };
+}
+
+export const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return y + ' 年 ' + m + ' 月 ' + d + ' 日'; };
+
+export const load = (path) => fetch(path, { cache: 'no-cache' }).then((r) => {
+  if (!r.ok) throw new Error(path + ' ' + r.status);
+  return r.json();
+});
+
+// 把頁面長出來。view(狀態, 改狀態) 回傳畫面要用的所有資料
+export function mount(view, { state = {}, date = '', after } = {}) {
+  const root = document.getElementById('app'), from = document.getElementById('view').content;
+  from.querySelectorAll('x-part').forEach((p) => { p.outerHTML = PARTS[p.getAttribute('name')]; });
+  root.textContent = '';
+  const tree = build(from.childNodes, root, null);
+  const set = (change) => { Object.assign(state, change); draw(); };
+  const draw = () => { tree.update({ date: date && day(date), ...view(state, set) }); if (after) after(state, set); };
+  draw();
+  return { state, set };
+}
+
+export function fail(error) {
+  console.error(error);
+  document.getElementById('app').innerHTML = '<div class="wait"><p>資料讀不到。請檢查網路，再重新整理一次。</p><button type="button" class="pill" onclick="location.reload()">重新整理</button></div>';
+}

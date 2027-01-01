@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<title>我的地球：能源從哪裡來、怎麼換</title>
+<meta name="description" content="24 個國家的能源從哪裡來、排多少碳，換掉煤、石油、天然氣要蓋多少風車、太陽能板和核電。每週自動更新。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" href="data/energy.json" as="fetch" crossorigin>
+<style>
+input:focus-visible{outline:3px solid #17344C;outline-offset:2px;border-radius:22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:28px;background:transparent;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:38px;height:38px;margin-top:-5px;border:3px solid #17344C;border-radius:50%;background:#FFD34D}
+input[type=range]::-moz-range-track{height:28px;background:transparent;border:0}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:38px;height:38px;border:3px solid #17344C;border-radius:50%;background:#FFD34D}
+.pg{container:pg/inline-size}
+.sk{display:none}
+@container pg (max-width: 760px){
+.hd{padding:10px 14px!important;gap:8px!important}.hd>a:first-child{font-size:23px!important}.tg{order:3;width:100%;font-size:16px!important}.bk{min-height:46px!important;font-size:16px!important;padding:0 14px!important}
+.sec{padding:18px 15px 22px!important}.h1{font-size:27px!important;word-break:keep-all;overflow-wrap:anywhere}.h2{font-size:24px!important}.lead{font-size:18px!important;text-align:left!important}
+.who{position:relative;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;margin:0 -15px;padding:2px 15px 8px}.ct{display:flex!important;flex:none;width:92px!important;font-size:17px!important}.more{display:none}
+.g3{grid-template-columns:minmax(0,1fr)!important}.g3:not(.swipe){flex-basis:100%!important}
+.swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -15px;padding:0 15px 6px}.swipe>div{flex:0 0 84%;box-sizing:border-box;scroll-snap-align:center}
+.out{display:none!important}.sk{display:flex;align-items:center;gap:14px;position:sticky;bottom:max(28px,env(safe-area-inset-bottom));z-index:5;padding:9px 15px;border:3px solid #17344C;border-radius:20px;font-size:15px;line-height:1.35}
+.bx{padding:14px 15px!important}.only svg{display:none}.rh{margin:0 -15px!important;padding:12px 15px!important}.bx.bx:has(.rh){padding-top:0!important}.rx[aria-pressed=false] .tp{display:none}
+}
+@container pg (min-width: 761px) and (max-width: 1080px){.mh{flex-wrap:wrap;gap:6px 10px!important}.mh>div{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
+<noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
+<template id="view">
+<div class="pg" style="width: 100%; box-sizing: border-box; font-family: Huninn, 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: #17344C; background: #17344C; overflow: clip">
+<header class="hd" style="background: #FFFFFF; border-bottom: 3px solid #17344C; padding: 12px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; font-size: 27px; line-height: 1.1; white-space: nowrap"><svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true" style="flex: none"><circle cx="25" cy="25" r="21" fill="#4DB3E2" stroke="#17344C" stroke-width="3"></circle><path d="M11 16c5-7 13-8 18-5 1 4-4 4-5 7-4 2-7 4-10 2-3-1-4-2-3-4ZM33 30c5-2 8 0 9 2-2 5-5 7-8 6-2-2-3-6-1-8Z" fill="#83C966"></path><circle cx="18" cy="26" r="2.4" fill="#17344C"></circle><circle cx="31" cy="24" r="2.4" fill="#17344C"></circle><path d="M20 33q6 5 11 -1" fill="none" stroke="#17344C" stroke-width="2.4" stroke-linecap="round"></path><path d="M30 34L47 41" stroke="#17344C" stroke-width="7" stroke-linecap="round"></path><path d="M30 34L45 40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path><circle cx="48" cy="41.5" r="5" fill="#FF7F5C" stroke="#17344C" stroke-width="2.4"></circle></svg><span>我的地球</span></a>
+<div class="tg" style="font-size: 20px; line-height: 1.35">地球變熱，四分之三是因為我們用能源</div>
+<a href="index.html" class="bk" style="display: flex; align-items: center; min-height: 48px; padding: 0 20px; box-sizing: border-box; background: #FFD34D; border: 3px solid #17344C; border-radius: 24px; font-size: 18px; white-space: nowrap">回首頁</a>
+</header>
+<main id="top">
+<section class="sec" style="background: #BFE7F7; padding: 20px 40px 28px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<div class="who" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 9px">
+<x-for each="countries" as="q"><button type="button" class="ct" :aria-pressed="{{ q.on }}" @click="q.pick" :style="width: 126px; padding: 7px 4px 6px; display: {{ q.d }}; flex-direction: column; align-items: center; gap: 2px; border-radius: 18px; background: {{ q.bg }}; font-size: 18px; line-height: 1.3; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer"><svg width="66" height="55" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" :html="{{ q.icon }}"></g></svg>{{ q.n }}</button>
+</x-for><button type="button" class="more" :aria-expanded="{{ more.on }}" @click="more.pick" style="width: 126px; padding: 7px 4px; border-radius: 18px; background: #FFFFFF; font-size: 17px; line-height: 1.3; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" style="display: block; margin: 0 auto 3px"><circle cx="17" cy="17" r="11" fill="#D9EEF9" stroke="#17344C" stroke-width="4"></circle><path d="M26 26L35 35" stroke="#17344C" stroke-width="5" stroke-linecap="round"></path></svg>{{ more.t }}</button>
+</div>
+<div style="font-size: 16px; line-height: 1.4; text-align: center">點一個國家，整頁都會換成它的資料</div>
+<h1 class="h1" style="margin: 0; font-size: 36px; line-height: 1.25; font-weight: 400; text-align: center">{{ k.n }}每人每天用掉 <span style="white-space: nowrap">{{ k.day }} 度能源</span></h1>
+<div class="lead" style="font-size: 20px; line-height: 1.5; text-align: center">{{ k.life }}</div>
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 18px 22px; display: flex; flex-direction: column; gap: 9px">
+<div style="font-size: 18px; line-height: 1.35">這些能源從哪裡來</div>
+<x-if test="hasMix">
+<div aria-hidden="true" style="display: flex; height: 40px; border: 3px solid #17344C; border-radius: 14px; overflow: hidden; background: #FFFFFF">
+<x-for each="mix" as="s">
+<div :style="width: {{ s.w }}; background: {{ s.c }}; box-sizing: border-box; border-right: {{ s.line }} solid #17344C"></div>
+</x-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; line-height: 1.4">
+<x-for each="mix" as="s">
+<span style="display: flex; align-items: center; gap: 7px"><span aria-hidden="true" :style="width: 16px; height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 5px; background: {{ s.c }}"></span>{{ s.t }}</span>
+</x-for>
+</div>
+</x-if>
+<x-if test="noMix">
+<div style="font-size: 16px; line-height: 1.5; background: #EEF1F4; border-radius: 14px; padding: 12px 16px">這個國家沒有完整的能源組成資料，先看下面排的碳。</div>
+</x-if>
+<div style="font-size: 18px; line-height: 1.35; margin-top: 6px">排出來的碳：每人一年 {{ k.tot }} 噸</div>
+<div aria-hidden="true" style="display: flex; height: 40px; border: 3px solid #17344C; border-radius: 14px; overflow: hidden; background: #FFFFFF">
+<x-for each="air" as="s">
+<div :style="width: {{ s.w }}; background: {{ s.c }}; box-sizing: border-box; border-right: {{ s.line }} solid #17344C"></div>
+</x-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; line-height: 1.4">
+<x-for each="air" as="s">
+<span style="display: flex; align-items: center; gap: 7px"><span aria-hidden="true" :style="width: 16px; height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 5px; background: {{ s.c }}"></span>{{ s.t }}</span>
+</x-for>
+</div>
+<div style="font-size: 20px; line-height: 1.4; margin-top: 2px">{{ k.say }}</div>
+</div>
+<h2 class="h2" style="margin: 8px 0 0; font-size: 29px; line-height: 1.3; font-weight: 400">給{{ k.n }}的三個建議</h2>
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<a :href="{{ a1.href }}" style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 5px"><span style="display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.3"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #17344C; color: #FFFFFF; font-size: 18px">1</span>{{ a1.t }}</span><span style="font-size: 17px; line-height: 1.5">{{ a1.b }}</span></a>
+<a :href="{{ a2.href }}" style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 5px"><span style="display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.3"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #17344C; color: #FFFFFF; font-size: 18px">2</span>{{ a2.t }}</span><span style="font-size: 17px; line-height: 1.5">{{ a2.b }}</span></a>
+<a :href="{{ a3.href }}" style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 5px"><span style="display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.3"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #17344C; color: #FFFFFF; font-size: 18px">3</span>{{ a3.t }}</span><span style="font-size: 17px; line-height: 1.5">{{ a3.b }}</span></a>
+</div>
+</div>
+</section>
+<section id="swap" class="sec" style="background: #FFF3C9; border-top: 3px solid #17344C; padding: 22px 40px 28px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2" style="margin: 0; font-size: 29px; line-height: 1.3; font-weight: 400">把燒的煤、油、氣換掉，地球會怎樣？</h2>
+<div style="font-size: 17px; line-height: 1.5">往右拉，就是改用乾淨的能源。綠色斜線是換掉的，其他顏色是還在燒的。</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px">
+<div class="g3" style="flex: 1 1 980px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 13px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="52" height="48" viewBox="0 0 52 48" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 40L4 28L14 14L30 8L44 18L48 34L42 42Z" fill="#55606B"></path><path d="M14 14L22 24L30 8M22 24L18 41M22 24L48 34" fill="none"></path></g></svg><div style="flex: 1; min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px"><span style="font-size: 23px; line-height: 1.25">煤</span><span style="font-size: 16px; line-height: 1.3">占排碳 {{ coal.share }}</span></div><div style="font-size: 15px; line-height: 1.35">多半拿去發電、煉鋼</div></div></div>
+<label for="coal-knob" style="font-size: 18px; line-height: 1.35">{{ coal.t }}</label>
+<div style="position: relative; height: 44px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 8px; height: 28px; box-sizing: border-box; border: 3px solid #17344C; border-radius: 14px; overflow: hidden; background: #55606B"><div :style="height: 100%; width: {{ coal.cut }}; background: repeating-linear-gradient(135deg, #D6F2C8 0 7px, #A6E08A 7px 14px)"></div></div>
+<input id="coal-knob" type="range" min="0" max="100" step="10" :value="{{ coal.v }}" :aria-valuetext="{{ coal.say }}" @input="coal.set" style="position: relative; display: block">
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 1.2"><span>照現在燒</span><span>全部換掉</span></div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 13px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="52" height="48" viewBox="0 0 52 48" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8V40C10 46 42 46 42 40V8Z" fill="#D08A45"></path><ellipse cx="26" cy="8" rx="16" ry="5" fill="#F0C08E"></ellipse><path d="M10 19C10 25 42 25 42 19M10 30C10 36 42 36 42 30" fill="none"></path></g></svg><div style="flex: 1; min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px"><span style="font-size: 23px; line-height: 1.25">石油</span><span style="font-size: 16px; line-height: 1.3">占排碳 {{ oil.share }}</span></div><div style="font-size: 15px; line-height: 1.35">多半拿去汽車、飛機、塑膠原料</div></div></div>
+<label for="oil-knob" style="font-size: 18px; line-height: 1.35">{{ oil.t }}</label>
+<div style="position: relative; height: 44px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 8px; height: 28px; box-sizing: border-box; border: 3px solid #17344C; border-radius: 14px; overflow: hidden; background: #D08A45"><div :style="height: 100%; width: {{ oil.cut }}; background: repeating-linear-gradient(135deg, #D6F2C8 0 7px, #A6E08A 7px 14px)"></div></div>
+<input id="oil-knob" type="range" min="0" max="100" step="10" :value="{{ oil.v }}" :aria-valuetext="{{ oil.say }}" @input="oil.set" style="position: relative; display: block">
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 1.2"><span>照現在燒</span><span>全部換掉</span></div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 13px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="52" height="48" viewBox="0 0 52 48" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M26 3C32 12 42 18 42 30C42 40 35 45 26 45C17 45 10 40 10 30C10 22 16 20 18 12C22 14 24 10 26 3Z" fill="#8CC4EE"></path><path d="M26 24C30 29 33 31 33 36C33 41 30 43 26 43C22 43 19 41 19 36C19 31 23 30 26 24Z" fill="#FFFFFF"></path></g></svg><div style="flex: 1; min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px"><span style="font-size: 23px; line-height: 1.25">天然氣</span><span style="font-size: 16px; line-height: 1.3">占排碳 {{ gas.share }}</span></div><div style="font-size: 15px; line-height: 1.35">多半拿去發電、燒熱水、暖氣</div></div></div>
+<label for="gas-knob" style="font-size: 18px; line-height: 1.35">{{ gas.t }}</label>
+<div style="position: relative; height: 44px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 8px; height: 28px; box-sizing: border-box; border: 3px solid #17344C; border-radius: 14px; overflow: hidden; background: #8CC4EE"><div :style="height: 100%; width: {{ gas.cut }}; background: repeating-linear-gradient(135deg, #D6F2C8 0 7px, #A6E08A 7px 14px)"></div></div>
+<input id="gas-knob" type="range" min="0" max="100" step="10" :value="{{ gas.v }}" :aria-valuetext="{{ gas.say }}" @input="gas.set" style="position: relative; display: block">
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 1.2"><span>照現在燒</span><span>全部換掉</span></div>
+</div>
+</div>
+<div role="status" class="out" style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 12px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true" style="flex: none"><circle cx="46" cy="46" r="44" :fill="{{ out.halo }}"></circle><circle cx="46" cy="46" r="32" fill="#86D3F2" stroke="#17344C" stroke-width="3.5"></circle><path d="M24 36C29 22 43 18 52 23C54 32 43 32 41 39C34 43 30 46 25 43ZM56 57C63 50 70 51 72 56C68 65 63 70 58 67C52 64 52 61 56 57Z" fill="#A6E08A" stroke="#17344C" stroke-width="2"></path></svg><div style="font-size: 17px; line-height: 1.35">如果全世界都像這樣，2050 年升溫</div></div>
+<div style="font-size: 46px; line-height: 1.05">{{ out.t }}</div>
+<div style="font-size: 16px; line-height: 1.45">每人一年排 {{ out.was }} → {{ out.pc }} 噸<br>{{ out.gap }}</div>
+<button type="button" @click="reset" style="min-height: 44px; border-radius: 22px; background: #FFFFFF; font-size: 17px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">回到現在</button>
+</div>
+</div>
+<div class="sk" aria-hidden="true" :style="background: {{ out.halo }}"><span style="font-size: 31px; line-height: 1; white-space: nowrap">{{ out.t }}</span><span>每人 {{ out.was }} → {{ out.pc }} 噸<br>{{ out.gap }}</span></div>
+</div>
+</section>
+<section id="build" class="sec" style="background: #E1ECFB; border-top: 3px solid #17344C; padding: 22px 40px 28px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2" style="margin: 0; font-size: 29px; line-height: 1.3; font-weight: 400">{{ gap.t }}</h2>
+<div style="font-size: 17px; line-height: 1.5">{{ gap.b }}</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 24px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="bx" style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.3; font-weight: 400"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #17344C; color: #FFFFFF; font-size: 19px">1</span>想用什麼來補？</h3>
+<div style="font-size: 17px; line-height: 1.35">只用一種</div>
+<div class="only" style="display: flex; gap: 8px">
+<button type="button" :aria-pressed="{{ r0.on }}" @click="r0.pick" :style="flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 4px; border-radius: 18px; background: {{ r0.bg }}; font-size: 16px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer"><svg width="26" height="30" viewBox="0 0 40 46" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 22L17 44H23Z" fill="#FFFFFF"></path><path d="M20 20L18 3C23 6 24 13 20 20ZM20 20L35 28C29 31 23 28 20 20ZM20 20L5 28C5 22 11 17 20 20Z" fill="#FFFFFF"></path><circle cx="20" cy="20" r="3" fill="#FFD34D"></circle></g></svg>全用風車</button>
+<button type="button" :aria-pressed="{{ r1.on }}" @click="r1.pick" :style="flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 4px; border-radius: 18px; background: {{ r1.bg }}; font-size: 16px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer"><svg width="26" height="30" viewBox="0 0 40 46" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 8H35L31 36H5Z" fill="#4D86C6"></path><path d="M18 8L14 36M27 8L23 36M8 17H34M6 27H32" fill="none"></path><path d="M18 36V43" fill="none"></path></g></svg>全用太陽能</button>
+<button type="button" :aria-pressed="{{ r2.on }}" @click="r2.pick" :style="flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 4px; border-radius: 18px; background: {{ r2.bg }}; font-size: 16px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer"><svg width="26" height="30" viewBox="0 0 40 46" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 44C15 32 14 20 10 12H30C26 20 25 32 31 44Z" fill="#E9EDF0"></path><path d="M13 12C10 4 17 2 20 5C24 0 32 5 27 12" fill="#FFFFFF"></path></g></svg>全用核電</button>
+</div>
+<div style="font-size: 17px; line-height: 1.35; margin-top: 6px">或照別國的比例，混著用</div>
+<div style="display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 14px; line-height: 1.4"><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 4px; background: #8A96A1"></span>燒煤油氣</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 4px; background: #8466C4"></span>核能</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 4px; background: #5FA8DC"></span>水力</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 4px; background: #8FD6AC"></span>風力</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 4px; background: #FFD34D"></span>太陽能</span><span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 4px; background: #D9BFA0"></span>其他</span></div>
+<x-for each="recipes" as="r"><x-if test="r.copy"><button type="button" :aria-pressed="{{ r.on }}" @click="r.pick" class="rx" :style="display: flex; flex-direction: column; gap: 4px; padding: 8px 14px 9px; border-radius: 18px; background: {{ r.bg }}; text-align: left; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px"><span style="font-size: 20px; line-height: 1.3">{{ r.n }}</span><span style="font-size: 15px">{{ r.tag }}</span></span><span aria-hidden="true" style="display: flex; height: 24px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; overflow: hidden"><x-for each="r.bar" as="b"><span :style="width: {{ b.w }}; background: {{ b.c }}"></span></x-for></span><span class="tp" style="font-size: 15px; line-height: 1.4">{{ r.top }}</span></button></x-if><x-if test="r.only"><div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 14px 9px; border: 3px dashed #17344C; border-radius: 18px"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px"><span style="font-size: 20px; line-height: 1.3">{{ r.n }}</span><span style="font-size: 15px">{{ r.tag }}</span></span><span aria-hidden="true" style="display: flex; height: 24px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; overflow: hidden"><x-for each="r.bar" as="b"><span :style="width: {{ b.w }}; background: {{ b.c }}"></span></x-for></span><span class="tp" style="font-size: 15px; line-height: 1.4">{{ r.top }}</span><span style="font-size: 15px; line-height: 1.4">要有高山和大河，沒辦法照抄。</span></div></x-if>
+</x-for><div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 14px 9px; border-radius: 18px; background: #EEF1F4"><span style="font-size: 17px; line-height: 1.3">對照一下：{{ k.n }}現在的電</span><span aria-hidden="true" style="display: flex; height: 24px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; overflow: hidden"><x-for each="own.bar" as="b"><span :style="width: {{ b.w }}; background: {{ b.c }}"></span></x-for></span><span style="font-size: 15px; line-height: 1.4">{{ own.t }}</span></div>
+</div>
+<div class="sk" aria-hidden="true" style="background: #FFD34D"><span style="font-size: 19px; line-height: 1.2; white-space: nowrap">{{ gap.tag }}</span><span style="font-size: 16px">{{ gap.brief }}</span></div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="bx" style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.3; font-weight: 400"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #17344C; color: #FFFFFF; font-size: 19px">2</span>先少用一點呢？</h3>
+<div style="display: flex; gap: 8px">
+<button type="button" :aria-pressed="{{ u0.on }}" @click="u0.pick" :style="flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 4px; border-radius: 23px; background: {{ u0.bg }}; font-size: 16px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">照現在用</button>
+<button type="button" :aria-pressed="{{ u10.on }}" @click="u10.pick" :style="flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 4px; border-radius: 23px; background: {{ u10.bg }}; font-size: 16px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">少用 10%</button>
+<button type="button" :aria-pressed="{{ u20.on }}" @click="u20.pick" :style="flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 4px; border-radius: 23px; background: {{ u20.bg }}; font-size: 16px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">少用 20%</button>
+</div>
+<div style="font-size: 17px; line-height: 1.5">{{ gap.less }}</div>
+</div>
+<div class="bx" role="status" style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 0 20px 18px; display: flex; flex-direction: column; gap: 13px; overflow: hidden">
+<div class="rh" style="margin: 0 -20px; padding: 13px 20px; background: #FFD34D; border-bottom: 3px solid #17344C; display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.3; font-weight: 400"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #17344C; color: #FFFFFF; font-size: 19px">3</span>{{ gap.head }}</h3><div style="font-size: 17px; line-height: 1.4">{{ gap.how }}</div></div>
+<x-if test="wind.on">
+<div style="display: flex; gap: 13px; padding-top: 0">
+<svg width="42" height="48" viewBox="0 0 40 46" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 22L17 44H23Z" fill="#FFFFFF"></path><path d="M20 20L18 3C23 6 24 13 20 20ZM20 20L35 28C29 31 23 28 20 20ZM20 20L5 28C5 22 11 17 20 20Z" fill="#FFFFFF"></path><circle cx="20" cy="20" r="3" fill="#FFD34D"></circle></g></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="font-size: 16px; line-height: 1.35">大風車要再蓋<br><span style="font-size: 27px; line-height: 1.2">{{ wind.add }}</span></div>
+<div aria-hidden="true" :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ wind.wa }}; background: #A5C8F3"></div>
+<div style="font-size: 15px; line-height: 1.35">{{ wind.now }}</div>
+<div aria-hidden="true" :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ wind.wn }}; background: #D3DAE0"></div>
+<div style="font-size: 16px; line-height: 1.5">{{ wind.b }}</div>
+</div>
+</div>
+</x-if>
+<x-if test="sun.on">
+<div style="display: flex; gap: 13px; padding-top: 13px; border-top: 2px dashed #AEBECB">
+<svg width="42" height="48" viewBox="0 0 40 46" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 8H35L31 36H5Z" fill="#4D86C6"></path><path d="M18 8L14 36M27 8L23 36M8 17H34M6 27H32" fill="none"></path><path d="M18 36V43" fill="none"></path></g></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="font-size: 16px; line-height: 1.35">太陽能板要再蓋<br><span style="font-size: 27px; line-height: 1.2">{{ sun.add }}</span></div>
+<div aria-hidden="true" :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ sun.wa }}; background: #FFD34D"></div>
+<div style="font-size: 15px; line-height: 1.35">{{ sun.now }}</div>
+<div aria-hidden="true" :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ sun.wn }}; background: #D3DAE0"></div>
+<div style="font-size: 16px; line-height: 1.5">{{ sun.b }}</div>
+</div>
+</div>
+</x-if>
+<x-if test="nuc.on">
+<div style="display: flex; gap: 13px; padding-top: 13px; border-top: 2px dashed #AEBECB">
+<svg width="42" height="48" viewBox="0 0 40 46" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 44C15 32 14 20 10 12H30C26 20 25 32 31 44Z" fill="#E9EDF0"></path><path d="M13 12C10 4 17 2 20 5C24 0 32 5 27 12" fill="#FFFFFF"></path></g></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="font-size: 16px; line-height: 1.35">核電機組要再蓋<br><span style="font-size: 27px; line-height: 1.2">{{ nuc.add }}</span></div>
+<div aria-hidden="true" :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ nuc.wa }}; background: #CDBDF0"></div>
+<div style="font-size: 15px; line-height: 1.35">{{ nuc.now }}</div>
+<div aria-hidden="true" :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ nuc.wn }}; background: #D3DAE0"></div>
+<div style="font-size: 16px; line-height: 1.5">{{ nuc.b }}</div>
+</div>
+</div>
+</x-if>
+<x-if test="hasGap">
+<div style="background: #EEF1F4; border-radius: 16px; padding: 11px 15px"><div style="font-size: 18px; line-height: 1.4">要蓋多久？</div><div style="font-size: 16px; line-height: 1.55">{{ gap.pace }}</div></div>
+</x-if>
+<x-if test="noGap">
+<div style="font-size: 18px; line-height: 1.55">{{ gap.why }}</div>
+</x-if>
+<x-if test="cutAny">
+<div style="background: #D6F2C8; border-radius: 16px; padding: 11px 15px"><div style="font-size: 18px; line-height: 1.4">做到了會怎樣？</div><div style="font-size: 16px; line-height: 1.55">{{ gap.after }}</div></div>
+</x-if>
+<x-if test="hasGap">
+<div style="font-size: 15px; line-height: 1.6">{{ gap.note }}</div>
+</x-if>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="learn" class="sec" style="background: #DDF3E4; border-top: 3px solid #17344C; padding: 22px 40px 28px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2" style="margin: 0; font-size: 29px; line-height: 1.3; font-weight: 400">別人真的做到了</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="font-size: 18px">這十年減得最多的資優生：</span><button type="button" :aria-pressed="{{ tcoal.on }}" @click="tcoal.pick" :style="min-height: 44px; padding: 0 20px; border-radius: 22px; background: {{ tcoal.bg }}; font-size: 17px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">煤</button><button type="button" :aria-pressed="{{ toil.on }}" @click="toil.pick" :style="min-height: 44px; padding: 0 20px; border-radius: 22px; background: {{ toil.bg }}; font-size: 17px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">石油</button><button type="button" :aria-pressed="{{ tgas.on }}" @click="tgas.pick" :style="min-height: 44px; padding: 0 20px; border-radius: 22px; background: {{ tgas.bg }}; font-size: 17px; font-family: inherit; color: #17344C; border: 3px solid #17344C; cursor: pointer">天然氣</button></div>
+<div class="g3 swipe" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<x-for each="stars" as="m"><div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 13px 17px 14px; display: flex; flex-direction: column; gap: 7px">
+<div class="mh" style="display: flex; align-items: center; gap: 10px"><svg width="46" height="54" viewBox="0 0 50 58" aria-hidden="true" style="flex: none"><path d="M12 3H38L31 24H19Z" fill="#FF7F5C" stroke="#17344C" stroke-width="3" stroke-linejoin="round"></path><circle cx="25" cy="38" r="17" :fill="{{ m.medal }}" stroke="#17344C" stroke-width="3"></circle><text x="25" y="45" text-anchor="middle" font-size="20" fill="#17344C">{{ m.i }}</text></svg><div style="flex: 1; min-width: 0; font-size: 24px; line-height: 1.2">{{ m.n }}</div><div style="font-size: 27px; line-height: 1.1; color: #1F7656; white-space: nowrap">少了 {{ m.p }}%</div></div>
+<div style="font-size: 15px; line-height: 1.35">每人一年燒{{ fuelname }}排的碳</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.2"><span style="flex: none; width: 36px">2015</span><div style="flex: 1; min-width: 0"><div :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ m.wa }}; background: #D3DAE0"></div></div><span style="flex: none; width: 58px">{{ m.a }} 噸</span></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.2"><span style="flex: none; width: 36px">{{ m.y }}</span><div style="flex: 1; min-width: 0"><div :style="height: 18px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 9px; width: {{ m.wb }}; background: {{ fuelcolor }}"></div></div><span style="flex: none; width: 58px">{{ m.b }} 噸</span></div>
+<div style="font-size: 16px; line-height: 1.5">{{ m.see }}{{ m.story }}</div>
+<div style="font-size: 15px; line-height: 1.45">每人總排碳 {{ m.t0 }} → {{ m.t1 }} 噸；連進口商品一起算，也少了 {{ m.dc }}%</div>
+<a :href="{{ m.href }}" target="_blank" rel="noopener" style="font-size: 14px; line-height: 1.4; text-decoration: underline; padding: 6px 0">{{ m.src }}</a>
+</div>
+</x-for>
+</div>
+<div style="font-size: 15px; line-height: 1.6">從全世界選：人口五百萬以上、日子過得好、現在排碳不算多，而且連進口商品一起算也真的變少。資料一更新，名單就會重排。</div>
+<x-if test="oilNote">
+<div style="font-size: 15px; line-height: 1.6">{{ oilNote }}</div>
+</x-if>
+</div>
+</section>
+<section id="me" class="sec" style="background: #FFFFFF; border-top: 3px solid #17344C; padding: 22px 40px 28px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2" style="margin: 0; font-size: 29px; line-height: 1.3; font-weight: 400">那我可以做什麼？</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 18px">
+<div class="bx" style="flex: 1 1 480px; min-width: 0; border: 3px solid #17344C; border-radius: 22px; padding: 16px 20px; display: flex; flex-direction: column; gap: 11px">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.3; font-weight: 400">我自己就能做</h3>
+<x-if test="isTW">
+<div style="background: #FFF3C9; border-radius: 16px; padding: 12px 16px; font-size: 17px; line-height: 1.5">全台灣的冷氣都調高 1 度，省下的電大約等於 {{ acTurbines }} 支大風車一整年發的電。</div>
+</x-if>
+<div style="font-size: 15px; line-height: 1.4">一個人一年大約能少排多少碳，各國研究的中位數</div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.35"><div style="display: flex; justify-content: space-between; gap: 12px"><span>不開車，或改開電動車</span><span style="white-space: nowrap">1.7 噸以上</span></div><div style="height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 8px; width: 100%; background: #FFD34D"></div></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.35"><div style="display: flex; justify-content: space-between; gap: 12px"><span>少搭一趟長途飛機</span><span style="white-space: nowrap">1.7 噸以上</span></div><div style="height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 8px; width: 100%; background: #FFD34D"></div></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.35"><div style="display: flex; justify-content: space-between; gap: 12px"><span>家裡改用再生能源的電</span><span style="white-space: nowrap">1.6 噸</span></div><div style="height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 8px; width: 94%; background: #FFD34D"></div></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.35"><div style="display: flex; justify-content: space-between; gap: 12px"><span>房子整修，加強隔熱</span><span style="white-space: nowrap">0.9 噸</span></div><div style="height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 8px; width: 53%; background: #FFD34D"></div></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.35"><div style="display: flex; justify-content: space-between; gap: 12px"><span>改吃全素</span><span style="white-space: nowrap">0.8 噸</span></div><div style="height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 8px; width: 47%; background: #FFD34D"></div></div>
+</div>
+<div class="bx" style="flex: 1 1 480px; min-width: 0; border: 3px solid #17344C; border-radius: 22px; padding: 16px 20px; display: flex; flex-direction: column; gap: 11px">
+<h3 style="margin: 0; font-size: 23px; line-height: 1.3; font-weight: 400">要大家一起改的</h3>
+<div style="background: #E1ECFB; border-radius: 16px; padding: 12px 16px; font-size: 17px; line-height: 1.5">{{ together }}</div>
+<div style="font-size: 15px; line-height: 1.4">{{ k.n }}的溫室氣體從哪裡來（前五名，不含森林）</div>
+<x-for each="sectors" as="s">
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.35"><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ s.n }}</span><span style="white-space: nowrap">{{ s.v }}</span></div><div :style="height: 16px; box-sizing: border-box; border: 2px solid #17344C; border-radius: 8px; width: {{ s.w }}; background: #A5C8F3"></div></div>
+</x-for>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft">
+<div class="fw">
+<h2 style="grid-area: h; margin: 0; font-size: 23px; line-height: 1.35; font-weight: 400">換算小抄</h2>
+<div class="fg swipe" style="grid-area: c; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px">
+<div class="fc" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #FFABC8"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M21 5C22 12 31 15 30 24C29 31 25 34 20 34C14 34 10 30 10 24C10 19 13 17 14 13C17 14 17 17 17 18C20 15 21 10 21 5Z" fill="#FFFFFF"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">煤、石油、天然氣</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">燒 1 度，大約用 0.4 度的電就能做同樣的事。</div></div></div>
+<div class="fc" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #A5C8F3"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 20L17 35H23Z" fill="#FFFFFF"></path><path d="M20 18L18 4C23 7 24 12 20 18ZM20 18L33 25C27 28 22 25 20 18ZM20 18L7 25C7 19 12 16 20 18Z" fill="#FFFFFF"></path><circle cx="20" cy="18" r="2.6" fill="#FFD34D"></circle></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">1 支大風車</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">一年發 3,561 萬度電，用台電離岸二期的估計。</div></div></div>
+<div class="fc" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #FFD34D"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M11 10H29L34 29H6Z" fill="#FFFFFF"></path><path d="M9 19H31M17 10L14 29M23 10L26 29M20 29V34" fill="none"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">1 片太陽能板</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">450 瓦、2 平方公尺大，照各國實際發電的表現來算。</div></div></div>
+<div class="fc" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #CDBDF0"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 33C15 24 15 18 13 11H27C25 18 25 24 28 33Z" fill="#FFFFFF"></path><path d="M16 7C18 4 22 8 25 5" fill="none"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">1 部核電機組</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">和核三廠的一部一樣大，95.1 萬瓩，一年有九成時間在發電。</div></div></div>
+<div class="fc" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #8FD6AC"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 27V20L11 18L14 11H26L30 18L34 20V27Z" fill="#FFFFFF"></path><circle cx="13" cy="28" r="3.6" fill="#FFD34D"></circle><circle cx="27" cy="28" r="3.6" fill="#FFD34D"></circle></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">1 公升汽油</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">大約 8.9 度能源，可以開 13 公里。</div></div></div>
+<div class="fc" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #8FD6AC"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 31V21H15V31ZM17 31V9H23V31ZM25 31V16H31V31Z" fill="#FFFFFF"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">「現在有」是換算的</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">把最新一年的發電量，換成一樣大的風車、板子和機組。</div></div></div>
+</div>
+<div style="grid-area: t; font-size: 14px; line-height: 1.6; color: #D9EEF9">這些都是粗估。資料出處和授權都列在「數據來源」頁。</div>
+<x-part name="links"></x-part>
+</div>
+<x-part name="end"></x-part>
+</footer>
+</div>
+</template>
+<script type="module" src="js/energy.js"></script>
+</body>
+</html>

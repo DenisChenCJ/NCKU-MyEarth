@@ -2,50 +2,290 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>我的地球（準備中）</title>
+<meta name="theme-color" content="#FFFFFF">
+<title>我的地球：能不能讓 100 個人都過得好，地球又不發燒？</title>
+<meta name="description" content="用公開資料看整個地球和 24 個國家過得好不好、地球有多熱，再自己配一顆地球。每週自動更新。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" href="data/home.json" as="fetch" crossorigin>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#BFE7F7;color:#17344C;font-family:Huninn,"PingFang TC","Microsoft JhengHei",sans-serif}
-main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:44px 18px 40px;text-align:center}
-main>svg{width:150px;height:134px}
-h1{margin:10px 0 4px;font-size:38px;line-height:1.25;font-weight:400}
-main>p{margin:0 0 24px;font-size:18px;line-height:1.6}
-dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-dl>div{background:#FFFFFF;border:3px solid #17344C;border-radius:22px;padding:16px 14px}
-dt{font-size:16px;line-height:1.4}dd{margin:4px 0 0;font-size:25px;line-height:1.35}
-footer{background:#2D5A79;color:#FFFFFF;padding:16px 18px 24px;font-size:14px;line-height:1.6;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;text-align:center}
-.dn{display:inline-block;position:relative;padding:12px 4px;margin:-12px -2px;font-size:17px;text-decoration:none;background:linear-gradient(90deg,#8FD6AC,#FFD34D 38%,#FFABC8 70%,#A5C8F3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.dn::after{content:"";position:absolute;left:4px;right:4px;bottom:9px;height:2px;border-radius:1px;background:linear-gradient(90deg,#8FD6AC,#FFD34D 38%,#FFABC8 70%,#A5C8F3)}
-.dn:focus-visible{outline:3px solid #FFD34D}
+input:focus-visible{outline:3px solid #17344C;outline-offset:2px;border-radius:22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{box-sizing:border-box;height:20px;border:3px solid #17344C;border-radius:10px;background:linear-gradient(90deg,#A6E08A,#FFE27A,#FFB078,#F0704E)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:36px;height:36px;margin-top:-11px;border:3px solid #17344C;border-radius:50%;background:#FFFFFF}
+input[type=range]::-moz-range-track{box-sizing:border-box;height:20px;border:3px solid #17344C;border-radius:10px;background:linear-gradient(90deg,#A6E08A,#FFE27A,#FFB078,#F0704E)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:36px;height:36px;border:3px solid #17344C;border-radius:50%;background:#FFFFFF}
+.pg{container:pg/inline-size}
+.mt,.ml,.av,.sk{display:none}
+@container pg (max-width: 760px){
+.hd{padding:10px 14px 12px!important;gap:10px!important}
+.hr{gap:10px!important}.hr>a{font-size:23px!important;gap:7px!important}.hr>a:first-child svg{width:44px;height:40px}
+.tw2{gap:7px!important}.tw2>a{min-height:46px!important;padding:0 11px!important;gap:6px!important;font-size:15px!important}.tw2 svg{width:17px;height:21px}.lx{display:none}
+.hg{order:3;width:100%;gap:0!important}.sc1{width:100%;gap:8px!important;font-size:15px!important}.sc1>span{flex:none}.sc2{flex:1}.sc2>button{flex:1;padding:0 4px!important}.sc2>button:last-child{flex:none}
+.lg{display:none!important}
+.ml{display:block;font-size:14px;line-height:1.35}.ml>div:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.mu{display:grid;grid-template-rows:0fr;text-align:center;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,.7,.25,1),opacity .3s ease}.mu.on{grid-template-rows:1fr;opacity:1}.mu>div{min-height:0;overflow:hidden}.mu span{display:block;padding-top:4px}
+.mt{display:flex;gap:8px}
+.nr{gap:0!important;flex-direction:column;flex-wrap:nowrap!important}.nh{display:none!important}
+.nv{display:grid!important;grid-template-rows:0fr;flex:none!important;width:100%;box-sizing:border-box;gap:0!important;padding:0 7px!important;opacity:0;visibility:hidden;transition:grid-template-rows .42s cubic-bezier(.22,.7,.25,1),padding .42s cubic-bezier(.22,.7,.25,1),opacity .3s ease,visibility 0s .42s}
+.nv.on{grid-template-rows:1fr;padding:7px!important;opacity:1;visibility:visible;transition-delay:0s}.nv>div{min-height:0;overflow:hidden}
+.ng6{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ng7{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hero{padding:14px 12px 12px!important}.cl{display:none}.h1{font-size:25px!important;line-height:1.3!important;word-break:keep-all;overflow-wrap:anywhere}
+.hw{margin-top:12px!important}.lc{display:contents!important}
+.md{order:1;flex-direction:row!important;width:100%;gap:8px!important}
+.md>button{flex:1;min-width:0;flex-direction:column;justify-content:flex-start;gap:4px!important;padding:8px 5px!important;font-size:14px!important;text-align:center!important;word-break:keep-all;overflow-wrap:anywhere}
+.gl{order:2;flex:none!important;width:121cqw;min-width:0!important;margin:0 calc(50% - 60.5cqw)}.cu,.ah{display:none}.av{display:inline}.tb{min-width:44px;min-height:44px;margin:-10px 0 0 -10px}
+.cs{order:3;width:100%;margin-top:0!important}.rc{order:4;flex:none!important;width:100%;max-width:none!important;gap:12px!important}.pc{order:5;width:100%;box-sizing:border-box;margin-top:0!important}
+.sk{display:flex;align-items:center;gap:12px;position:sticky;bottom:max(28px,env(safe-area-inset-bottom));z-index:5;margin-top:12px;padding:8px 14px;border:3px solid #17344C;border-radius:20px;font-size:17px;line-height:1.3}
+.tm{padding:12px 14px 16px!important}.tr{gap:10px!important}.tl{flex:1 1 100%!important}.tl>button{width:52px!important;height:52px!important}
+.ts{flex:1 1 100%!important;padding:0 24px 0 68px!important}.pa{width:54%;top:8px!important;font-size:14px!important}.fu{right:34px!important;width:34%!important;top:8px!important;font-size:14px!important}.pv{display:none}.q1{display:none}
+.cb{padding:14px!important}.cr{flex-direction:column;flex-wrap:nowrap!important;gap:3px!important}
+.bx{flex:none!important;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px!important;text-align:left!important}.op{font-size:18px!important}
+}
+@container pg (min-width: 1081px){.hw{flex-wrap:nowrap!important}.lc,.rc{flex:1 0 256px!important}}
+@container pg (min-width: 1081px) and (max-width: 1430px){.hr{gap:10px 14px!important}.hg{gap:10px 16px!important}.tw2>a:not(.eb) .lx{display:none}}
+@container pg (min-width: 1081px) and (max-width: 1340px){.hr{gap:10px!important}.hg{gap:10px 12px!important}.tw2{gap:8px!important}.tw2>a{padding:0 14px!important}.tw2 .lx{display:none}.bx{flex-basis:84px!important;padding:10px 3px!important}}
+@container pg (min-width: 761px) and (max-width: 1080px){
+.hw{align-items:flex-start!important;margin-top:12px!important}.lc{display:contents!important}.cl{display:none}
+.md{order:1;flex-direction:row!important;width:100%}.md>button{flex:1;min-width:0;justify-content:center;word-break:keep-all}
+.gl{order:2;flex:0 0 min(100%,760px)!important;margin:0 calc(50% - min(50%,380px))}
+.pc,.cs{order:3;flex:1 1 300px;min-width:0;box-sizing:border-box;margin-top:0!important}.rc{order:4;flex:1 1 300px!important;max-width:none!important}
+.tr{gap:10px!important}.tl,.ts{flex:1 1 100%!important}
+}
+@media (prefers-reduced-motion:reduce){.nv,.mu{transition:none!important}}
+.tile{padding:0;border:0;color:#17344C;font-family:inherit;cursor:pointer}.tile:hover{filter:brightness(.96)}
+.grab{position:absolute;left:19.53%;top:17.1%;width:60.94%;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.grab:active{cursor:grabbing}.grab:focus-visible{outline:4px solid #17344C;outline-offset:3px}
+.tip{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:max-content;max-width:60%;padding:9px 16px;border:3px solid #17344C;border-radius:18px;background:#FFFFFF;font-size:16px;line-height:1.4;text-align:center;pointer-events:none}
+input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);height:84px;opacity:0;cursor:grab;touch-action:pan-y}input.yr::-webkit-slider-runnable-track{height:84px;border:0;background:none}input.yr::-webkit-slider-thumb{width:56px;height:84px;margin:0;border:0;border-radius:0}input.yr::-moz-range-track{height:84px;border:0;background:none}input.yr::-moz-range-thumb{width:56px;height:84px;border:0;border-radius:0}
+.th{flex:none;padding:5px 11px;border:3px solid #17344C;border-radius:16px;font-size:16px;line-height:1.25;text-align:center}
+.yr:focus-visible+.tb2{outline:3px solid #17344C;outline-offset:2px;border-radius:26px}
 </style>
 </head>
 <body>
-<main>
-<svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true" style="flex: none"><circle cx="25" cy="25" r="21" fill="#4DB3E2" stroke="#17344C" stroke-width="3"></circle><path d="M11 16c5-7 13-8 18-5 1 4-4 4-5 7-4 2-7 4-10 2-3-1-4-2-3-4ZM33 30c5-2 8 0 9 2-2 5-5 7-8 6-2-2-3-6-1-8Z" fill="#83C966"></path><circle cx="18" cy="26" r="2.4" fill="#17344C"></circle><circle cx="31" cy="24" r="2.4" fill="#17344C"></circle><path d="M20 33q6 5 11 -1" fill="none" stroke="#17344C" stroke-width="2.4" stroke-linecap="round"></path><path d="M30 34L47 41" stroke="#17344C" stroke-width="7" stroke-linecap="round"></path><path d="M30 34L45 40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path><circle cx="48" cy="41.5" r="5" fill="#FF7F5C" stroke="#17344C" stroke-width="2.4"></circle></svg>
-<h1>我的地球</h1>
-<p>網站還在準備中。資料每週一會自己更新，下面是最近一次的結果。</p>
-<dl aria-live="polite">
-<div><dt>上次檢查資料</dt><dd id="when">讀取中</dd></div>
-<div><dt>手上的資料</dt><dd id="rows">讀取中</dd></div>
-<div><dt id="co2y">台灣每人一年排碳</dt><dd id="co2">讀取中</dd></div>
-</dl>
+<div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
+<noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
+<template id="view">
+<div class="pg" style="width: 100%; box-sizing: border-box; font-family: Huninn, 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: #17344C; background: #BFE7F7; overflow: clip">
+<header class="hd" style="background: #FFFFFF; border-bottom: 3px solid #17344C; padding: 12px 24px; display: flex; flex-direction: column; gap: 12px; position: relative">
+<div class="hr" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; font-size: 27px; line-height: 1.1; white-space: nowrap"><svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true" style="flex: none"><circle cx="25" cy="25" r="21" fill="#4DB3E2" stroke="#17344C" stroke-width="3"></circle><path d="M11 16c5-7 13-8 18-5 1 4-4 4-5 7-4 2-7 4-10 2-3-1-4-2-3-4ZM33 30c5-2 8 0 9 2-2 5-5 7-8 6-2-2-3-6-1-8Z" fill="#83C966"></path><circle cx="18" cy="26" r="2.4" fill="#17344C"></circle><circle cx="31" cy="24" r="2.4" fill="#17344C"></circle><path d="M20 33q6 5 11 -1" fill="none" stroke="#17344C" stroke-width="2.4" stroke-linecap="round"></path><path d="M30 34L47 41" stroke="#17344C" stroke-width="7" stroke-linecap="round"></path><path d="M30 34L45 40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path><circle cx="48" cy="41.5" r="5" fill="#FF7F5C" stroke="#17344C" stroke-width="2.4"></circle></svg><span>我的地球</span></a>
+<div class="hg" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px">
+<div class="sc1" style="display: flex; align-items: center; gap: 10px; font-size: 17px"><span>這 17 項看的是</span><div class="sc2" style="display: flex; border: 3px solid #17344C; border-radius: 27px; padding: 2px; background: #FFFFFF"><button type="button" :aria-pressed="{{ w.on }}" @click="w.pick" :style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: {{ w.bg }}; color: {{ w.fg }}; font-family: inherit; font-size: 17px">整個地球</button><button type="button" :aria-pressed="{{ c.on }}" @click="c.pick" :aria-label="{{ c.say }}" :style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: {{ c.bg }}; color: {{ c.fg }}; font-family: inherit; font-size: 17px">{{ c.n }}</button><button type="button" aria-label="換一個國家" aria-haspopup="dialog" @click="open" style="width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display: block; margin: 0 auto"><path d="M3 5.5L8 10.5L13 5.5" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div></div>
+<div :class="lg {{ m.any }}" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.35">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px"><span>和 2015 年比</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#1F7656"></circle><path d="M9 13.5V5M5.5 8.5L9 5L12.5 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>變好</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#C24A1C"></circle><path d="M9 4.5V13M5.5 9.5L9 13L12.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>變差</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#5B6B7A"></circle><path d="M5.5 7H12.5M5.5 11H12.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>差不多</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#7C8D9B"></circle><path d="M6.6 7a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.7M9 13.4h.01" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>沒有資料</span></div>
+<div style="font-size: 14px">這 17 項是聯合國在 2015 年訂的，約好 2030 年做到</div>
+</div>
+</div>
+<div class="tw2" style="display: flex; gap: 10px"><a :href="{{ energy }}" class="eb" aria-label="能源從哪裡來、怎麼換" style="display: flex; align-items: center; gap: 8px; min-height: 54px; padding: 0 18px; box-sizing: border-box; background: #D6F2C8; border: 3px solid #17344C; border-radius: 27px; font-size: 18px; white-space: nowrap"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M13 2L3 16H10L8 26L19 11H12Z" fill="#FFD34D" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path></svg><span>能源<span class="lx">從哪來</span></span></a><a :href="{{ rep.href }}" style="display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 20px; box-sizing: border-box; background: #FFD34D; border: 3px solid #17344C; border-radius: 27px; font-size: 18px; white-space: nowrap"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M4 3H17L23 9V25H4Z" fill="#FFFFFF" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path><path d="M9 20V16M13.5 20V11M18 20V14" stroke="#17344C" stroke-width="2.5" stroke-linecap="round"></path></svg><span><span class="lx">{{ rep.n }} ESG </span>報告書</span></a></div>
+</div>
+<div class="mt">
+<button type="button" :aria-expanded="{{ m.Eo }}" @click="m.Et" :style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 7px; border: 3px solid {{ m.El }}; border-radius: 18px; background: #8FD6AC; color: #17344C; font-family: inherit; font-size: 15px; line-height: 1.25"><span style="font-size: 25px; line-height: 1.1">E</span><span style="white-space: nowrap">環境</span><span style="display: flex; align-items: center; gap: 4px; font-size: 14px"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#1F7656"></circle><path d="M9 13.5V5M5.5 8.5L9 5L12.5 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ m.Eu }}<span aria-hidden="true" style="width: 3px"></span><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#C24A1C"></circle><path d="M9 4.5V13M5.5 9.5L9 13L12.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ m.Ed }}</span></button>
+<button type="button" :aria-expanded="{{ m.So }}" @click="m.St" :style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 7px; border: 3px solid {{ m.Sl }}; border-radius: 18px; background: #FFABC8; color: #17344C; font-family: inherit; font-size: 15px; line-height: 1.25"><span style="font-size: 25px; line-height: 1.1">S</span><span style="white-space: nowrap">社會</span><span style="display: flex; align-items: center; gap: 4px; font-size: 14px"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#1F7656"></circle><path d="M9 13.5V5M5.5 8.5L9 5L12.5 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ m.Su }}<span aria-hidden="true" style="width: 3px"></span><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#C24A1C"></circle><path d="M9 4.5V13M5.5 9.5L9 13L12.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ m.Sd }}</span></button>
+<button type="button" :aria-expanded="{{ m.Go }}" @click="m.Gt" :style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 7px; border: 3px solid {{ m.Gl }}; border-radius: 18px; background: #A5C8F3; color: #17344C; font-family: inherit; font-size: 15px; line-height: 1.25"><span style="font-size: 25px; line-height: 1.1">G</span><span style="white-space: nowrap">治理與經濟</span><span style="display: flex; align-items: center; gap: 4px; font-size: 14px"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#1F7656"></circle><path d="M9 13.5V5M5.5 8.5L9 5L12.5 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ m.Gu }}<span aria-hidden="true" style="width: 3px"></span><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#C24A1C"></circle><path d="M9 4.5V13M5.5 9.5L9 13L12.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ m.Gd }}</span></button>
+</div>
+<div class="ml">
+<div><span>和 2015 年比</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#1F7656"></circle><path d="M9 13.5V5M5.5 8.5L9 5L12.5 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>變好</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#C24A1C"></circle><path d="M9 4.5V13M5.5 9.5L9 13L12.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>變差</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#5B6B7A"></circle><path d="M5.5 7H12.5M5.5 11H12.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>差不多</span><span style="display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" fill="#7C8D9B"></circle><path d="M6.6 7a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.7M9 13.4h.01" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>沒有資料</span></div>
+<div :class="mu {{ m.any }}"><div><span>這 17 項是聯合國在 2015 年訂的，約好 2030 年做到</span></div></div>
+</div>
+<div class="nr" style="display: flex; flex-wrap: wrap; gap: 12px">
+<nav aria-label="E 環境" :class="nv {{ m.E }}" style="flex: 6 1 360px; min-width: 0; background: #DDF3E4; border-radius: 20px; padding: 7px; display: flex; flex-direction: column; gap: 6px">
+<div class="nh" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-radius: 14px; background: #8FD6AC; font-size: 20px"><span style="font-size: 28px; line-height: 1">E</span><span>環境</span></div>
+<div class="ng6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px">
+<x-for each="sdgE" as="s">
+<button type="button" @click="s.pick" aria-haspopup="dialog" :aria-label="{{ s.say }}" class="tile" :style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 84px; border-radius: 13px; background: {{ s.bg }}; font-size: 15px; line-height: 1.15; text-align: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F7656" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="{{ s.d }}"></path></svg><span style="font-size: 14px">{{ s.n }}</span><span style="white-space: nowrap">{{ s.t }}</span><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true" style="position: absolute; right: 4px; top: 4px"><circle cx="9" cy="9" r="9" :fill="{{ s.b }}"></circle><path :d="{{ s.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</x-for>
+</div>
+</nav>
+<nav aria-label="S 社會" :class="nv {{ m.S }}" style="flex: 7 1 420px; min-width: 0; background: #FFE6EF; border-radius: 20px; padding: 7px; display: flex; flex-direction: column; gap: 6px">
+<div class="nh" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-radius: 14px; background: #FFABC8; font-size: 20px"><span style="font-size: 28px; line-height: 1">S</span><span>社會</span></div>
+<div class="ng7" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+<x-for each="sdgS" as="s">
+<button type="button" @click="s.pick" aria-haspopup="dialog" :aria-label="{{ s.say }}" class="tile" :style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 84px; border-radius: 13px; background: {{ s.bg }}; font-size: 15px; line-height: 1.15; text-align: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2326F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="{{ s.d }}"></path></svg><span style="font-size: 14px">{{ s.n }}</span><span style="white-space: nowrap">{{ s.t }}</span><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true" style="position: absolute; right: 4px; top: 4px"><circle cx="9" cy="9" r="9" :fill="{{ s.b }}"></circle><path :d="{{ s.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</x-for>
+</div>
+</nav>
+<nav aria-label="G 治理與經濟" :class="nv {{ m.G }}" style="flex: 4 1 240px; min-width: 0; background: #E1ECFB; border-radius: 20px; padding: 7px; display: flex; flex-direction: column; gap: 6px">
+<div class="nh" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-radius: 14px; background: #A5C8F3; font-size: 20px"><span style="font-size: 28px; line-height: 1">G</span><span>治理與經濟</span></div>
+<div class="ng4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px">
+<x-for each="sdgG" as="s">
+<button type="button" @click="s.pick" aria-haspopup="dialog" :aria-label="{{ s.say }}" class="tile" :style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 84px; border-radius: 13px; background: {{ s.bg }}; font-size: 15px; line-height: 1.15; text-align: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2B589F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="{{ s.d }}"></path></svg><span style="font-size: 14px">{{ s.n }}</span><span style="white-space: nowrap">{{ s.t }}</span><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true" style="position: absolute; right: 4px; top: 4px"><circle cx="9" cy="9" r="9" :fill="{{ s.b }}"></circle><path :d="{{ s.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</x-for>
+</div>
+</nav>
+</div>
+</header>
+<main id="top">
+<section class="hero" style="position: relative; padding: 14px 24px 12px">
+<svg viewBox="0 0 220 80" class="cl" width="230" height="84" aria-hidden="true" style="position: absolute; left: 18%; top: 60px"><path d="M30 66a22 22 0 0 1 4-43 34 34 0 0 1 62-6 28 28 0 0 1 46 14 18 18 0 0 1 8 35Z" fill="#FFFFFF"></path></svg>
+<svg viewBox="0 0 220 80" class="cl" width="200" height="73" aria-hidden="true" style="position: absolute; right: 15%; top: 72px"><path d="M30 66a22 22 0 0 1 4-43 34 34 0 0 1 62-6 28 28 0 0 1 46 14 18 18 0 0 1 8 35Z" fill="#FFFFFF"></path></svg>
+<h1 class="h1" style="position: relative; margin: 0; font-size: 34px; line-height: 1.2; font-weight: 400; text-align: center">能不能讓 100 個人都過得好，地球又不發燒？</h1>
+<div class="hw" style="position: relative; max-width: 1392px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px">
+<div class="lc" style="flex: 1 1 250px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 10px">
+<div class="md" style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" :aria-pressed="{{ see.on }}" @click="see.pick" :style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 4px 14px; border: 3px solid #17344C; border-radius: 18px; background: {{ see.bg }}; color: #17344C; font-family: inherit; font-size: 16px; line-height: 1.3; text-align: left"><span style="font-size: 32px; line-height: 1">看</span><span>轉動地球，點一個國家</span></button>
+<button type="button" :aria-pressed="{{ swap.on }}" @click="swap.pick" :style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 4px 14px; border: 3px solid #17344C; border-radius: 18px; background: {{ swap.bg }}; color: #17344C; font-family: inherit; font-size: 16px; line-height: 1.3; text-align: left"><span style="font-size: 32px; line-height: 1">換</span><span>讓全世界都像它</span></button>
+<button type="button" :aria-pressed="{{ tune.on }}" @click="tune.pick" :style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 4px 14px; border: 3px solid #17344C; border-radius: 18px; background: {{ tune.bg }}; color: #17344C; font-family: inherit; font-size: 16px; line-height: 1.3; text-align: left"><span style="font-size: 32px; line-height: 1">調</span><span>自己配一顆地球</span></button>
+</div>
+<x-if test="notT">
+<div class="pc" style="margin-top: 6px; background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 400">住在{{ who.place }}的人</h2>
+<div style="margin-top: -8px; font-size: 14px; line-height: 1.4">{{ who.when }}</div>
+<div style="display: flex; gap: 10px; font-size: 15px; line-height: 1.4"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="flex: none"><path d="M17 29C7 22 4 17 4 12a6.5 6.5 0 0 1 13-1.5 6.5 6.5 0 0 1 13 1.5c0 5-3 10-13 17Z" fill="#FFABC8" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path></svg><div><span style="font-size: 18px">{{ who.life }}</span><br>{{ who.life2 }}</div></div>
+<div style="display: flex; gap: 10px; font-size: 15px; line-height: 1.4"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="flex: none"><circle cx="17" cy="17" r="13" fill="#FFD34D" stroke="#17344C" stroke-width="2.5"></circle><path d="M17 10v14M13 13h8M13 21h8" stroke="#17344C" stroke-width="2.5" stroke-linecap="round"></path></svg><div><span style="font-size: 18px">{{ who.poor }}</span><br>{{ who.poor2 }}<br><span style="font-size: 14px">赤貧：一天不到 3 美元</span></div></div>
+<div style="display: flex; gap: 10px; font-size: 15px; line-height: 1.4"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="flex: none"><path d="M9 27a6 6 0 0 1 0-12 8 8 0 0 1 15-2 7 7 0 0 1 1 14Z" fill="#C6D0D8" stroke="#17344C" stroke-width="2.5" stroke-linejoin="round"></path></svg><div><span style="font-size: 18px">{{ who.co2 }}</span><br>{{ who.co22 }}</div></div>
+<a :href="{{ energy }}" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border: 3px solid #17344C; border-radius: 24px; background: #D6F2C8; font-size: 17px">看看碳從哪裡來</a>
+<button type="button" aria-haspopup="dialog" @click="open" style="min-height: 48px; border: 3px solid #17344C; border-radius: 24px; background: #D9EEF9; color: #17344C; font-family: inherit; font-size: 17px">{{ who.more }}</button>
+</div>
+</x-if>
+<x-if test="isT">
+<div class="cs" style="margin-top: 6px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 6px">
+<label for="en-knob" style="font-size: 18px; line-height: 1.3">每人用多少能源</label>
+<div style="display: flex; align-items: center; gap: 10px"><svg width="72" height="60" viewBox="0 0 100 84" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="ic" :html="{{ en.icon }}"></g></g></svg><div style="font-size: 15px; line-height: 1.35"><span style="font-size: 21px">像{{ en.n }}</span><br>{{ en.t }}<br>一年 {{ en.y }} 度</div></div>
+<div style="font-size: 14px; line-height: 1.35">電、汽油、瓦斯、煤全部換算成度</div>
+<input id="en-knob" type="range" min="0" max="7" step="1" :value="{{ en.i }}" :aria-valuetext="{{ en.say }}" @input="en.set">
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 1.2"><span>用得少</span><span>用得多</span></div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 6px">
+<label for="cl-knob" style="font-size: 18px; line-height: 1.3">能源有多乾淨</label>
+<div style="display: flex; align-items: center; gap: 10px"><svg width="72" height="60" viewBox="0 0 100 84" aria-hidden="true" style="flex: none"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="ic" :html="{{ cl.icon }}"></g></g></svg><div style="font-size: 15px; line-height: 1.35"><span style="font-size: 21px">像{{ cl.n }}</span><br>{{ cl.t }}</div></div>
+<input id="cl-knob" type="range" min="0" max="7" step="1" :value="{{ cl.i }}" :aria-valuetext="{{ cl.say }}" @input="cl.set">
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 1.2"><span>乾淨</span><span>髒</span></div>
+</div>
+<button type="button" @click="show" style="min-height: 48px; border: 3px solid #17344C; border-radius: 24px; background: #D9EEF9; color: #17344C; font-family: inherit; font-size: 17px">看一個做得到的組合</button>
+<div style="font-size: 14px; line-height: 1.45">{{ alone }}</div>
+</div>
+</x-if>
+</div>
+<div class="gl" style="position: relative; flex: 0 1 830px; min-width: 300px; aspect-ratio: 860 / 760">
+<svg viewBox="0 0 860 760" width="100%" height="100%" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M408 41Q430 56 452 41Q474 27 492 46Q510 66 535 57Q560 48 573 71Q586 94 613 92Q639 89 646 115Q653 141 679 144Q705 148 706 175Q707 201 731 211Q756 221 750 247Q744 273 766 288Q787 304 775 328Q764 351 781 372Q798 392 781 412Q764 433 775 456Q787 480 766 496Q744 511 750 537Q756 563 731 573Q707 583 706 609Q705 636 679 640Q653 643 646 669Q639 695 613 692Q586 690 573 713Q560 736 535 727Q510 718 492 738Q474 757 452 743Q430 728 408 743Q386 757 368 738Q350 718 325 727Q300 736 287 713Q274 690 247 692Q221 695 214 669Q207 643 181 640Q155 636 154 609Q153 583 129 573Q104 563 110 537Q116 511 94 496Q73 480 85 456Q96 433 79 412Q62 392 79 372Q96 351 85 328Q73 304 94 288Q116 273 110 247Q104 221 129 211Q153 201 154 175Q155 148 181 144Q207 141 214 115Q221 89 247 92Q274 94 287 71Q300 48 325 57Q350 66 368 46Q386 27 408 41Z" :fill="{{ halo.a }}"></path><path d="M406 72Q430 84 454 72Q478 59 497 78Q517 96 543 91Q570 86 583 110Q597 133 623 135Q650 138 656 164Q663 190 688 200Q713 210 711 237Q710 264 731 281Q752 297 744 323Q735 348 750 370Q766 392 750 414Q735 436 744 461Q752 487 731 503Q710 520 711 547Q713 574 688 584Q663 594 656 620Q650 646 623 649Q597 651 583 674Q570 698 543 693Q517 688 497 706Q478 725 454 712Q430 700 406 712Q382 725 363 706Q343 688 317 693Q290 698 277 674Q263 651 237 649Q210 646 204 620Q197 594 172 584Q147 574 149 547Q150 520 129 503Q108 487 116 461Q125 436 110 414Q94 392 110 370Q125 348 116 323Q108 297 129 281Q150 264 149 237Q147 210 172 200Q197 190 204 164Q210 138 237 135Q263 133 277 110Q290 86 317 91Q343 96 363 78Q382 59 406 72Z" :fill="{{ halo.b }}"></path></svg>
+<x-for each="people" as="p">
+<svg viewBox="0 0 40 46" aria-hidden="true" :style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 3.05%; aspect-ratio: 40 / 46; transform-origin: 50% 100%; transform: {{ p.t }}"><path d="M7 47 C7 27 33 27 33 47Z" :fill="{{ p.c }}" stroke="#17344C" stroke-width="2.4" stroke-linejoin="round"></path><circle cx="20" cy="18" r="12" :fill="{{ p.skin }}" stroke="#17344C" stroke-width="2.4"></circle><path d="M8 17 C7 2 33 2 32 17 C26 10 14 10 8 17Z" :fill="{{ p.hair }}"></path><circle cx="16" cy="19" r="1.8" fill="#17344C"></circle><circle cx="24" cy="19" r="1.8" fill="#17344C"></circle><path :d="{{ p.m }}" fill="none" stroke="#17344C" stroke-width="2" stroke-linecap="round"></path></svg>
+</x-for>
+<svg viewBox="0 0 860 760" width="100%" height="100%" aria-hidden="true" style="position: absolute; left: 0; top: 0"><g stroke="#17344C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" :html="{{ town }}"></g></svg>
+<svg viewBox="0 0 860 760" width="100%" height="100%" id="globe" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none"></svg>
+<div id="grab" class="grab" tabindex="0" role="img" aria-label="可以轉動的世界地圖地球。左右拖曳或按方向鍵轉動，點一個國家就會換成它的資料。也可以用「換一個國家」按鈕選。"></div>
+<x-if test="tip"><div class="tip" role="status">{{ tip }}</div></x-if>
+</div>
+<div class="rc" style="flex: 1 1 250px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 19px; line-height: 1.35">{{ heat.head }}</div>
+<div :style="font-size: 58px; line-height: 1; color: {{ heat.ink }}">{{ heat.t }}</div>
+<div style="font-size: 15px; line-height: 1.4">{{ heat.range }}</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.3">
+<x-for each="heat.bars" as="b"><div>{{ b.t }}<div :style="margin-top: 3px; height: 14px; border-radius: 7px; width: {{ b.w }}; background: {{ b.c }}"></div></div>
+</x-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.35">
+<div>光暈是地球的臉色：<span style="font-size: 21px">{{ halo.t }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 14px; line-height: 1.25; text-align: center">
+<div><div :style="height: 20px; box-sizing: border-box; border-radius: 10px; background: #A6E08A; border: {{ halo.g }} solid #17344C"></div>平穩<br>1 以下</div>
+<div><div :style="height: 20px; box-sizing: border-box; border-radius: 10px; background: #FFE27A; border: {{ halo.y }} solid #17344C"></div>微燒<br>1–1.5</div>
+<div><div :style="height: 20px; box-sizing: border-box; border-radius: 10px; background: #FFB078; border: {{ halo.o }} solid #17344C"></div>發燒<br>1.5–2</div>
+<div><div :style="height: 20px; box-sizing: border-box; border-radius: 10px; background: #F0704E; border: {{ halo.r }} solid #17344C"></div>高燒<br>2 以上</div>
+</div>
+</div>
+<x-if test="notT">
+<div style="background: #FFE6EF; border: 3px solid #17344C; border-radius: 22px; padding: 12px 16px; font-size: 17px; line-height: 1.45">{{ say }}</div>
+</x-if>
+<x-if test="isT">
+<div role="status" :style="background: {{ mix.bg }}; border: 3px solid #17344C; border-radius: 22px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.3"><div style="font-size: 21px">{{ mix.head }}</div><div style="display: flex; align-items: center; gap: 7px"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" :fill="{{ mix.poorc }}"></circle><path :d="{{ mix.poord }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ mix.poort }}</span></div><div style="display: flex; align-items: center; gap: 7px"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" :fill="{{ mix.foodc }}"></circle><path :d="{{ mix.foodd }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ mix.foodt }}</span></div><div style="display: flex; align-items: center; gap: 7px"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" :fill="{{ mix.lifec }}"></circle><path :d="{{ mix.lifed }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ mix.lifet }}</span></div><div style="display: flex; align-items: center; gap: 7px"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><circle cx="9" cy="9" r="9" :fill="{{ mix.airc }}"></circle><path :d="{{ mix.aird }}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ mix.airt }}</span></div><div style="font-size: 14px; line-height: 1.4">{{ mix.note }}</div></div>
+</x-if>
+</div>
+</div>
+<x-if test="isT">
+<div class="sk" aria-hidden="true" :style="background: {{ mix.bg }}"><span :style="font-size: 31px; line-height: 1; white-space: nowrap; color: {{ mix.ink }}">{{ mix.t }}</span><span>{{ mix.head }}</span></div>
+</x-if>
+</section>
+<x-if test="notT">
+<section aria-label="時間拉桿" class="tm" style="background: #FFD34D; border-top: 3px solid #17344C; padding: 14px 32px 18px">
+<div class="tr" style="max-width: 1376px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<div class="tl" style="flex: 0 0 300px; display: flex; align-items: center; gap: 16px">
+<button type="button" :aria-label="{{ time.say }}" @click="time.play" style="width: 64px; height: 64px; flex: none; border: 3px solid #17344C; border-radius: 50%; background: #FFFFFF; padding: 0; cursor: pointer"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="display: block; margin: 0 auto"><path :d="{{ time.icon }}" fill="#17344C" stroke="#17344C" stroke-width="3" stroke-linejoin="round"></path></svg></button>
+<label for="year" style="font-size: 16px; line-height: 1.2">時間拉到<br><span style="font-size: 44px; line-height: 1.05">{{ time.y }}</span></label>
+<div class="th" aria-hidden="true" :style="background: {{ halo.b }}">{{ heat.t }}<br>{{ halo.t }}</div>
+</div>
+<div class="ts" style="flex: 1 1 320px; min-width: 0; padding: 0 34px 0 112px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; gap: 20px; font-size: 16px; line-height: 1.3"><span>{{ past }}</span><span style="text-align: right">{{ future }}</span></div>
+<div style="position: relative; height: 84px">
+<div :style="position: absolute; left: 0; width: {{ time.now }}; top: 52px; height: 18px; background: #17344C; border-radius: 9px 0 0 9px"></div>
+<div :style="position: absolute; left: {{ time.now }}; right: 0; top: 52px; height: 18px; box-sizing: border-box; background: #FFFFFF; border: 3px dashed #17344C; border-left: 0"></div>
+<input id="year" class="yr" type="range" min="1950" max="2050" step="1" :value="{{ time.y }}" :aria-valuetext="{{ time.text }}" @input="time.set">
+<svg width="56" height="84" viewBox="0 0 56 90" aria-hidden="true" class="tb2" :style="position: absolute; left: {{ time.x }}; margin-left: -28px; top: 0; pointer-events: none"><path d="M28 30V64" stroke="#17344C" stroke-width="12" stroke-linecap="round"></path><path d="M28 32V62" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="28" cy="26" r="23" :fill="{{ halo.b }}" stroke="#17344C" stroke-width="4"></circle><path d="M16 21 q4 -9 13 -9" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path><rect x="8" y="52" width="40" height="22" rx="9" fill="#FFFFFF" stroke="#17344C" stroke-width="4"></rect></svg>
+</div>
+<div style="position: relative; height: 24px; font-size: 16px; line-height: 24px"><span style="position: absolute; left: 0">1950</span><span class="q1" style="position: absolute; left: 25%; transform: translateX(-50%); white-space: nowrap">1975</span><span style="position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap">2000</span><span :style="position: absolute; left: {{ time.now }}; transform: translateX(-50%); white-space: nowrap">今天</span><span style="position: absolute; right: 0; transform: translateX(50%)">2050</span></div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 18px">
+<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">壽命資料</span><span class="pv" style="position: absolute; left: 0; line-height: 16px">{{ has.life.t }}</span><div :style="position: absolute; left: {{ has.life.l }}; width: {{ has.life.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.life.bg }}"></div></div>
+<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">碳排資料</span><span class="pv" style="position: absolute; left: 0; line-height: 16px">{{ has.co2.t }}</span><div :style="position: absolute; left: {{ has.co2.l }}; width: {{ has.co2.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.co2.bg }}"></div></div>
+<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">貧窮資料</span><span class="pv" style="position: absolute; left: 0; line-height: 16px">{{ has.poor.t }}</span><div :style="position: absolute; left: {{ has.poor.l }}; width: {{ has.poor.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.poor.bg }}"></div></div>
+</div>
+</div>
+</div>
+</section>
+</x-if>
+<x-if test="isT">
+<section aria-label="怎麼算的" class="cb" style="background: #FFD34D; border-top: 3px solid #17344C; padding: 10px 32px 14px">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px">
+<h2 style="margin: 0; font-size: 21px; line-height: 1.3; font-weight: 400">怎麼算的？拉桿一動，數字就跟著動</h2>
+<div style="font-size: 14px; line-height: 1.4">「過得好」：每 100 人赤貧不到 1 人、吃不飽不到 5 人，平均壽命不低於世界平均 {{ world.life }} 歲</div>
+<a :href="{{ energy }}" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; background: #FFFFFF; border: 3px solid #17344C; border-radius: 22px; font-size: 17px">能源從哪裡來、怎麼換？</a>
+</div>
+<div class="cr" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div class="bx" style="flex: 1 1 132px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ mix.kwh }} 度</div><div style="font-size: 14px; line-height: 1.35">每人一年用的能源</div></div>
+<div aria-hidden="true" class="op" style="flex: none; align-self: center; font-size: 26px; line-height: 1">×</div>
+<div class="bx" style="flex: 1 1 132px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ mix.ci }} 克</div><div style="font-size: 14px; line-height: 1.35">每度能源排的 CO₂</div></div>
+<div aria-hidden="true" class="op" style="flex: none; align-self: center; font-size: 26px; line-height: 1">=</div>
+<div class="bx" style="flex: 1 1 132px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ mix.pc }} 噸</div><div style="font-size: 14px; line-height: 1.35">每人一年排的 CO₂</div></div>
+<div aria-hidden="true" class="op" style="flex: none; align-self: center; font-size: 26px; line-height: 1"><span class="ah">→</span><span class="av">↓</span></div>
+<div class="bx" style="flex: 1 1 132px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ mix.cum }} 兆噸</div><div style="font-size: 14px; line-height: 1.35">全世界 {{ world.start }}–2050 年共排</div></div>
+<div aria-hidden="true" class="op" style="flex: none; align-self: center; font-size: 26px; line-height: 1">×</div>
+<div class="bx" style="flex: 1 1 132px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ world.best }}°C</div><div style="font-size: 14px; line-height: 1.35">每 1 兆噸讓地球升溫</div></div>
+<div aria-hidden="true" class="op" style="flex: none; align-self: center; font-size: 26px; line-height: 1">+</div>
+<div class="bx" style="flex: 1 1 132px; min-width: 0; background: #FFFFFF; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ world.base }}°C</div><div style="font-size: 14px; line-height: 1.35">現在已經升溫</div></div>
+<div aria-hidden="true" class="op" style="flex: none; align-self: center; font-size: 26px; line-height: 1">=</div>
+<div class="bx" :style="flex: 1 1 132px; min-width: 0; background: {{ halo.b }}; border: 3px solid #17344C; border-radius: 18px; padding: 10px 8px; text-align: center"><div style="font-size: 24px; line-height: 1.25; white-space: nowrap">{{ mix.t }}</div><div style="font-size: 14px; line-height: 1.35">2050 年升溫</div></div>
+</div>
+</div>
+</section>
+</x-if>
 </main>
-<footer><span lang="en">© NCKU Smart Technology and Sustainable Living (115-1)</span><span lang="en">Designed by <a class="dn" href="https://denischencj.github.io/">Denis</a>, created by Claude</span></footer>
-<script>
-const put = (id, text) => { document.getElementById(id).textContent = text; };
-const get = (path) => fetch(path, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-get('data/check.json').then((d) => {
-  put('when', d.checked_at_taipei);
-  put('rows', d.series + ' 項，' + (d.rows / 10000).toFixed(0) + ' 萬筆');
-}).catch(() => { put('when', '讀不到資料'); put('rows', '讀不到資料'); });
-get('data/countries.json').then((d) => {
-  const t = d['co2:co2_per_capita'].Taiwan, y = Math.max(...Object.keys(t).map(Number));
-  put('co2y', '台灣每人一年排碳（' + y + ' 年）');
-  put('co2', t[y].toFixed(1) + ' 噸');
-}).catch(() => put('co2', '讀不到資料'));
-</script>
+<footer class="ft">
+<div class="fw">
+<h2 style="grid-area: h; margin: 0; font-size: 23px; line-height: 1.35; font-weight: 400">看數字之前，先知道三件事</h2>
+<div class="fg" style="grid-area: c; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px">
+<div class="fc" style="flex: 1 1 250px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #FFD34D"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 7H30V33H10Z" fill="#FFFFFF"></path><path d="M14 12H26M15 20H17M23 20H25M15 27H17M23 27H25" fill="none"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">這是換算，不是預測</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">{{ assume }}看看地球會變多熱。</div></div></div>
+<div class="fc" style="flex: 1 1 250px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #FFABC8"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M17 8C17 4 23 4 23 8V22A7 7 0 1 1 17 22Z" fill="#FFFFFF"></path><circle cx="20" cy="27" r="2.6" fill="#FF7F5C"></circle><path d="M20 14V24" fill="none"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">升溫怎麼算</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">用 IPCC 的公式：碳排得越多，升溫越高。這裡只算 CO₂，還沒算甲烷等其他氣體。</div></div></div>
+<div class="fc" style="flex: 1 1 250px; min-width: 0; display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px 16px; border-radius: 20px; background: #234A66"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #8FD6AC"><svg width="34" height="34" viewBox="0 0 40 40"><g stroke="#17344C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 31V21H15V31ZM17 31V9H23V31ZM25 31V16H31V31Z" fill="#FFFFFF"></path></g></svg></span><div style="min-width: 0"><div style="font-size: 18px; line-height: 1.35">資料誰都能查</div><div style="margin-top: 4px; font-size: 15px; line-height: 1.6; color: #D9EEF9">用的都是公開的免費資料，每一項的出處都列在「數據來源」頁。</div></div></div>
+</div>
+<x-part name="links"></x-part>
+</div>
+<x-part name="end"></x-part>
+</footer>
+</div>
+<dialog class="dlg" data-open="pick" aria-labelledby="pick-t">
+<div class="dh"><h2 id="pick-t">換一個國家</h2><button type="button" class="x" aria-label="關閉" @click="shut"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div>
+<label class="find"><span>找國家</span><input type="search" placeholder="輸入國名，例如肯亞" autocomplete="off" :value="{{ find.q }}" @input="find.set"></label>
+<div class="chips"><x-for each="find.areas" as="a"><button type="button" class="chip" :aria-pressed="{{ a.on }}" @click="a.pick">{{ a.n }}</button></x-for></div>
+<div class="lands"><x-for each="find.list" as="q"><button type="button" class="land" :aria-pressed="{{ q.on }}" @click="q.pick"><svg width="74" height="62" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" :html="{{ q.icon }}"></g></svg><b>{{ q.n }}</b><span>17 項有 {{ q.cnt }} 項能比</span></button></x-for></div>
+<x-if test="find.none"><p>還沒有這個國家的資料。目前有 24 國，之後會再增加。</p></x-if>
+<p>也可以直接點地球上深綠色的國家。</p>
+</dialog>
+<dialog class="dlg small" data-open="goal" aria-labelledby="goal-t">
+<div class="dh"><h2 id="goal-t"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" :stroke="{{ goal.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="{{ goal.d }}"></path></svg>{{ goal.n }} {{ goal.t }}</h2><button type="button" class="x" aria-label="關閉" @click="shut"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div>
+<div class="gs"><span class="gw">{{ goal.who }}</span><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ goal.b }}"></circle><path :d="{{ goal.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ goal.state }}</span></div>
+<p class="gl2">{{ goal.line }}</p>
+<x-if test="goal.was"><div class="two"><div><span>{{ goal.wy }} 年</span><b>{{ goal.was }}</b></div><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H26M18 2L27 10L18 18" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><span>{{ goal.ny }} 年</span><b>{{ goal.now }}</b></div></div></x-if>
+<x-if test="goal.more"><a class="pill go" :href="{{ energy }}">看能源從哪裡來、怎麼換</a></x-if>
+<x-if test="goal.src"><a class="src" :href="{{ goal.src }}" target="_blank" rel="noopener">看原始資料：Our World in Data</a></x-if>
+</dialog>
+</template>
+<script type="module" src="js/home.js"></script>
 </body>
 </html>

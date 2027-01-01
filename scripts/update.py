@@ -20,7 +20,10 @@ pm25-air-pollution material-footprint-per-capita domestic-material-consumption-p
 annual-co2-emissions-per-country fish-stocks-within-sustainable-levels marine-protected-areas red-list-index
 homicide-rate-unodc ti-corruption-perception-index foreign-aid-given-net co-emissions-per-capita
 per-capita-energy-use cumulative-installed-wind-energy-capacity-gigawatts installed-solar-pv-capacity
-wind-generation solar-energy-consumption nuclear-energy-generation""".split()
+wind-generation solar-energy-consumption nuclear-energy-generation temperature-anomaly land-area-km""".split()
+
+# 這張圖表有兩欄：到 2023 年是估計，之後是聯合國的推估，合成一條
+POPULATION = "population-with-un-projections"
 
 # 兩個大檔案，只留網站用得到的欄位
 FUELS = "coal oil gas nuclear hydro wind solar bioenergy other_renewables_excluding_bioenergy".split()
@@ -58,12 +61,15 @@ def number(text):
 
 
 def chart(slug):
-    """一張圖表 → 一個數列。數值在第四欄。"""
+    """一張圖表 → 一個數列。數值在第四欄；人口那張沒有估計值時用第五欄的推估。"""
     rows = csv.reader(io.StringIO(fetch(GRAPHER % slug)))
     head = next(rows)
     if [h.lower() for h in head[:3]] != ["entity", "code", "year"]:
         raise ValueError("欄位和預期不同：%s" % head[:4])
-    out = [(r[0], r[1], int(r[2]), number(r[3])) for r in rows]
+    last = 4 if slug == POPULATION else 3
+    if slug == POPULATION and (len(head) < 5 or "projected" not in head[4]):
+        raise ValueError("欄位和預期不同：%s" % head[3:6])
+    out = [(r[0], r[1], int(r[2]), next((v for v in map(number, r[3:last + 1]) if v is not None), None)) for r in rows]
     return {slug: [r for r in out if r[3] is not None]}
 
 
@@ -152,7 +158,7 @@ def main():
     a = a.parse_args()
     start, old = time.time(), read_old(a.old)
 
-    jobs = [(chart, s, GRAPHER % s, [s]) for s in CHARTS]
+    jobs = [(chart, s, GRAPHER % s, [s]) for s in CHARTS + [POPULATION]]
     jobs += [(table, t, CATALOG % TABLES[t][0], ["%s:%s" % (t, c) for c in TABLES[t][1]]) for t in TABLES]
     jobs += [(trace, i, "https://climatetrace.org", ["sector:" + i]) for i in COUNTRIES]
 

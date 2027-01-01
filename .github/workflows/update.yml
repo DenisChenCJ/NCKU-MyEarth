@@ -35,6 +35,9 @@ jobs:
       - name: 抓資料、檢查、存檔
         run: python3 scripts/update.py --old old.sqlite --db earth.sqlite --out data
 
+      - name: 算出網站要用的數字（算出來不合理就停下來，網站維持上一版）
+        run: python3 scripts/build.py --db earth.sqlite --out data
+
       - name: 把資料庫放到 Releases
         run: |
           gh release view data > /dev/null 2>&1 || gh release create data --title "最新資料庫" --notes "每週自動更新的 SQLite 資料庫，可以直接下載使用。"
