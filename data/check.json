@@ -1,0 +1,482 @@
+{
+ "checked_at_taipei": "2027-01-01 17:17",
+ "series": 79,
+ "rows": 517938,
+ "kept_old": [],
+ "detail": {
+  "annual-co2-emissions-per-country": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 30219,
+   "note": ""
+  },
+  "child-mortality": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 17066,
+   "note": ""
+  },
+  "co-emissions-per-capita": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 27238,
+   "note": ""
+  },
+  "co2:co2": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 30219,
+   "note": ""
+  },
+  "co2:co2_per_capita": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 27238,
+   "note": ""
+  },
+  "co2:coal_co2_per_capita": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 21535,
+   "note": ""
+  },
+  "co2:consumption_co2_per_capita": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 4780,
+   "note": ""
+  },
+  "co2:gas_co2_per_capita": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 17602,
+   "note": ""
+  },
+  "co2:oil_co2_per_capita": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 25293,
+   "note": ""
+  },
+  "completion-rate-of-lower-secondary-education": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 7240,
+   "note": ""
+  },
+  "cross-country-literacy-rates": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 2167,
+   "note": ""
+  },
+  "cumulative-installed-wind-energy-capacity-gigawatts": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 3343,
+   "note": ""
+  },
+  "domestic-material-consumption-per-capita": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 6167,
+   "note": ""
+  },
+  "energy:bioenergy_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6115,
+   "note": ""
+  },
+  "energy:biofuels_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 2674,
+   "note": ""
+  },
+  "energy:coal_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6651,
+   "note": ""
+  },
+  "energy:coal_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 4947,
+   "note": ""
+  },
+  "energy:gas_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6523,
+   "note": ""
+  },
+  "energy:gas_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 4746,
+   "note": ""
+  },
+  "energy:hydro_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 8549,
+   "note": ""
+  },
+  "energy:hydro_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 5246,
+   "note": ""
+  },
+  "energy:nuclear_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 9151,
+   "note": ""
+  },
+  "energy:nuclear_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 11350,
+   "note": ""
+  },
+  "energy:oil_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6630,
+   "note": ""
+  },
+  "energy:oil_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 5246,
+   "note": ""
+  },
+  "energy:other_renewables_excluding_bioenergy_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6128,
+   "note": ""
+  },
+  "energy:population": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 18319,
+   "note": ""
+  },
+  "energy:solar_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 7774,
+   "note": ""
+  },
+  "energy:solar_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 5252,
+   "note": ""
+  },
+  "energy:total_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 11281,
+   "note": ""
+  },
+  "energy:wind_electricity_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 7615,
+   "note": ""
+  },
+  "energy:wind_energy_per_capita_kwh": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 5252,
+   "note": ""
+  },
+  "fish-stocks-within-sustainable-levels": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 405,
+   "note": ""
+  },
+  "foreign-aid-given-net": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 4702,
+   "note": ""
+  },
+  "gini-coefficient-wb": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 2393,
+   "note": ""
+  },
+  "homicide-rate-unodc": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 4912,
+   "note": ""
+  },
+  "installed-solar-pv-capacity": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 4494,
+   "note": ""
+  },
+  "life-expectancy": {
+   "state": "新資料",
+   "latest_year": 2023,
+   "rows": 21565,
+   "note": ""
+  },
+  "marine-protected-areas": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 2392,
+   "note": ""
+  },
+  "material-footprint-per-capita": {
+   "state": "新資料",
+   "latest_year": 2022,
+   "rows": 391,
+   "note": ""
+  },
+  "nuclear-energy-generation": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 9951,
+   "note": ""
+  },
+  "per-capita-energy-use": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 11281,
+   "note": ""
+  },
+  "pm25-air-pollution": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 6912,
+   "note": ""
+  },
+  "prevalence-of-undernourishment": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 4976,
+   "note": ""
+  },
+  "proportion-using-safely-managed-drinking-water": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 4414,
+   "note": ""
+  },
+  "red-list-index": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 12013,
+   "note": ""
+  },
+  "sector:AUS": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:BRA": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:CAN": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:CHN": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:DEU": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:EGY": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:ESP": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:FRA": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:GBR": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:GRC": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:IDN": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:IND": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:ITA": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:JPN": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:KEN": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:KOR": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:MEX": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:NLD": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:PER": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:THA": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:TUR": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:TWN": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:USA": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "sector:ZAF": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 10,
+   "note": ""
+  },
+  "share-electricity-renewables": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 7615,
+   "note": ""
+  },
+  "share-of-individuals-using-the-internet": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6659,
+   "note": ""
+  },
+  "share-of-population-in-extreme-poverty": {
+   "state": "新資料",
+   "latest_year": 2026,
+   "rows": 2837,
+   "note": ""
+  },
+  "share-of-the-population-with-access-to-electricity": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 7140,
+   "note": ""
+  },
+  "share-of-women-in-parliament": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 16873,
+   "note": ""
+  },
+  "solar-energy-consumption": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 8536,
+   "note": ""
+  },
+  "ti-corruption-perception-index": {
+   "state": "新資料",
+   "latest_year": 2024,
+   "rows": 2312,
+   "note": ""
+  },
+  "unemployment-rate": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 6986,
+   "note": ""
+  },
+  "wind-generation": {
+   "state": "新資料",
+   "latest_year": 2025,
+   "rows": 8383,
+   "note": ""
+  }
+ }
+}
