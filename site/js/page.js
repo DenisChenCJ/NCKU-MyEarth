@@ -91,6 +91,9 @@ function build(list, parent, before) {
 
 export const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return y + ' 年 ' + m + ' 月 ' + d + ' 日'; };
 
+// 聯絡信箱。拆開寫，到處收集信箱的程式比較不容易抓到
+const MAIL = ['gtr6gb836', 'gmail.com'].join('@');
+
 export const load = (path) => fetch(path, { cache: 'no-cache' }).then((r) => {
   if (!r.ok) throw new Error(path + ' ' + r.status);
   return r.json();
@@ -114,6 +117,43 @@ export function stick(mark) {
   const hd = document.querySelector('.hd'), el = document.querySelector(mark);
   const look = () => hd.classList.toggle('stuck', el.getBoundingClientRect().bottom <= hd.offsetHeight + 2);
   addEventListener('scroll', look, { passive: true });
+  look();
+}
+
+// 捲到一半停下來的時候，自動把 mark 那一塊收完，或整塊露出來，不會只剩一截
+export function tuck(mark) {
+  const el = document.querySelector(mark), calm = matchMedia('(prefers-reduced-motion: reduce)'), ends = 'onscrollend' in window;
+  const ENOUGH = 30, REST = 120; // 捲超過 30 點就算想離開；很高的時候（手機展開按鈕），剩不到 120 點才收
+  let was = scrollY, down = true, touch = false, timer = 0;
+  const settle = () => {
+    const y = scrollY, full = el.offsetHeight;
+    if (y <= 0 || y >= full || touch || document.querySelector('dialog[open]') || el.querySelector(':focus-visible') || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    const tall = full > innerHeight * 0.6, gone = down ? y : full - y, rest = full - gone;
+    if (tall && rest > REST) return;
+    scrollTo({ top: (gone >= ENOUGH) === down ? full : 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  const soon = () => { clearTimeout(timer); timer = setTimeout(settle, 160); };
+  addEventListener('scroll', () => { if (scrollY !== was) down = scrollY > was; was = scrollY; if (!ends) soon(); }, { passive: true });
+  if (ends) addEventListener('scrollend', settle);
+  addEventListener('touchstart', () => { touch = true; }, { passive: true });
+  for (const k of ['touchend', 'touchcancel']) addEventListener(k, (ev) => { touch = ev.touches.length > 0; soon(); }, { passive: true });
+}
+
+// 固定在頁首下面的目錄：標出現在看到哪一段。手機放不下的時候，目錄自己往旁邊捲
+export function follow() {
+  const pin = document.querySelector('.pin'), nav = pin.querySelector('.toc'), links = [...nav.querySelectorAll('a')], spots = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  let now = -2;
+  const look = () => {
+    const line = nav.getBoundingClientRect().bottom + innerHeight * 0.18, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4, stuck = pin.getBoundingClientRect().top <= parseFloat(getComputedStyle(pin).top) + 2;
+    let i = end ? spots.length - 1 : -1;
+    if (stuck && !end) spots.forEach((s, k) => { if (s.getBoundingClientRect().top <= line) i = k; });
+    if (i === now) return;
+    now = i;
+    links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (nav.scrollWidth > nav.clientWidth) { const a = links[Math.max(0, i)]; nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
+  };
+  addEventListener('scroll', look, { passive: true });
+  addEventListener('resize', look);
   look();
 }
 
@@ -153,7 +193,7 @@ export function mount(view, { state = {}, date = '', after } = {}) {
   root.textContent = '';
   const tree = build(from.childNodes, root, null);
   const set = (change) => { Object.assign(state, change); draw(); };
-  const draw = () => { tree.update({ date: date && day(date), home: homeLink(), came, back: () => history.back(), ...view(state, set) }); if (after) after(state, set); };
+  const draw = () => { tree.update({ mail: MAIL, date: date && day(date), home: homeLink(), came, back: () => history.back(), ...view(state, set) }); if (after) after(state, set); };
   draw();
   addEventListener('pagehide', () => note(state));
   const was = before();

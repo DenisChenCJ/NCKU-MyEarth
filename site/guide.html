@@ -6,28 +6,143 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <title>我的地球：網站說明</title>
-<meta name="description" content="這一頁會說明怎麼看這個網站、數字怎麼算出來。內容正在寫。">
+<meta name="description" content="感謝提供資料的單位，說明我們為什麼做這個網站、它有什麼價值，以及老師可以怎麼用。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="doc.css">
+<style>
+/* 最上面：像電影片尾的感謝名單 */
+.sx.ty{position:relative;overflow:hidden;background:#17344C;color:#FFFFFF;padding-bottom:34px}.ty .in{position:relative;gap:12px}
+.ty .sky{position:absolute;left:0;top:0;width:100%;height:100%}
+.ty a{color:#FFFFFF}.ty a:hover{color:#FFE9A8}.ty a:focus-visible{outline-color:#FFD34D}
+.in h1.pg1{font-size:21px;line-height:1.4;color:#FFE9A8}
+.in h2.big{font-size:58px;line-height:1.1;letter-spacing:.01em}
+.hi{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0 36px}.hi>div{align-self:end}.hi p{font-size:20px;line-height:1.65;padding-top:16px}.hi svg{grid-column:2;grid-row:1/3;width:100%;height:auto}
+.cr{margin:8px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 28px}.cr>div{display:contents}
+.cr dt{padding:13px 0;text-align:right;color:#FFE9A8;font-size:16px;line-height:30px}.cr dd{margin:0;padding:13px 0;display:flex;flex-wrap:wrap;gap:0 26px;border-top:1px solid #3A6888;font-size:18px;line-height:30px}.cr>div:first-child dd{border-top:0;font-size:26px;line-height:36px;gap:0 34px}.cr>div:first-child dt{line-height:36px}
+.in .cr a{text-decoration-thickness:1px;text-decoration-color:#7FA3BC;text-underline-offset:5px}
+/* 為什麼 */
+.wy{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px 52px;align-items:start}.wy>div:first-child{display:flex;flex-direction:column;gap:14px}
+.th3{margin:0;padding:0;list-style:none}.th3 li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:2px solid #C6D3DD;line-height:1.5}.th3 li:first-child{border-top:0;padding-top:4px}.th3 svg{display:block}.th3 b{display:block;font-size:19px;font-weight:400}.th3 span{font-size:16px;color:#33506A}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:22px;margin-top:10px;padding-top:20px;border-top:3px solid #17344C}.ask svg{width:132px;height:auto}.in .ask p{font-size:33px;line-height:1.4}.ask mark{color:inherit;background:linear-gradient(transparent 60%,#FFD95C 60%,#FFD95C 93%,transparent 93%)}
+/* 原本的資料，變成什麼 */
+.in h3.vh{margin:14px 0 0;display:flex;align-items:center;gap:14px;font-size:25px}.vh i{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;box-sizing:border-box;border:3px solid #17344C;border-radius:50%;font-style:normal;font-size:22px;line-height:1}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bc{display:flex;flex-direction:column;border:3px solid #17344C;border-radius:24px;background:#FFFFFF;overflow:hidden}
+.raw{padding:13px 18px 16px;background:#EDF1F4;color:#4A5F70}.raw small{display:block;font-size:14px;line-height:1.4}.raw table{width:100%;margin-top:7px;border-collapse:collapse;font-size:15px;line-height:1.35;background:#FFFFFF}.raw td{border:1px solid #BCC8D1;padding:5px 9px;white-space:nowrap}.raw td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bd{position:relative;flex:1;display:flex;flex-direction:column;gap:11px;padding:30px 18px 18px;border-top:3px solid #17344C}.bd::before{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);border:solid transparent;border-width:17px 22px 0;border-top-color:#17344C}.bd>span{display:block;line-height:0}.bd>span svg{display:block;width:100%;height:auto}.in .bd p{font-size:19px;line-height:1.55}.bd .mo{margin-top:auto;font-size:16px}
+/* 猜猜看 */
+.qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 34px;align-items:center;padding:22px 24px;border:3px solid #17344C;border-radius:26px;background:#FFE6EF}.in .qz .q{font-size:22px;line-height:1.5}.qz .op3{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.qz .pill{padding:0 20px;background:#FFFFFF}.qz .pill:hover{background:#FFF3C9}.qz .pill[aria-pressed=true]{background:#17344C;color:#FFFFFF}.qz .pill.yes{background:#FFD34D;color:#17344C}
+.qz .an{margin-top:14px;font-size:18px;line-height:1.6;min-height:5.0em}.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two2 figure{margin:0}.two2 figcaption{margin-top:8px;font-size:16px;line-height:1.45;text-align:center}.two2 svg{display:block;width:100%;height:auto}
+.p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 34px;margin:4px 0 0}.p3 dt{font-size:20px;line-height:1.5}.p3 dt span,.qa dt span{padding:0 3px;margin-left:-3px;background:linear-gradient(transparent 58%,#FFD95C 58%,#FFD95C 94%,transparent 94%)}.p3 dd{margin:4px 0 0;font-size:17px;line-height:1.65}
+/* 怎麼玩、一堂課 */
+.st{margin:0;padding:0;list-style:none;counter-reset:s}.st li{counter-increment:s;display:grid;grid-template-columns:48px 210px minmax(0,1fr);gap:4px 16px;align-items:center;padding:13px 0;border-top:2px solid #C6D3DD}.st li:first-child{border-top:0}.st li::before{content:counter(s);width:44px;height:44px;box-sizing:border-box;border:3px solid #17344C;border-radius:50%;background:#FFD34D;font-size:21px;line-height:38px;text-align:center}.st a{font-size:20px;line-height:1.4}
+.les td:first-child{width:90px;white-space:nowrap;font-size:18px}.les td:nth-child(2){width:210px;font-size:18px}
+.qa{margin:0}.qa>div{display:grid;grid-template-columns:280px minmax(0,1fr);gap:4px 30px;padding:15px 0;border-top:2px solid #C6D3DD}.qa>div:first-child{border-top:0}.qa dt{font-size:20px;line-height:1.5}.qa dd{margin:0;font-size:17px;line-height:1.7}.qa dd p+p{margin-top:8px}.qa a{overflow-wrap:anywhere}
+.wo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 50px;align-items:center}.wo>div{display:flex;flex-direction:column;gap:14px}.wo svg{width:100%;height:auto}.ct{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:1230px){.wide{display:none}}
+@media (max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}.ba,.qz{grid-template-columns:minmax(0,1fr)}.p3{grid-template-columns:minmax(0,1fr)}.st li{grid-template-columns:48px minmax(0,1fr)}.st li::before{grid-row:1/3;align-self:start}.st span{grid-column:2}}
+@media (max-width:760px){.in h1.pg1{font-size:18px}.in h2.big{font-size:43px}.hi{grid-template-columns:minmax(0,1fr) 112px;gap:6px 12px}.hi>div{align-self:center}.hi p{grid-column:1/-1;font-size:17px;padding-top:0}.hi svg{grid-row:1}
+.cr{display:block;margin-top:2px}.cr>div{display:block;padding:9px 0 10px;border-top:1px solid #3A6888}.cr>div:first-child{border-top:0;padding-top:2px}.cr dt{padding:0;text-align:left;font-size:14px;line-height:1.6}.cr dd{padding:0;border:0;gap:0 18px;font-size:16px;line-height:31px}.cr>div:first-child dd{font-size:21px;line-height:35px;gap:0 22px}
+.ask{grid-template-columns:92px minmax(0,1fr);gap:14px;padding-top:15px}.ask svg{width:92px}.in .ask p{font-size:23px}.in h3.vh{font-size:21px;gap:11px}.in .bd p{font-size:18px}.qz{padding:17px 16px 19px}.in .qz .q{font-size:20px}.qz .op3{gap:8px}.qz .pill{flex:1;padding:0 6px}.two2{gap:11px}.two2 figcaption{font-size:15px}
+.qa>div{grid-template-columns:minmax(0,1fr)}.wo{grid-template-columns:minmax(0,1fr)}.wo svg{max-width:230px;margin:0 auto}.les td:first-child,.les td:nth-child(2){width:auto}.tb.les td:first-child{font-size:15px;color:#33506A}.tb.les td:nth-child(2){font-size:19px}}
+</style>
 </head>
 <body>
 <div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
 <noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
 <template id="view">
 <header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><div class="hr"><x-part name="back"></x-part><a class="bt" :href="{{ home }}">回首頁</a></div></header>
-<main class="soon">
-<img src="icon.svg" width="150" height="134" alt="">
-<h1>網站說明</h1>
-<p>這一頁會說明怎麼看這個網站、數字怎麼算出來。內容正在寫。</p>
-<div class="row"><a class="pill" href="index.html">看地球</a><a class="pill" href="energy.html" style="background: #D6F2C8">看能源</a></div>
+<main>
+<section class="sx ty" id="thanks">
+<svg class="sky" aria-hidden="true" :html="{{ sky }}"></svg>
+<div class="in">
+<div class="hi"><div><h1 class="pg1">網站說明</h1><h2 class="big" lang="en">Special thanks</h2></div><svg viewBox="0 0 250 210" aria-hidden="true" :html="{{ hug }}"></svg>
+<p>謝謝下面這些單位，花了很多年調查和整理，再把資料免費公開給全世界。沒有它們，我們就做不出這個網站。</p></div>
+<dl class="cr"><x-for each="thanks" as="g"><div><dt>{{ g.t }}</dt><dd><x-for each="g.rows" as="r"><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a></x-for></dd></div></x-for></dl>
+<p>也謝謝 <a href="scholars.html">{{ groups }} 組學者</a>，把研究說成大家都聽得懂的演講。每個單位做了什麼，寫在<a href="sites.html">相關網站</a>。</p>
+</div></section>
+
+<div class="pin"><nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#why">為什麼做這個網站</a><a class="tc" href="#value">有什麼價值</a><a class="tc" href="#play">可以怎麼玩</a><a class="tc" href="#class">老師怎麼用</a><a class="tc" href="#faq">常見問題</a><a class="tc" href="#who">誰做的</a></nav></div>
+
+<section class="sx" id="why"><div class="in">
+<h2>為什麼做這個網站</h2>
+<div class="wy"><div>
+<p>地球變熱了多少、有多少人吃不飽、電從哪裡來，這些數據幾乎都是免費公開的。</p>
+<p>可是它們放在幾十個不同的網站，大部分是英文，打開來是很長的表格。沒有學過的人，很難看出這些數字和自己有什麼關係。</p>
+<p>這門課介紹了很多學者的演講。看完以後我們發現，他們說的其實是同一件事的不同部分：有人研究大家過得好不好，有人研究地球撐不撐得住，有人研究經濟該往哪裡走。</p>
+<p>所以我們把這些放到同一顆地球上，讓每個人都可以自己動手，找找看這個問題的答案：</p>
+</div>
+<ul class="th3"><x-for each="ideas" as="d"><li><span :html="{{ d.icon }}" style="line-height: 0"></span><div><b>{{ d.n }}</b><span>{{ d.t }}</span></div></li></x-for></ul></div>
+<div class="ask"><svg viewBox="0 0 132 92" aria-hidden="true" :html="{{ trio }}"></svg><p>能不能讓 <mark>100 個人都過得好</mark>，<mark>地球又不發燒</mark>？</p></div>
+</div></section>
+
+<section class="sx" id="value"><div class="in">
+<h2>這個網站有什麼價值</h2>
+<h3 class="vh"><i style="background: #FFD34D">1</i>讓資料的價值看得見</h3>
+<p>資料公開了，還要有人看得懂才有用。我們把數字放在一起比較、換算，再畫出來，讓你看出它和自己有什麼關係。下面四個例子，灰色那一格是原本的資料，箭頭下面是我們做成的樣子。數字都是最新的，會跟著資料一起變。</p>
+<div class="ba"><x-for each="cases" as="k"><article class="bc"><div class="raw"><small>{{ k.from }}</small><table><tbody :html="{{ k.raw }}"></tbody></table></div><div class="bd"><span :html="{{ k.art }}"></span><p>{{ k.say }}</p><p class="mo"><a :href="{{ k.href }}">{{ k.go }}</a></p></div></article></x-for></div>
+<p>換算的方法全部寫在<a href="sources.html">數據來源和公式</a>，每一個數字都查得到是誰做的、哪一年的。</p>
+
+<h3 class="vh"><i style="background: #FFABC8">2</i>寓教於樂，一邊玩一邊學</h3>
+<p>這個網站的重要頁面都可以自己動手。先試一題：</p>
+<div class="qz"><div><p class="q" id="quiz-q">1990 年到現在，全世界 100 個人裡，赤貧的人變多還是變少？</p>
+<div class="op3" role="group" aria-labelledby="quiz-q"><x-for each="quiz.opts" as="o"><button type="button" :class="{{ o.cls }}" :aria-pressed="{{ o.on }}" @click="o.pick">{{ o.n }}</button></x-for></div>
+<p class="an" aria-live="polite">{{ quiz.say }}</p></div>
+<div class="two2"><figure><span :html="{{ quiz.old }}"></span><figcaption>1990 年<br>{{ quiz.oldt }}</figcaption></figure><figure><span :html="{{ quiz.now }}"></span><figcaption>{{ quiz.year }} 年<br>{{ quiz.nowt }}</figcaption></figure></div></div>
+<dl class="p3"><div><dt><span>先猜，再看答案</span></dt><dd>猜錯也沒關係。知道自己哪裡想錯，會比直接看答案更有印象。</dd></div>
+<div><dt><span>改一個數字，馬上有反應</span></dt><dd>拉動拉桿，地球的光暈會變色，旁邊的人會笑，也會流眼淚。不用背公式，也看得出什麼會影響什麼。</dd></div>
+<div><dt><span>找出自己的答案</span></dt><dd>沒有分數，也不會扣分。想過得好又不傷害地球，方法不只一種，每個人都可以配出不一樣的地球。</dd></div></dl>
+</div></section>
+
+<section class="sx" id="play"><div class="in">
+<h2>第一次來，可以這樣玩</h2>
+<ol class="st"><li><a href="index.html">看看現在的地球</a><span>地球旁邊站著 100 個人。拉動最下面的時間拉桿，看他們的表情和地球的顏色怎麼變。</span></li>
+<li><a href="index.html?c=TWN">換成一個國家</a><span>如果全世界每個人都過得像台灣人一樣，2050 年地球會多熱？也可以換成其他 23 國。</span></li>
+<li><a href="index.html#tune">自己調一顆地球</a><span>決定每個人用多少能源、能源有多乾淨。試著讓人過得好，地球也不發燒。</span></li>
+<li><a href="energy.html">把燃料換掉</a><span>想少燒一點煤、石油和天然氣，要再蓋多少風車和太陽能板？選一個國家算算看。</span></li>
+<li><a href="report.html">讀一份報告書</a><span>地球和 24 個國家，各有一份每週自動更新的 ESG 報告，可以存成 PDF 帶走。</span></li></ol>
+</div></section>
+
+<section class="sx" id="class"><div class="in">
+<h2>老師可以怎麼用</h2>
+<p>全部免費，不用註冊，用手機、平板或電腦都可以。下面是一堂 50 分鐘的課，可以直接拿去改。</p>
+<table class="tb card les"><thead><tr><th>時間</th><th>做什麼</th><th>怎麼做</th></tr></thead><tbody>
+<tr><td>5 分鐘</td><td>猜一猜</td><td>用上面那一題開場。先舉手投票，再按答案，聊聊為什麼會猜錯。</td></tr>
+<tr><td>10 分鐘</td><td>看一支影片</td><td>推薦 Hans Rosling 的<a href="https://www.youtube.com/watch?v=BZoKfap4g4w" target="_blank" rel="noopener">《The magic washing machine》</a>，有中文字幕。其他影片在<a href="scholars.html">學者與 TED 演講</a>。</td></tr>
+<tr><td>15 分鐘</td><td>分組認識一個國家</td><td>每組選一國，在<a href="index.html">首頁</a>找出三件事：那裡的人過得怎麼樣、每個人排多少碳、全世界都像他們的話會多熱。</td></tr>
+<tr><td>10 分鐘</td><td>一起調一顆地球</td><td>在<a href="index.html#tune">「調」</a>找出人和地球都過得去的組合。比一比，哪一組的做法不一樣。</td></tr>
+<tr><td>10 分鐘</td><td>上台說一件事</td><td>打開那一國的<a href="report.html">報告書</a>，說出你們覺得最該先改的一項，還有理由。</td></tr>
+</tbody></table>
+<p>影片、投影片和桌遊等其他教材，整理在<a href="sites.html#more">相關網站</a>。拿去上課不用先問我們，寫上出處就好，寫法在<a href="terms.html">使用與授權</a>。</p>
+</div></section>
+
+<section class="sx" id="faq"><div class="in">
+<h2>常見問題</h2>
+<dl class="qa"><div><dt><span>網站打不開怎麼辦？</span></dt><dd><p>請改用備用網址，內容完全一樣。先把兩個網址都存起來，就不怕找不到：</p><p><a href="https://black-cliff-0bbbfa200.5.azurestaticapps.net/">https://black-cliff-0bbbfa200.5.azurestaticapps.net</a><br>備用：<a href="https://denischencj.github.io/NCKU-MyEarth/">https://denischencj.github.io/NCKU-MyEarth/</a></p><p>這個網站放在免費的主機，每個月能送出去的資料有上限。平常離上限很遠，但是如果有一個月來看的人特別多，網站可能會先停下來。</p></dd></div>
+<div><dt><span>資料多久更新一次？</span></dt><dd>每週一凌晨，電腦會自動去抓最新的資料，檢查有沒有不對勁，再重新計算、重新寫報告。最近一次更新是 {{ date }}，一共檢查了 {{ series }} 項資料。少數查不到免費資料的數字由人來更新，列在<a href="sources.html#hand">這張清單</a>。</dd></div>
+<div><dt><span>為什麼數字和上次看到的不一樣？</span></dt><dd>各國常常會修正以前的統計，所以同一年的數字也可能改變。引用的時候，記得寫上你看到的日期。</dd></div>
+<div><dt><span>2050 年的數字是預言嗎？</span></dt><dd>不是。那是「如果大家一直這樣做，會變成怎樣」的推算。只要做法改變，結果就會不一樣，這也是「換」和「調」想讓你看到的事。</dd></div>
+<div><dt><span>為什麼只有 24 個國家？</span></dt><dd>我們先放資料比較齊全、各大洲都有的國家，以後會再增加。「整個地球」的數字，用的是各單位算好的全世界統計。</dd></div>
+<div><dt><span>發現錯誤要告訴誰？</span></dt><dd>請到 <a href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a>告訴我們，或寄信到 <a :href="mailto:{{ mail }}">{{ mail }}</a>。請附上是哪一頁、哪一個數字，我們會更快找到。</dd></div></dl>
+</div></section>
+
+<section class="sx" id="who"><div class="in">
+<h2>這是誰做的</h2>
+<div class="wo"><div>
+<p>這是國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的學生作品。我們決定要做什麼、挑選資料，再一頁一頁看過、一次一次修改。Claude 幫我們查資料、畫圖和寫程式。</p>
+<p>聯合國的第 4 項目標是「優質教育」。把看不懂的數據，變成每個人都能動手玩的地球，是我們現在做得到的一件事。如果你玩完以後，也想把它分享給一個朋友，這個網站就有價值了。</p>
+<div class="ct"><a class="pill" href="index.html">開始玩</a><a class="pill" style="background: #FFFFFF" href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a><a class="pill" style="background: #FFFFFF" :href="mailto:{{ mail }}">寫信給我們</a></div>
+</div><svg viewBox="0 0 300 170" aria-hidden="true" :html="{{ team }}"></svg></div>
+</div></section>
 </main>
 <footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
 <x-part name="end"></x-part>
 </footer>
 </template>
-<script type="module" src="js/plain.js"></script>
+<script type="module" src="js/guide.js"></script>
 </body>
 </html>

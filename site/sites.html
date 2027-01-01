@@ -33,8 +33,9 @@
 <section class="sx top"><div class="in">
 <h1>相關網站</h1>
 <p>做這個網站的時候，我們看了很多人的研究，也用了很多單位的資料。這一頁把它們都列出來，你可以直接去原本的網站看更多。</p>
-<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#teams">學者在哪裡做研究</a><a class="tc" href="#data">資料原本是誰做的</a><a class="tc" href="#rules">公式和規則的出處</a><a class="tc" href="#more">還想再看更多</a><a class="tc" href="#tools">做網站用的東西</a></nav>
 </div></section>
+
+<div class="pin"><nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#teams">學者在哪裡做研究</a><a class="tc" href="#data">資料原本是誰做的</a><a class="tc" href="#rules">公式和規則的出處</a><a class="tc" href="#more">還想再看更多</a><a class="tc" href="#tools">做網站用的東西</a></nav></div>
 
 <section class="sx" id="teams"><div class="in">
 <h2>學者在哪裡做研究</h2>
@@ -44,6 +45,8 @@
 <div class="ob" :style="background: {{ o.c }}"><span :html="{{ o.icon }}" style="margin: 0; flex: none; line-height: 0"></span><div><h4><a :href="{{ o.href }}" target="_blank" rel="noopener">{{ o.n }}</a></h4><span>{{ o.kind }}</span></div></div>
 <div class="ot"><p>{{ o.what }}</p><x-if test="o.used"><p class="us">{{ o.used }}</p></x-if><p class="wh">看演講：<x-for each="o.people" as="p"><a :href="{{ p.href }}">{{ p.n }}</a></x-for></p></div>
 </article></x-for></div></x-for>
+<h3>學者自己的網站和其他計畫</h3>
+<ul class="rw r2"><x-for each="own" as="r"><li><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><span>{{ r.t }}</span></li></x-for></ul>
 </div></section>
 
 <section class="sx" id="data"><div class="in">
@@ -73,6 +76,6 @@
 <x-part name="end"></x-part>
 </footer>
 </template>
-<script type="module" src="js/sites.js"></script>
+<script type="module" src="js/sites-page.js"></script>
 </body>
 </html>

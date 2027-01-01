@@ -14,21 +14,23 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="doc.css">
 <style>
+.in .sm{font-size:16px}
 .f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .in a.fv{display:flex;align-items:center;gap:13px;padding:13px 15px;border:3px solid #17344C;border-radius:22px;background:#FFFFFF;text-decoration:none;font-size:16px;line-height:1.45}.fv:hover{background:#FFF8DC}.fv b{display:block;font-size:18px;line-height:1.4;font-weight:400}.fv em{font-style:normal;padding:0 9px;border-radius:10px}.fv span{display:block}
 .pl{flex:none;width:46px;height:46px}
-.fl{display:flex;flex-wrap:wrap;align-items:center;gap:9px 10px}.fl .chip{margin:0}.fl .zh{margin-left:14px}.fd{font-size:16px;color:#33506A}
-.ps2{display:flex;flex-direction:column;gap:20px}
+.tt{display:flex;align-items:center;gap:12px}.tt i{flex:none;width:24px;height:24px;box-sizing:border-box;border:3px solid #17344C;border-radius:50%}.in .tn{margin-top:-6px;font-size:18px;color:#33506A}
+.ps2{display:flex;flex-direction:column;gap:20px;margin-top:4px}
 /* 一組學者：左邊是誰，右邊是想法、影片和可以做的事 */
 .pp{display:grid;grid-template-columns:272px minmax(0,1fr);border:3px solid #17344C;border-radius:26px;background:#FFFFFF;overflow:hidden}
-.pa{display:flex;flex-direction:column;gap:9px;padding:20px 20px 22px;border-right:3px solid #17344C;font-size:16px;line-height:1.55}.pa .tp{font-size:15px}.in .pa h2{font-size:24px;line-height:1.3}.pa .lk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:3px}.pa .lk a{padding:4px 0}
+.pa{display:flex;flex-direction:column;gap:9px;padding:20px 20px 22px;border-right:3px solid #17344C;font-size:16px;line-height:1.55}.in .pa h3{margin:0;font-size:24px;line-height:1.3}.pa .lk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:3px}.pa .lk a{padding:4px 0}
 .pb{min-width:0;padding:20px 24px 22px;display:flex;flex-direction:column;gap:14px}.in .id{font-size:21px;line-height:1.55}
 .vs{margin:0;padding:0;list-style:none}.vs li{border-top:1px solid #C6D3DD}
 .in a.vd,.vx{display:flex;align-items:flex-start;gap:13px;padding:11px 0;text-decoration:none}.vd b{display:block;font-size:18px;line-height:1.45;font-weight:400;text-decoration:underline;text-underline-offset:3px}.vd small,.vx small{display:block;font-size:15px;line-height:1.5;color:#33506A}.vx{color:#5B6B7A}
+.cz,.cs,.ce{display:inline-block;padding:0 8px;border-radius:9px;background:#CDEFD3;color:#17344C}.cs{background:#FFF1B8}.ce{background:#E6EDF2}
 .cm{margin-left:7px;color:#8A3F12;font-size:15px;white-space:nowrap}
 .dx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin:0;padding-top:14px;border-top:3px solid #17344C}.dx dt{font-size:18px;line-height:1.5}.dx dt span{padding:0 3px;margin-left:-3px;background:linear-gradient(transparent 58%,#FFD95C 58%,#FFD95C 94%,transparent 94%)}.dx dd{margin:3px 0 0;font-size:16px;line-height:1.65}.dx .pill{min-height:44px;margin-top:9px;padding:0 18px;font-size:16px}
-@media (max-width:900px){.f3{grid-template-columns:minmax(0,1fr);gap:10px}.pp{grid-template-columns:minmax(0,1fr)}.pa{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 13px;padding:14px 15px 15px;border-right:0;border-bottom:3px solid #17344C}.pa>.ic{grid-row:1/3}.pa .ic svg{width:74px;height:74px}.pa .tp{align-self:end}.in .pa h2{font-size:22px}.pa p,.pa .lk{grid-column:1/-1}.pa .lk{flex-direction:row;flex-wrap:wrap;gap:0 18px;margin-top:0}.pb{padding:15px 15px 18px;gap:11px}.in .id{font-size:19px}}
-@media (max-width:760px){.dx{grid-template-columns:minmax(0,1fr)}.fl .zh{margin-left:0}.vd b{font-size:17px}.ps2{gap:16px}}
+@media (max-width:900px){.f3{grid-template-columns:minmax(0,1fr);gap:10px}.pp{grid-template-columns:minmax(0,1fr)}.pa{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 13px;padding:14px 15px 15px;border-right:0;border-bottom:3px solid #17344C}.pa .ic svg{width:74px;height:74px}.in .pa h3{align-self:center;font-size:22px}.pa p,.pa .lk{grid-column:1/-1}.pa .lk{flex-direction:row;flex-wrap:wrap;gap:0 18px;margin-top:0}.pb{padding:15px 15px 18px;gap:11px}.in .id{font-size:19px}}
+@media (max-width:760px){.dx{grid-template-columns:minmax(0,1fr)}.vd b{font-size:17px}.ps2{gap:16px}}
 </style>
 </head>
 <body>
@@ -40,21 +42,24 @@
 <section class="sx top"><div class="in">
 <h1>學者與 TED 演講</h1>
 <p>這個網站的很多想法，是看了這些人的演講才有的。每一組都寫出他們最想說的一句話、可以看的影片，還有看完以後，可以到我們網站的哪裡動手試試看。</p>
-<p>時間不多的話，先看這三支。環境、社會、經濟各一支，加起來大約 {{ time }} 分鐘，都有中文字幕。</p>
+<p>時間不多的話，先看這三支。環境、社會、經濟各一支，加起來大約 {{ time }} 分鐘，都有中文字幕。想看全部的話，下面有 {{ total }} 組學者、{{ films }} 支影片和節目，分成五個主題。</p>
 <div class="f3"><x-for each="first" as="v"><a class="fv" :href="{{ v.href }}" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" :fill="{{ v.c }}" stroke="#17344C" stroke-width="3"></circle><path d="M18 14L33 23L18 32Z" fill="#17344C"></path></svg><span><em :style="background: {{ v.c }}">{{ v.t }}</em><b>{{ v.z }}</b><span>{{ v.who }}<br>{{ v.len }}</span></span></a></x-for></div>
+<p class="sm">點影片會另外打開 YouTube。只有英文的影片，可以在 YouTube 的設定裡打開自動翻譯字幕。</p>
 </div></section>
 
-<section class="sx"><div class="in">
-<div class="fl" role="group" aria-label="挑主題"><x-for each="tabs" as="t"><button type="button" class="chip" :aria-pressed="{{ t.on }}" @click="t.pick">{{ t.n }}</button></x-for><button type="button" class="chip zh" :aria-pressed="{{ zh.on }}" @click="zh.pick">只看有中文字幕的</button></div>
-<p class="fd" aria-live="polite">{{ found }}。點影片會另外打開 YouTube。英文影片可以在 YouTube 的設定裡打開自動翻譯字幕。</p>
-<div class="ps2"><x-for each="list" as="p"><article class="pp" :id="{{ p.id }}">
-<div class="pa" :style="background: {{ p.c }}"><span class="ic" :html="{{ p.icon }}" style="line-height: 0"></span><span class="tp">{{ p.topicName }}</span><h2>{{ p.n }}</h2><p>{{ p.role }}</p><div class="lk"><x-for each="p.orgs" as="o"><a :href="{{ o.href }}" target="_blank" rel="noopener">{{ o.n }}</a></x-for><x-if test="p.own"><a :href="{{ p.own }}" target="_blank" rel="noopener">個人網站</a></x-if></div></div>
+<div class="pin"><nav class="toc" aria-label="主題"><x-for each="topics" as="g"><a class="tc" :href="#{{ g.id }}">{{ g.n }}</a></x-for></nav></div>
+
+<x-for each="topics" as="g"><section class="sx" :id="{{ g.id }}"><div class="in">
+<h2 class="tt"><i :style="background: {{ g.c }}"></i>{{ g.n }}</h2>
+<p class="tn">{{ g.t }}</p>
+<div class="ps2"><x-for each="g.list" as="p"><article class="pp" :id="{{ p.id }}">
+<div class="pa" :style="background: {{ p.c }}"><span class="ic" :html="{{ p.icon }}" style="line-height: 0"></span><h3>{{ p.n }}</h3><p>{{ p.role }}</p><div class="lk"><x-for each="p.orgs" as="o"><a :href="{{ o.href }}" target="_blank" rel="noopener">{{ o.n }}</a></x-for><x-if test="p.own"><a :href="{{ p.own }}" target="_blank" rel="noopener">個人網站</a></x-if></div></div>
 <div class="pb"><p class="id">{{ p.idea }}</p>
-<ul class="vs"><x-for each="p.v" as="v"><li><x-if test="v.ok"><a class="vd" :href="{{ v.href }}" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" :fill="{{ p.c }}" stroke="#17344C" stroke-width="3"></circle><path d="M18 14L33 23L18 32Z" fill="#17344C"></path></svg><span><b>{{ v.z }}</b><small lang="en">{{ v.n }}</small><small>{{ v.by }}，{{ v.year }} 年，{{ v.len }}，{{ v.cc }}<x-if test="v.main"><span class="cm">課程影片</span></x-if></small></span></a></x-if><x-if test="v.off"><div class="vx"><span class="pl"></span><small>{{ v.n }}<br>這支影片已經下架，我們會再找新的。</small></div></x-if></li></x-for></ul>
+<ul class="vs"><x-for each="p.v" as="v"><li><x-if test="v.ok"><a class="vd" :href="{{ v.href }}" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" :fill="{{ p.c }}" stroke="#17344C" stroke-width="3"></circle><path d="M18 14L33 23L18 32Z" fill="#17344C"></path></svg><span><b>{{ v.z }}</b><small lang="en">{{ v.n }}</small><small>{{ v.by }}，{{ v.year }} 年，{{ v.len }} <span :class="{{ v.cls }}">{{ v.cc }}</span><x-if test="v.main"><span class="cm">課程影片</span></x-if></small></span></a></x-if><x-if test="v.off"><div class="vx"><span class="pl"></span><small>{{ v.n }}<br>這支影片已經下架，我們會再找新的。</small></div></x-if></li></x-for></ul>
 <dl class="dx"><div><dt><span>動手試試看</span></dt><dd>{{ p.go }}<br><a class="pill" :href="{{ p.href }}">去試試看</a></dd></div><div><dt><span>想一想</span></dt><dd>{{ p.ask }}</dd></div></dl>
 </div></article></x-for></div>
-<p>影片都放在講者或主辦單位自己的頻道。每個單位在做什麼，寫在<a href="sites.html#teams">相關網站</a>。</p>
-</div></section>
+</div></section></x-for>
+<section class="sx"><div class="in"><p>影片都放在講者或主辦單位自己的頻道。每個單位在做什麼，寫在<a href="sites.html#teams">相關網站</a>。</p></div></section>
 </main>
 <footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
 <x-part name="end"></x-part>

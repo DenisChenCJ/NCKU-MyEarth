@@ -1,11 +1,11 @@
 # 我的地球
 
-把公開的環境、社會和經濟資料，做成看得懂、可以動手玩的地球。這是成功大學的課程作品，還在製作中。
+把公開的環境、社會和經濟資料，做成看得懂、可以動手玩的地球。這是成功大學的課程作品。
 
 - 網站：<https://black-cliff-0bbbfa200.5.azurestaticapps.net>
 - 備用網址：<https://denischencj.github.io/NCKU-MyEarth/>
 
-目前做好首頁、能源頁、地球和 24 國的 ESG 報告書、數據來源和公式、相關網站、學者與 TED 演講、隱私權聲明、使用與授權。「網站說明」還在寫。
+為什麼做這個網站、老師可以怎麼用，寫在[網站說明](https://black-cliff-0bbbfa200.5.azurestaticapps.net/guide.html)。發現錯誤，請到 [Denis 的網站](https://denischencj.github.io/)告訴我們。
 
 ## 資料怎麼更新
 
@@ -17,6 +17,16 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 4. 算出網頁上要用的數字。算出來不合理就停下來，網站維持上一版。
 5. 檢查學者的影片和相關網站還在不在。影片下架時，網頁會自動標示。
 6. 把網站放到上面兩個網址。
+
+## 網站會不會用到上限
+
+網站放在 Azure 的免費方案，每個月最多送出 100 GB，超過以後[網站會停下來](https://azure.microsoft.com/en-us/pricing/details/app-service/static/)。同一個 Azure 帳號（訂閱）裡的其他免費網站，會一起算在這 100 GB 裡。
+
+一個人把七頁全部看過一次，大約用 0.5 MB，所以 100 GB 大約夠 20 萬人次。一般上課和分享離上限很遠。
+
+- 分享網站的時候，把上面兩個網址都寫上去。兩邊的內容一樣，也會一起更新。
+- Azure 停下來的時候，網站裡的說明也看不到，所以要靠分享時附上的備用網址。
+- 備用網址放在 GitHub Pages，[每個月也是 100 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)，但是比較有彈性，不是一到就停。
 
 ## 哪些要靠人更新
 

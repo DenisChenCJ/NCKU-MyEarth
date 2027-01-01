@@ -1,10 +1,7 @@
-// 相關網站：學者的單位放在 people.js，其他網站放在這裡
-import { mount, load } from './page.js';
-import { ORGS, PEOPLE, TOPICS } from './people.js';
-import { draw } from './marks.js';
+// 所有的網站清單。相關網站和網站說明共用，要更新就改這裡。學者的單位在 people.js
 
 // 資料原本是誰做的：[網站, 網址, 做了什麼]
-const DATA = [
+export const DATA = [
   ['環境', '#8FD6AC', [
     ['Global Carbon Budget', 'https://globalcarbonbudget.org/', '每個國家一年排多少二氧化碳'],
     ['英國氣象局 HadCRUT5', 'https://www.metoffice.gov.uk/hadobs/hadcrut5/', '1850 年到現在，地球變熱了多少'],
@@ -32,16 +29,17 @@ const DATA = [
     ['經濟合作暨發展組織（OECD）', 'https://www.oecd.org/', '各國拿出多少錢幫助別的國家']]],
 ];
 // 公式和規則的出處
-const RULES = [
+export const RULES = [
   ['聯合國氣候專家小組（IPCC）', 'https://www.ipcc.ch/', '升溫的公式就是用他們的報告'],
   ['聯合國 17 項永續發展目標', 'https://sdgs.un.org/goals', '17 個按鈕的由來，每一項目標都有詳細說明'],
   ['聯合國永續發展目標報告', 'https://unstats.un.org/sdgs/report/2026/', '每年一本，看全世界離 2030 年的目標還有多遠'],
   ['聯合國氣候變化綱要公約', 'https://unfccc.int/', '《巴黎協定》和每年的氣候大會'],
   ['經濟部能源署', 'https://www.moeaea.gov.tw/', '台灣的用電和能源統計'],
   ['美國政府的省油資訊網', 'https://www.fueleconomy.gov/', '汽車跑多遠要用多少油和電'],
+  ['內政部', 'https://www.moi.gov.tw/', '台灣的土地面積'],
 ];
 // 還想再看更多
-const MORE = [
+export const MORE = [
   ['自己動手玩', '#FFD34D', [
     ['En-ROADS', 'https://en-roads.climateinteractive.org/scenario.html', '拉動各種政策的拉桿，看看 2100 年會多熱。可以當成我們「調」的進階版'],
     ['Dollar Street', 'https://www.gapminder.org/dollar-street', '看看世界各地的家庭，用什麼爐子、睡什麼床'],
@@ -68,18 +66,16 @@ const MORE = [
     ['我們的島', 'https://ourisland.pts.org.tw/', '公視的環境節目，用鏡頭記錄台灣的土地']]],
 ];
 // 做這個網站用的東西
-const TOOLS = [
+export const TOOLS = [
   ['jf open 粉圓', 'https://github.com/justfont/open-huninn-font', '網站用的圓圓字型，justfont 免費開放大家使用'],
   ['Natural Earth', 'https://www.naturalearthdata.com/', '地球上的地圖，再改畫成圓圓的樣子'],
   ['GitHub', 'https://github.com/DenisChenCJ/NCKU-MyEarth', '放程式和資料的地方，也負責每週自動更新'],
   ['Microsoft Azure', 'https://azure.microsoft.com/zh-tw/products/app-service/static', '放這個網站的主機'],
   ['Claude', 'https://www.anthropic.com/', '和我們一起畫圖、寫程式的 AI'],
 ];
-
-const rows = (list) => list.map(([n, href, t]) => ({ n, href, t }));
-const groups = (list) => list.map(([t, c, r]) => ({ t, c, rows: rows(r) }));
-const teams = Object.entries(TOPICS).map(([k, [t, c]]) => ({ t, c, orgs: Object.entries(ORGS).filter((q) => q[1][5] === k).map(([id, [mark, n, kind, href, what, , used]]) => ({
-  id, n, kind, href, what, used, c, icon: draw(mark, 74), people: PEOPLE.filter((p) => p.orgs.includes(id)).map((p) => ({ n: p.n, href: 'scholars.html#' + p.id })) })) }));
-const view = { teams, data: groups(DATA), rules: rows(RULES), more: groups(MORE), tools: rows(TOOLS) };
-const show = (date) => mount(() => view, { date });
-load('data/check.json').then((d) => show(d.checked_at_taipei.slice(0, 10))).catch(() => show(''));
+// 學者做的其他計畫，接在學者的個人網站後面
+export const ALSO = [
+  ['MethaneSAT', 'https://www.methanesat.org/', 'EDF 發射的衛星，從太空找出哪裡在漏甲烷，資料全部公開。'],
+];
+// 提供資料的台灣單位，寫在網站說明的感謝名單
+export const TAIWAN = ['經濟部能源署', '台灣電力公司', '內政部'];

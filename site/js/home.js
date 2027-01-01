@@ -1,5 +1,5 @@
 // 首頁：看整個地球、換一個國家、自己調
-import { mount, load, fail, stick, dialogs } from './page.js';
+import { mount, load, fail, stick, tuck, dialogs } from './page.js';
 import { help } from './help.js';
 import { makeGlobe } from './globe.js';
 import { ICON } from './icons.js';
@@ -179,6 +179,7 @@ function start(D) {
   });
   // 17 項捲走以後，頁首下面補一條線；手機會把網站名稱換成現在看的國家
   stick('#sdg');
+  tuck('#sdg');
   help('home');
 
   load('map/world.json').then((world) => {
