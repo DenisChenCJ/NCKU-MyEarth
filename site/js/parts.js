@@ -18,12 +18,13 @@ export const PARTS = {
   back: `<x-if test="came"><button type="button" class="bt bk" @click="back">回上一頁</button></x-if>`,
   picker: `<dialog class="dlg" data-open="pick" aria-labelledby="pick-t">
 <div class="dh"><h2 id="pick-t">換一個國家</h2><button type="button" class="x" aria-label="關閉" @click="shut"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div>
+<div class="db">
 <label class="find"><span>找國家</span><input type="search" placeholder="輸入國名，例如肯亞" autocomplete="off" :value="{{ find.q }}" @input="find.set"></label>
 <div class="chips"><x-for each="find.areas" as="a"><button type="button" class="chip" :aria-pressed="{{ a.on }}" @click="a.pick">{{ a.n }}</button></x-for></div>
 <div class="lands"><x-for each="find.list" as="q"><button type="button" class="land" :aria-pressed="{{ q.on }}" @click="q.pick"><svg width="74" height="62" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#17344C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" :html="{{ q.icon }}"></g></svg><b>{{ q.n }}</b><span>17 項有 {{ q.cnt }} 項能比</span></button></x-for></div>
 <x-if test="find.none"><p>還沒有這個國家的資料。目前有 24 國，之後會再增加。</p></x-if>
 <p>也可以直接點地球上深綠色的國家。</p>
-</dialog>`,
+</div></dialog>`,
   links: `<nav aria-label="延伸學習" class="fn"><span>想知道更多</span><a href="guide.html">網站說明</a><a href="sources.html">數據來源和公式</a><a href="sites.html">相關網站</a><a href="scholars.html">學者與 TED 演講</a></nav>`,
   end: `<svg class="town" viewBox="0 0 1440 128" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g fill="#FFE27A"><path d="M70 28L71.6 32.4L76 34L71.6 35.6L70 40L68.4 35.6L64 34L68.4 32.4Z"></path><path d="M210 15.5L211.2 18.8L214.5 20L211.2 21.2L210 24.5L208.8 21.2L205.5 20L208.8 18.8Z"></path><path d="M330 47.5L331.2 50.8L334.5 52L331.2 53.2L330 56.5L328.8 53.2L325.5 52L328.8 50.8Z"></path><path d="M470 18L471.6 22.4L476 24L471.6 25.6L470 30L468.4 25.6L464 24L468.4 22.4Z"></path><path d="M572 41.8L573.12 44.88L576.2 46L573.12 47.12L572 50.2L570.88 47.12L567.8 46L570.88 44.88Z"></path><path d="M690 11.5L691.2 14.8L694.5 16L691.2 17.2L690 20.5L688.8 17.2L685.5 16L688.8 14.8Z"></path><path d="M770 36.1L771.04 38.96L773.9 40L771.04 41.04L770 43.9L768.96 41.04L766.1 40L768.96 38.96Z"></path><path d="M985 20L986.6 24.4L991 26L986.6 27.6L985 32L983.4 27.6L979 26L983.4 24.4Z"></path><path d="M1120 45.8L1121.12 48.88L1124.2 50L1121.12 51.12L1120 54.2L1118.88 51.12L1115.8 50L1118.88 48.88Z"></path><path d="M1250 17.2L1251.28 20.72L1254.8 22L1251.28 23.28L1250 26.8L1248.72 23.28L1245.2 22L1248.72 20.72Z"></path><path d="M1375 34L1376.6 38.4L1381 40L1376.6 41.6L1375 46L1373.4 41.6L1369 40L1373.4 38.4Z"></path></g>

@@ -1,5 +1,5 @@
 // 數據來源和公式：每個公式都用現在的資料算一次給人看
-import { mount, load, fail, before } from './page.js';
+import { mount, load, fail, before, day } from './page.js';
 import { help } from './help.js';
 import { TITLE } from './goals.js';
 import { SRC, TINT, sum, divide, wait, percent } from './mix.js';
@@ -19,7 +19,12 @@ const years = (y) => (y > 100 ? '超過 100 年' : n1(y) + ' 年');
 // 一條算式：每一格是 [符號, 名稱, 數字]，第一格是答案
 const eq = (...parts) => parts.map(([op, name, value], i) => '<span class="gp">' + (op ? '<i class="op">' + op + '</i>' : '') + '<span class="tm' + (i ? '' : ' an') + '"><b>' + value + '</b><small>' + name + '</small></span></span>').join('');
 
-function start([H, E, C]) {
+// 要靠人更新的清單，來自 scripts/manual.json
+const ym = (v) => { const [y, m] = v.split('-').map(Number); return y + ' 年 ' + m + ' 月'; };
+const next = (q) => '<td class="nx">' + (q.late ? '<b>該再確認了</b>' : q.next ? ym(q.next) : '平常不用看') + '</td>';
+const from = ([text, link]) => (link ? '<a href="' + link + '" target="_blank" rel="noopener">' + text + '</a>' : text);
+
+function start([H, E, C, M]) {
   const total = sum(Object.entries(H.people).filter(([y]) => y >= H.start).map((q) => q[1])), race = E.race.map((r) => r.v);
   const heat = (tons, k = H.best) => H.base + k * tons * total / 1000;
   const newest = (d) => { const y = Math.max(...Object.keys(d).map(Number)); return [y, d[y]]; };
@@ -60,14 +65,13 @@ function start([H, E, C]) {
       even: years(evenly), better: n1(evenly - best),
       t1: eq(['', '照' + c.n + '自己的速度', mine < 1 ? '超過 100 年' : years(need / mine)], ['＝', '每人每年要補的電', com(need) + ' 度'], ['÷', '最近五年，每人每年平均增加的風力和太陽能電', n1(mine) + ' 度']),
       groups, when: C.checked_at_taipei, rows: com(C.rows),
+      numbers: M.numbers.map((q) => '<tr><td>' + q.n + '</td><td>' + q.use + '</td><td>' + q.src.map(from).join('；') + (q.tip ? '。' + q.tip : '') + '</td>' + next(q) + '</tr>').join(''),
+      words: M.words.map((q) => '<tr><td>' + q.n + '</td><td>' + q.when + '</td>' + next(q) + '</tr>').join(''), seen: day([...M.numbers, ...M.words].map((q) => q.checked).sort()[0]),
       goalNote: '「' + c.n + '」的 17 項',
     };
   }
   mount(view, { date: H.date, state: { k: Math.max(0, list.findIndex((q) => q.c === want)), ...before().state }, after: (state) => history.replaceState(null, '', (state.k || want ? '?c=' + list[state.k].c : location.pathname) + location.hash) });
   help('sources');
-  // 內容是後來才長出來的，所以要自己捲到網址指定的那一段
-  const mark = location.hash && document.getElementById(location.hash.slice(1));
-  if (mark && !before().y) document.fonts.ready.then(() => mark.scrollIntoView());
 }
 
-Promise.all(['home', 'energy', 'check'].map((n) => load('data/' + n + '.json'))).then(start).catch(fail);
+Promise.all(['home', 'energy', 'check', 'manual'].map((n) => load('data/' + n + '.json'))).then(start).catch(fail);

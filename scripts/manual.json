@@ -1,0 +1,35 @@
+{
+ "說明": "要靠人更新的東西都寫在這裡。v 是數字，改了以後，網站上的算式和文字會一起變。checked 是上次確認的日子；next 是下次要再看的年月，空白代表平常不用看。時間到了，每週更新時會在 GitHub Actions 出現黃色提醒，「數據來源和公式」頁也會標出來。",
+ "numbers": [
+  {"id": "heat", "v": {"best": 0.45, "low": 0.27, "high": 0.63}, "n": "每多排 1 兆噸二氧化碳，升溫 {best}°C（範圍 {low} 到 {high}°C）", "use": "所有的升溫",
+   "src": [["聯合國氣候專家小組（IPCC）第六次評估報告", "https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/"]], "tip": "IPCC 出第七次報告時要換", "checked": "2027-01-02", "next": "2028-01"},
+  {"id": "wind", "v": {"yi": 11.04, "count": 31}, "n": "{count} 支海上大風車一年發 {yi} 億度電", "use": "風車的支數",
+   "src": [["台電離岸風力二期的資料（總統府文件）", "https://www.president.gov.tw/File/Doc/3660f58e-1711-4dcc-af8a-0a004c73720e"]], "tip": "新的風車大很多時要換", "checked": "2027-01-02", "next": "2029-01"},
+  {"id": "panel", "v": {"watt": 450, "m2": 2}, "n": "1 片太陽能板 {watt} 瓦、{m2} 平方公尺", "use": "太陽能板的片數和面積",
+   "src": [["常見的家用規格，是我們的假設", ""]], "tip": "常見的規格變大時要換", "checked": "2027-01-02", "next": "2029-01"},
+  {"id": "nuclear", "v": {"wan": 95.1, "part": 90}, "n": "1 部核電機組 {wan} 萬瓩，一年有 {part}% 的時間在發電", "use": "核電的部數",
+   "src": [["核三廠 2 號機的大小", "https://www.reccessary.com/zh-tw/news/Taiwan-becomes-non-nuclear-homeland"], ["{part}% 是我們的假設", ""]], "tip": "", "checked": "2027-01-02", "next": ""},
+  {"id": "swap", "v": {"x": 0.4}, "n": "燒 1 度燃料，換成用電只要 {x} 度", "use": "要補多少電",
+   "src": [["Our World in Data 的換算方法", "https://ourworldindata.org/energy-substitution-method"], ["電動車也比汽油車省很多能源", "https://www.fueleconomy.gov/feg/evtech.shtml"]], "tip": "", "checked": "2027-01-02", "next": "2029-01"},
+  {"id": "car", "v": {"kwh": 8.9, "km": 13}, "n": "1 公升汽油有 {kwh} 度能源，可以開 {km} 公里", "use": "「可以開幾公里」",
+   "src": [["美國環保署：1 加侖汽油等於 33.7 度", "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing"], ["{km} 公里是我們的假設", ""]], "tip": "", "checked": "2027-01-02", "next": ""},
+  {"id": "home", "v": {"yi": 537, "year": 2025}, "n": "台灣家裡 {year} 年用電 {yi} 億度", "use": "台灣人調高冷氣可以省多少",
+   "src": [["經濟部能源署：能源消費概況", "https://www.moeaea.gov.tw/ECW/populace/content/Content.aspx?menu_id=14436"]], "tip": "能源署每年公布一次", "checked": "2027-01-02", "next": "2027-08"},
+  {"id": "ac", "v": {"share": 29.57, "year": 2024, "save": 6}, "n": "冷氣占家裡用電 {share}%（{year} 年調查），調高 1 度約省 {save}%", "use": "台灣人調高冷氣可以省多少",
+   "src": [["能源署《家庭用電資訊百科》", "https://energypark.org.tw/upload/ebook/202510031654040.pdf"], ["數位時代", "https://www.bnext.com.tw/article/75508/electricity-bill-power-saving"]], "tip": "手冊每年出新版", "checked": "2027-01-02", "next": "2027-11"},
+  {"id": "me", "v": {}, "n": "不開車、少搭飛機、改吃素各能少排多少", "use": "「我自己就能做」",
+   "src": [["Ivanova 等人 2020 年整理各國研究的論文", "https://iopscience.iop.org/article/10.1088/1748-9326/ab8589"]], "tip": "有更新的研究時要換", "checked": "2027-01-02", "next": "2029-01"},
+  {"id": "area", "v": {"km2": 36197}, "n": "台灣的土地面積 {km2} 平方公里", "use": "太陽能板占國土多少",
+   "src": [["內政部。國際資料沒有台灣的土地面積", ""]], "tip": "", "checked": "2027-01-02", "next": ""}
+ ],
+ "words": [
+  {"n": "台灣有沒有運轉中的核電機組", "when": "能源頁寫著台灣現在沒有運轉中的機組。台電正在申請讓核三廠重新運轉，批准以後就要改。", "file": "site/js/energy.js", "checked": "2027-01-02", "next": "2027-04"},
+  {"n": "因為戰爭或危機，不能當成榜樣的國家", "when": "有國家發生戰爭、或局勢恢復穩定的時候。", "file": "scripts/build.py 的 CRISIS、NOT_A_MODEL、NOT_HERE", "checked": "2027-01-02", "next": "2027-07"},
+  {"n": "學者的職稱、影片和相關網站", "when": "影片還在不在，每週會自動檢查；換工作或有新演講，要靠人看。", "file": "site/js/people.js、site/js/sites.js", "checked": "2027-01-02", "next": "2027-07"},
+  {"n": "資優生「為什麼做得到」的說明", "when": "資優生會自動換人，但是原因要有人查證才寫。還沒查證的國家，會先連到原始資料。", "file": "scripts/build.py 的 STORY", "checked": "2027-01-02", "next": "2028-01"},
+  {"n": "2030 年的目標", "when": "2030 年過完，要換成聯合國訂的新目標。", "file": "scripts/build.py 的 TARGETS", "checked": "2027-01-02", "next": "2030-12"},
+  {"n": "24 個國家的名單、建築和圖案", "when": "想多加一個國家的時候。", "file": "scripts/build.py 的 PLACES、site/js/icons.js、site/js/extras.js", "checked": "2027-01-02", "next": ""},
+  {"n": "資料的名稱和網址", "when": "來源改名或搬家，會自動沿用舊資料，並在下面標示「沿用上次」。看到這個標示，就要去找新的位置。", "file": "scripts/update.py", "checked": "2027-01-02", "next": ""},
+  {"n": "隱私權聲明", "when": "換主機、換字型，或加上計算人數的工具時。", "file": "site/privacy.html", "checked": "2027-01-02", "next": ""}
+ ]
+}

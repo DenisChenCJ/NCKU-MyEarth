@@ -10,10 +10,10 @@ const colors = { coal: '#55606B', oil: '#D08A45', gas: '#8CC4EE', nuc: '#8466C4'
 const KINDS = [['燒煤油氣', '#8A96A1'], ['核能', '#8466C4'], ['水力', '#5FA8DC'], ['風力', '#8FD6AC'], ['太陽能', '#FFD34D'], ['其他', '#D9BFA0']];
 const bar = (parts) => parts.map((v, i) => ({ w: v + '%', c: KINDS[i][1] })).filter((b) => b.w !== '0%');
 const top3 = (parts) => parts.map((v, i) => [v, KINDS[i][0]]).sort((a, b) => b[0] - a[0]).filter((q) => q[0] >= 3).slice(0, 3).map((q) => q[1] + ' ' + q[0] + '%').join('、');
-// 手動填的台灣數字：住家一年用電 537 億度，其中冷氣占 29.46%，調高 1 度約省 6%
-const AC = 537e8 * 0.2946 * 0.06;
 
 function start(D) {
+  // 要靠人更新的數字寫在 scripts/manual.json。台灣的冷氣都調高 1 度，一年可以省幾度電
+  const M = D.hand, AC = M.home.yi * 1e8 * M.ac.share / 100 * M.ac.save / 100;
   const K = D.countries, race = D.race.map((r) => r.v), want = new URLSearchParams(location.search).get('c');
   const first0 = Math.max(0, K.findIndex((q) => q.c === want));
 
@@ -35,7 +35,7 @@ function start(D) {
     const un = (v, u) => zh(v) + (v >= 1e4 ? '' : ' ') + u;
     const part = (v) => v === 100 ? '全部的' : v === 50 ? '一半的' : ' ' + v + '% 的';
     const press = (on, next) => ({ on: on ? 'true' : 'false', bg: on ? '#FFD34D' : '#FFFFFF', pick: () => set(next) });
-    const day = c.kwh / 365, km = day / 8.9 * 13, kmt = km >= 30 ? Math.round(km / 10) * 10 : Math.round(km);
+    const day = c.kwh / 365, km = day / M.car.kwh * M.car.km, kmt = km >= 30 ? Math.round(km / 10) * 10 : Math.round(km);
     const world = Math.round(D.world / 365);
     const isTW = c.n === '台灣';
     const life = '這些能源夠一台汽車開 ' + kmt + ' 公里。' + (isTW ? '每個人在家裡用的電只有 6 度，其他都用在發電廠、工廠和車子裡。' : low ? '全世界平均是每人每天 ' + world + ' 度。' : '大部分不是在家裡用掉的，而是用在發電廠、工廠和車子裡。');
@@ -61,7 +61,7 @@ function start(D) {
     const sheets = (v) => { const q = v * base; return base === 1 ? (q < 0.05 ? '' : q < 10 ? n1(q) : com(q)) : (q < 0.5 ? '' : com(q)); };
     const haveS = c.have[1] / c.pop / yieldP;
     const two = (a, b) => { const m = Math.max(a, b) || 1, w = (v) => v <= 0 ? '0px' : Math.max(3, v / m * 100).toFixed(1) + '%'; return { wa: w(a), wn: w(b) }; };
-    const land = sn * 2 / 1e6 / c.area * 100;
+    const land = sn * M.panel.m2 / 1e6 / c.area * 100;
     const per = wn ? c.pop / wn : 0;
     const own = D.fast.find((q) => q.n !== c.n), about = (y) => y > 100 ? '要一百年以上' : y < 1 ? '不用 1 年' : '大約要 ' + Math.round(y) + ' 年';
     const fullYears = (v) => { const y = c.fos[bi] * D.swap / v; return y > 100 ? '要一百年以上' : '需要 ' + Math.max(1, Math.round(y)) + ' 年'; };
@@ -111,7 +111,7 @@ function start(D) {
     const list = [useW ? '風車 ' + wT : '', useS ? '太陽能板' + sT : '', useN ? '核電 ' + nT : ''].filter(Boolean).join('、');
     const off = saved * D.swap * c.pop, offW = off * s[0] / D.turbine, offS = saved * D.swap * s[1] / yieldP, offN = off * s[2] / D.reactor;
     const offT = [useW && offW >= 1 ? '風車 ' + un(offW, '支') : '', useS && sheets(offS) ? '太陽能板' + perN + sheets(offS) + ' 片' : '', useN && offN >= 0.1 ? '核電 ' + (offN < 10 ? n1(offN) : com(offN)) + ' 部' : ''].filter(Boolean).join('、');
-    const lessD = day * state.u / 100, lessK = Math.max(1, Math.round(lessD / 8.9 * 13));
+    const lessD = day * state.u / 100, lessK = Math.max(1, Math.round(lessD / M.car.kwh * M.car.km));
     const need = burnt * D.swap / 365, home = need / 6.4;
     const t0 = n1(heat(tot)), t1 = n1(warm);
     return {
@@ -155,7 +155,7 @@ function start(D) {
     own: { bar: bar(c.el), t: top3(c.el) },
     fuelname: names[f], fuelcolor: colors[f], oilNote: f === 'oil' && D.taiwanOil ? '台灣每個人燒石油排的碳也少了 ' + D.taiwanOil.p + '%。但是把進口商品在國外排的碳也算進來，每人排碳反而多了 ' + D.taiwanOil.q + '%，所以沒有選進這份名單。' : '',
     acTurbines: Math.round(AC / D.turbine),
-    cheat: { wind: zh(D.turbine), sun: com(yieldP), nuc: zh(D.reactor) },
+    cheat: { wind: zh(D.turbine), sun: com(yieldP), nuc: zh(D.reactor), swap: D.swap, count: M.wind.count, watt: M.panel.watt, m2: M.panel.m2, wan: M.nuclear.wan, part: M.nuclear.part, gas: M.car.kwh, km: M.car.km },
     tcoal: press(f === 'coal', { f: 'coal' }), toil: press(f === 'oil', { f: 'oil' }), tgas: press(f === 'gas', { f: 'gas' }),
     stars: stars.map(star),
     sectors: c.sec.map((q) => ({ n: q[0], v: q[1] + '%', w: Math.max(4, q[1] / topSec * 100).toFixed(0) + '%' })),

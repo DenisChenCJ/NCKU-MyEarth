@@ -148,7 +148,7 @@ document.addEventListener('click', (ev) => {
 
 // 把頁面長出來。view(狀態, 改狀態) 回傳畫面要用的所有資料
 export function mount(view, { state = {}, date = '', after } = {}) {
-  const root = document.getElementById('app'), from = document.getElementById('view').content;
+  const mark = location.hash.slice(1), root = document.getElementById('app'), from = document.getElementById('view').content;
   from.querySelectorAll('x-part').forEach((p) => { p.outerHTML = PARTS[p.getAttribute('name')]; });
   root.textContent = '';
   const tree = build(from.childNodes, root, null);
@@ -157,7 +157,10 @@ export function mount(view, { state = {}, date = '', after } = {}) {
   draw();
   addEventListener('pagehide', () => note(state));
   const was = before();
+  const spot = mark && document.getElementById(mark);
   if (was.y) { const go = () => scrollTo(0, was.y); go(); document.fonts.ready.then(go); }
+  // 內容是後來才長出來的，所以要自己捲到網址指定的那一段
+  else if (spot) document.fonts.ready.then(() => spot.scrollIntoView());
   return { state, set };
 }
 

@@ -13,28 +13,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="site.css">
 <link rel="preload" href="data/energy.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="doc.css">
 <style>
-html{scroll-padding-top:69px}
-.sx{border-top:3px solid #17344C;padding:26px 24px 32px}.sx:first-child{border-top:0}.sx:nth-child(even){background:#FFF8E3}.sx:nth-child(odd){background:#FFFFFF}.sx.top{background:#BFE7F7}
-.in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.65}.in p{margin:0}
-.in h1{margin:0;font-size:36px;line-height:1.25;font-weight:400}.in h2{margin:0;font-size:29px;line-height:1.3;font-weight:400}.in h3{margin:10px 0 0;font-size:21px;line-height:1.35;font-weight:400}
-.in a:not(.tc){text-decoration:underline;text-underline-offset:3px}
 .pkc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:18px}.pkc select{min-height:48px;padding:0 14px;border:3px solid #17344C;border-radius:24px;background:#FFFFFF;color:#17344C;font-family:inherit;font-size:18px}.pkc select:focus-visible{outline:3px solid #17344C;outline-offset:2px}
-.toc{display:flex;flex-wrap:wrap;gap:8px}.tc{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:2px solid #17344C;border-radius:22px;background:#FFFFFF;font-size:16px}.tc:hover{background:#FFF3C9}
 /* 算式：答案是黃色，其他每一格都寫清楚是什麼 */
 .eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 8px;padding:16px;border:3px solid #17344C;border-radius:22px;background:#E1ECFB}
 .gp{display:flex;align-items:center;gap:8px;min-width:0}.op{flex:none;font-style:normal;font-size:26px;line-height:1}
 .tm{align-self:stretch;box-sizing:border-box;min-width:112px;max-width:190px;padding:10px 13px 11px;border-radius:15px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}.tm b{font-size:22px;line-height:1.25;font-weight:400;white-space:nowrap}.tm small{font-size:15px;line-height:1.35}
 .tm.an{background:#FFD34D}
 .sn{display:flex;gap:11px;align-items:flex-start}.sn>i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#17344C;color:#FFFFFF;font-size:17px}
-.ls{margin:0;padding-left:1.4em}.ls li{margin:3px 0}
-.tb{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.tb th{font-weight:400;text-align:left;padding:8px 12px 8px 0;border-bottom:3px solid #17344C;white-space:nowrap}.tb td{padding:10px 12px 10px 0;border-bottom:1px solid #AEBECB;vertical-align:top}
 .st{display:inline-block;padding:1px 11px;border-radius:12px;white-space:nowrap}
 .br{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;align-items:center;gap:6px 12px;font-size:16px;line-height:1.4}.br>i{height:20px;box-sizing:border-box;border:2px solid #17344C;border-radius:10px;background:#A5C8F3}.br small{grid-column:2/-1;font-size:14px;margin-top:-4px}
 .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.dr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #AEBECB;font-size:16px}.dr span:last-child{white-space:nowrap}
-@media (max-width:760px){html{scroll-padding-top:62px}.sx{padding:20px 15px 26px}.in h1{font-size:28px}.in h2{font-size:24px}.in h3{font-size:20px}
+@media (max-width:760px){
 .eq{padding:12px;gap:8px;flex-direction:column}.gp{width:100%}.op{width:24px;text-align:center}.gp:first-child{padding-left:0}.tm{flex:1;max-width:none;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:9px 13px}.tm b{order:2;font-size:20px}.tm small{min-width:0}
-.tb.card thead{display:none}.tb.card tr{display:block;padding:11px 0;border-bottom:1px solid #AEBECB}.tb.card td{display:block;padding:0;border:0}
 .br{grid-template-columns:minmax(0,1fr) auto}.br>i{grid-column:1/-1;grid-row:2}.br small{grid-column:1/-1;margin-top:0}.dg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="preload" href="data/energy.json" as="fetch" crossorigin>
@@ -102,7 +94,7 @@ html{scroll-padding-top:69px}
 <h1>數據來源和公式</h1>
 <p>這個網站的每一個數字，都是用公開的免費資料算出來的。公式怎麼算、數字從哪裡來，都寫在這一頁。</p>
 <div class="pkc"><label for="who">用哪一個國家當例子？</label><select id="who" :value="{{ k }}" @change="pick"><x-for each="list" as="q"><option :value="{{ q.i }}">{{ q.n }}</option></x-for></select><span>下面的算式都會換成它的數字</span></div>
-<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#warm">升溫怎麼算</a><a class="tc" href="#good">怎樣算過得好</a><a class="tc" href="#sdg">17 項變好還是變差</a><a class="tc" href="#build">要再蓋多少才夠</a><a class="tc" href="#mix">怎麼分配最快蓋好</a><a class="tc" href="#star">誰是資優生</a><a class="tc" href="#report">報告書的結論</a><a class="tc" href="#hand">手動填的數字</a><a class="tc" href="#data">自動更新的資料</a><a class="tc" href="#limit">沒有算到的事</a></nav>
+<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#warm">升溫怎麼算</a><a class="tc" href="#good">怎樣算過得好</a><a class="tc" href="#sdg">17 項變好還是變差</a><a class="tc" href="#build">要再蓋多少才夠</a><a class="tc" href="#mix">怎麼分配最快蓋好</a><a class="tc" href="#star">誰是資優生</a><a class="tc" href="#report">報告書的結論</a><a class="tc" href="#hand">要靠人更新的東西</a><a class="tc" href="#data">自動更新的資料</a><a class="tc" href="#limit">沒有算到的事</a></nav>
 </div></section>
 
 <section class="sx" id="warm"><div class="in">
@@ -201,19 +193,13 @@ html{scroll-padding-top:69px}
 </div></section>
 
 <section class="sx" id="hand"><div class="in">
-<h2>手動填的數字</h2>
-<p>這些數字沒有免費的資料可以自動抓，所以是查了以後填上去的。</p>
-<table class="tb card"><thead><tr><th>數字</th><th>用在哪裡</th><th>出處</th></tr></thead><tbody>
-<tr><td>31 支風車一年發 11.04 億度電</td><td>1 支海上大風車一年發的電</td><td><a href="https://www.president.gov.tw/File/Doc/3660f58e-1711-4dcc-af8a-0a004c73720e" target="_blank" rel="noopener">台電離岸風力二期的資料（總統府文件）</a></td></tr>
-<tr><td>1 片太陽能板 450 瓦、2 平方公尺</td><td>太陽能板的片數和面積</td><td>常見的家用規格，是我們的假設</td></tr>
-<tr><td>1 部核電機組 95.1 萬瓩，一年有九成的時間在發電</td><td>核電的部數</td><td><a href="https://www.reccessary.com/zh-tw/news/Taiwan-becomes-non-nuclear-homeland" target="_blank" rel="noopener">核三廠 2 號機的大小</a>；九成是我們的假設</td></tr>
-<tr><td>燒 1 度燃料，換成用電只要 0.4 度</td><td>要補多少電</td><td><a href="https://ourworldindata.org/energy-substitution-method" target="_blank" rel="noopener">Our World in Data 的換算方法</a>。<a href="https://www.fueleconomy.gov/feg/evtech.shtml" target="_blank" rel="noopener">電動車</a>也比汽油車省很多能源</td></tr>
-<tr><td>1 公升汽油有 8.9 度能源，可以開 13 公里</td><td>「可以開幾公里」</td><td><a href="https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing" target="_blank" rel="noopener">美國環保署：1 加侖汽油等於 33.7 度</a>；13 公里是我們的假設</td></tr>
-<tr><td>台灣家裡一年用電 537 億度</td><td>台灣每個人在家裡用的電</td><td><a href="https://www.moeaea.gov.tw/ECW/populace/content/Content.aspx?menu_id=14436" target="_blank" rel="noopener">經濟部能源署</a></td></tr>
-<tr><td>冷氣占家裡用電 29.46%，調高 1 度約省 6%</td><td>冷氣調高 1 度可以省多少</td><td><a href="https://www.thenewslens.com/article/190116" target="_blank" rel="noopener">關鍵評論網</a>、<a href="https://www.bnext.com.tw/article/75508/electricity-bill-power-saving" target="_blank" rel="noopener">數位時代</a></td></tr>
-<tr><td>不開車、少搭飛機、改吃素各能少排多少</td><td>「我自己就能做」</td><td><a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab8589" target="_blank" rel="noopener">Ivanova 等人 2020 年整理各國研究的論文</a></td></tr>
-<tr><td>台灣的土地面積 36,197 平方公里</td><td>太陽能板占國土多少</td><td>內政部。國際資料沒有台灣的土地面積</td></tr>
-</tbody></table>
+<h2>要靠人更新的東西</h2>
+<p>這個網站大部分的資料，電腦每週會自動更新。下面這些沒有免費的資料可以自動抓，要由人查過再改，所以寫下每一項最近什麼時候確認、下次什麼時候要再看。時間到了還沒看，這裡會標出來。</p>
+<h3>人查了填上去的數字</h3>
+<table class="tb card"><thead><tr><th>數字</th><th>用在哪裡</th><th>出處</th><th>下次確認</th></tr></thead><tbody :html="{{ numbers }}"></tbody></table>
+<h3>人寫的名單和說明</h3>
+<table class="tb card"><thead><tr><th>內容</th><th>什麼時候要改</th><th>下次確認</th></tr></thead><tbody :html="{{ words }}"></tbody></table>
+<p>上面每一項最近一次確認，都在 {{ seen }} 或以後。</p>
 </div></section>
 
 <section class="sx" id="data"><div class="in">

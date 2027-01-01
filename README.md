@@ -5,7 +5,7 @@
 - 網站：<https://black-cliff-0bbbfa200.5.azurestaticapps.net>
 - 備用網址：<https://denischencj.github.io/NCKU-MyEarth/>
 
-目前做好首頁、能源頁、地球和 24 國的 ESG 報告書，以及「數據來源和公式」頁。其他頁面陸續加入。
+目前做好首頁、能源頁、地球和 24 國的 ESG 報告書、數據來源和公式、相關網站、學者與 TED 演講、隱私權聲明、使用與授權。「網站說明」還在寫。
 
 ## 資料怎麼更新
 
@@ -15,7 +15,31 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 2. 檢查筆數和年份。抓不到，或新資料看起來不對，就沿用上一次的資料。
 3. 存檔，並記下這次檢查的時間和結果。
 4. 算出網頁上要用的數字。算出來不合理就停下來，網站維持上一版。
-5. 把網站放到上面兩個網址。
+5. 檢查學者的影片和相關網站還在不在。影片下架時，網頁會自動標示。
+6. 把網站放到上面兩個網址。
+
+## 哪些要靠人更新
+
+統計資料都是自動的。下面這些沒有免費資料可以抓，要由人查過再改：
+
+| 要看什麼 | 多久看一次 | 改哪裡 |
+|---|---|---|
+| 台灣家裡的用電量 | 每年 8 月，能源署公布以後 | `scripts/manual.json` |
+| 冷氣占家裡用電的比例 | 每年 11 月，能源署的新手冊出來以後 | `scripts/manual.json` |
+| 風車、太陽能板的大小，和 IPCC 的升溫係數 | 一到兩年 | `scripts/manual.json` |
+| 台灣有沒有運轉中的核電機組 | 每三個月。台電正在申請讓核三廠重新運轉 | `site/js/energy.js` |
+| 發生戰爭或危機、不能當成榜樣的國家 | 每半年 | `scripts/build.py` 的 `CRISIS`、`NOT_A_MODEL`、`NOT_HERE` |
+| 學者的職稱、新的影片和網站 | 每半年 | `site/js/people.js`、`site/js/sites.js` |
+| 資優生「為什麼做得到」 | 每年，或名單換人的時候 | `scripts/build.py` 的 `STORY` |
+| 2030 年的目標 | 2030 年年底 | `scripts/build.py` 的 `TARGETS` |
+
+完整的清單在 [scripts/manual.json](scripts/manual.json)，規則只有三條：
+
+1. 查過以後，把 `checked` 改成今天，`next` 改成下次要看的年月。數字沒有變也要改日期。
+2. 改 `v` 裡的數字就好，網站上的算式和說明會一起變。
+3. 存檔推上 GitHub，網站會自動更新。
+
+時間到了還沒看，[Actions](https://github.com/DenisChenCJ/NCKU-MyEarth/actions) 的執行結果會出現黃色提醒，網站的「數據來源和公式」頁也會標出「該再確認了」。
 
 ## 想直接用資料
 
@@ -25,6 +49,7 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 | [data/countries.json](data/countries.json) | 24 個國家和全世界，1960 年以後的資料 |
 | [data/home.json](data/home.json)、[data/energy.json](data/energy.json)、[data/report.json](data/report.json) | 首頁、能源頁和報告書用的數字。報告書的結論由規則算出來，不是人寫的 |
 | [data/check.json](data/check.json) | 每一項資料的最新年份，以及這次有沒有沿用舊資料 |
+| [data/manual.json](data/manual.json)、[data/links.json](data/links.json) | 要靠人更新的清單，以及影片和網站的檢查結果 |
 
 例如，查台灣每人一年排多少二氧化碳：
 
@@ -55,7 +80,9 @@ python3 -m http.server 8000 --directory site
 | 位置 | 內容 |
 |---|---|
 | `scripts/update.py` | 抓資料、檢查、存成 SQLite |
-| `scripts/build.py` | 從 SQLite 算出網頁用的數字，公式和手動填的數字都寫在檔案開頭 |
+| `scripts/build.py` | 從 SQLite 算出網頁用的數字 |
+| `scripts/manual.json` | 要靠人更新的數字，還有下次什麼時候要看 |
+| `scripts/links.py` | 檢查影片和網站還在不在 |
 | `scripts/make_map.py` | 產生地球的地圖，平常不用執行 |
 | `site/` | 網頁，不用安裝任何套件 |
 

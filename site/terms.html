@@ -6,28 +6,64 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <title>我的地球：使用與授權</title>
-<meta name="description" content="這一頁會說明網站的內容和資料可以怎麼用、要怎麼註明出處。內容正在寫。">
+<meta name="description" content="歡迎拿來上課、寫作業和分享。這一頁寫明怎麼註明出處，以及資料和圖片是誰的。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="doc.css">
+<style>
+.qt{margin:0;padding:14px 18px;border-left:6px solid #FFD34D;background:#F4F8FB;font-size:17px;line-height:1.7;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+</style>
 </head>
 <body>
 <div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
 <noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
 <template id="view">
 <header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><div class="hr"><x-part name="back"></x-part><a class="bt" :href="{{ home }}">回首頁</a></div></header>
-<main class="soon">
-<img src="icon.svg" width="150" height="134" alt="">
+<main>
+<section class="sx top"><div class="in">
 <h1>使用與授權</h1>
-<p>這一頁會說明網站的內容和資料可以怎麼用、要怎麼註明出處。內容正在寫。</p>
-<div class="row"><a class="pill" href="index.html">看地球</a><a class="pill" href="energy.html" style="background: #D6F2C8">看能源</a></div>
+<p>歡迎拿這個網站來上課、寫作業、做簡報，或分享給朋友。只要記得寫上出處。</p>
+<p>從 2027 年 1 月 2 日開始適用。</p>
+</div></section>
+
+<section class="sx"><div class="in">
+<h2>這是誰做的</h2>
+<p>這是國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的學生作品，不是成功大學、聯合國或其他單位的官方網站。網站上的內容，也沒有請這些單位審查過。</p>
+<h2>怎麼寫出處</h2>
+<p>數字每週會更新，所以請寫上你看到的資料日期。可以直接複製這一句：</p>
+<p class="qt">我的地球，成功大學 Smart Technology and Sustainable Living 課程作品，資料更新日期 {{ date }}，https://black-cliff-0bbbfa200.5.azurestaticapps.net</p>
+<p>如果你用的是某一個數字，最好也寫上原本的資料來源。每個數字的來源都在<a href="sources.html">數據來源和公式</a>。</p>
+<h2>想拿來賣或大量改作</h2>
+<p>想放進要賣的書或商品、或大量修改以後再發表，請先和我們聯絡。可以從 <a href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a>找到我們。</p>
+</div></section>
+
+<section class="sx"><div class="in">
+<h2>別人的東西，照別人的規定</h2>
+<p>網站上有些東西不是我們做的。想單獨拿出來用，要照原本的授權。</p>
+<table class="tb card"><thead><tr><th>內容</th><th>誰的</th><th>怎麼用</th></tr></thead><tbody>
+<tr><td>大部分的統計資料</td><td><a href="https://ourworldindata.org/faqs" target="_blank" rel="noopener">Our World in Data</a></td><td>他們自己整理的採 CC BY，寫出處就能用。其他單位提供的資料，要看那個單位的規定</td></tr>
+<tr><td>各國哪些部門排最多溫室氣體</td><td><a href="https://climatetrace.org/terms" target="_blank" rel="noopener">Climate TRACE</a></td><td>CC BY 4.0，寫出處就能用。少數外部資料另有規定</td></tr>
+<tr><td>地圖的原始形狀</td><td><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></td><td>公眾領域，任何人都能用</td></tr>
+<tr><td>圓圓的字型「jf open 粉圓」</td><td><a href="https://github.com/justfont/open-huninn-font" target="_blank" rel="noopener">justfont</a></td><td>SIL 開放字型授權（OFL 1.1），可以免費使用</td></tr>
+<tr><td>演講影片</td><td>講者和主辦單位</td><td>我們只放連結，沒有重新上傳</td></tr>
+<tr><td>單位的名稱和商標</td><td>各個單位</td><td>我們只寫名稱，沒有放他們的商標。列出來不代表他們支持這個網站</td></tr>
+</tbody></table>
+<h2>圖和程式</h2>
+<p>網站上的地球、人物、建築和小圖都是我們和 Claude 一起畫的。程式和整理好的資料，公開放在 <a href="https://github.com/DenisChenCJ/NCKU-MyEarth" target="_blank" rel="noopener">GitHub</a>。</p>
+</div></section>
+
+<section class="sx"><div class="in">
+<h2>用這些數字的時候要注意</h2>
+<ul class="ls"><li>這是拿來學習的網站。2050 年的升溫、要蓋多少風車，都是簡單的估計，不能拿來做工程、投資或政策的決定。</li><li>資料會修正。同一個國家、同一年的數字，下週可能會有一點不一樣。</li><li>每個國家調查的年份和方法不完全一樣，有些數字不能直接比。</li><li>地圖是插畫。形狀都簡化過，有些小島沒有畫出來，不能拿來量距離或當成正式的國界圖。</li><li>我們會盡量檢查，但是不能保證完全沒有錯。看到不對的地方，請在 <a href="https://github.com/DenisChenCJ/NCKU-MyEarth/issues" target="_blank" rel="noopener">GitHub</a> 告訴我們。</li></ul>
+</div></section>
 </main>
 <footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
 <x-part name="end"></x-part>
 </footer>
 </template>
-<script type="module" src="js/soon.js"></script>
+<script type="module" src="js/plain.js"></script>
 </body>
 </html>

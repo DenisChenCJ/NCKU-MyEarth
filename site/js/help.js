@@ -30,8 +30,8 @@ export function help(page) {
   const d = document.createElement('dialog');
   d.className = 'dlg small hp';
   d.setAttribute('aria-labelledby', 'help-t');
-  d.innerHTML = '<div class="dh"><h2 id="help-t">這一頁怎麼用</h2><button type="button" class="x" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div><p>'
-    + about + '</p><dl>' + rows.map(([t, b]) => '<div><dt>' + t + '</dt><dd>' + b + '</dd></div>').join('') + '</dl>';
+  d.innerHTML = '<div class="dh"><h2 id="help-t">這一頁怎麼用</h2><button type="button" class="x" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div><div class="db" tabindex="0" role="group" aria-labelledby="help-t"><p>'
+    + about + '</p><dl>' + rows.map(([t, b]) => '<div><dt><span>' + t + '</span></dt><dd>' + b + '</dd></div>').join('') + '</dl></div>';
   document.body.append(d);
   d.addEventListener('click', (ev) => { if (ev.target === d || ev.target.closest('.x')) d.close(); });
   document.querySelector('[data-help]').addEventListener('click', () => d.showModal());

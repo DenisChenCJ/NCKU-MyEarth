@@ -6,28 +6,73 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <title>我的地球：相關網站</title>
-<meta name="description" content="這一頁會整理值得再看的網站。內容正在寫。">
+<meta name="description" content="學者所屬的組織、資料原本的來源，還有更多可以動手玩和拿來上課的網站。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="doc.css">
+<style>
+/* 學者單位的名牌：圖是我們自己畫的 */
+.ogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.og{display:flex;flex-direction:column;border:3px solid #17344C;border-radius:24px;background:#FFFFFF;overflow:hidden}
+.ob{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:3px solid #17344C}.ob svg{flex:none}.ob div{min-width:0}
+.in .ob h4{margin:0;font-size:20px;line-height:1.3;font-weight:400;overflow-wrap:anywhere}.ob span{display:block;margin-top:3px;font-size:15px;line-height:1.4}
+.ot{flex:1;display:flex;flex-direction:column;gap:8px;padding:13px 16px 15px;font-size:16px;line-height:1.6}.ot .us{padding-left:11px;border-left:5px solid #FFD34D}.ot .wh{margin-top:auto;padding-top:4px}.wh a{margin-right:12px}
+.tt{display:flex;align-items:center;gap:10px}.tt i{width:18px;height:18px;box-sizing:border-box;border:3px solid #17344C;border-radius:50%}
+@media (max-width:760px){.ogs{grid-template-columns:minmax(0,1fr);gap:13px}.ob{padding:11px 13px}.ob svg{width:60px;height:60px}.ot{padding:11px 14px 13px}}
+</style>
 </head>
 <body>
 <div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
 <noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
 <template id="view">
 <header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><div class="hr"><x-part name="back"></x-part><a class="bt" :href="{{ home }}">回首頁</a></div></header>
-<main class="soon">
-<img src="icon.svg" width="150" height="134" alt="">
+<main>
+<section class="sx top"><div class="in">
 <h1>相關網站</h1>
-<p>這一頁會整理值得再看的網站。內容正在寫。</p>
-<div class="row"><a class="pill" href="index.html">看地球</a><a class="pill" href="energy.html" style="background: #D6F2C8">看能源</a></div>
+<p>做這個網站的時候，我們看了很多人的研究，也用了很多單位的資料。這一頁把它們都列出來，你可以直接去原本的網站看更多。</p>
+<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#teams">學者在哪裡做研究</a><a class="tc" href="#data">資料原本是誰做的</a><a class="tc" href="#rules">公式和規則的出處</a><a class="tc" href="#more">還想再看更多</a><a class="tc" href="#tools">做網站用的東西</a></nav>
+</div></section>
+
+<section class="sx" id="teams"><div class="in">
+<h2>學者在哪裡做研究</h2>
+<p>這個網站的想法，很多來自這些學者和他們的單位。名牌上的圖是我們看了他們做的事自己畫的，不是他們的商標。</p>
+<x-for each="teams" as="t"><h3 class="tt"><i :style="background: {{ t.c }}"></i>{{ t.t }}</h3>
+<div class="ogs"><x-for each="t.orgs" as="o"><article class="og" :id="{{ o.id }}">
+<div class="ob" :style="background: {{ o.c }}"><span :html="{{ o.icon }}" style="margin: 0; flex: none; line-height: 0"></span><div><h4><a :href="{{ o.href }}" target="_blank" rel="noopener">{{ o.n }}</a></h4><span>{{ o.kind }}</span></div></div>
+<div class="ot"><p>{{ o.what }}</p><x-if test="o.used"><p class="us">{{ o.used }}</p></x-if><p class="wh">看演講：<x-for each="o.people" as="p"><a :href="{{ p.href }}">{{ p.n }}</a></x-for></p></div>
+</article></x-for></div></x-for>
+</div></section>
+
+<section class="sx" id="data"><div class="in">
+<h2>資料原本是誰做的</h2>
+<p>Our World in Data 幫大家把資料整理好，可是一開始花很多時間調查的，是下面這些單位。網站上每一項資料的連結，寫在<a href="sources.html#data">數據來源和公式</a>。</p>
+<div class="g3"><x-for each="data" as="g"><div class="gc"><h3 :style="border-color: {{ g.c }}">{{ g.t }}</h3><ul class="rw"><x-for each="g.rows" as="r"><li><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><span>{{ r.t }}</span></li></x-for></ul></div></x-for></div>
+</div></section>
+
+<section class="sx" id="rules"><div class="in">
+<h2>公式和規則的出處</h2>
+<ul class="rw r2"><x-for each="rules" as="r"><li><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><span>{{ r.t }}</span></li></x-for></ul>
+</div></section>
+
+<section class="sx" id="more"><div class="in">
+<h2>還想再看更多</h2>
+<p>這些網站我們沒有拿資料來用，但是很值得去玩、去看，或是拿來上課。</p>
+<div class="g3"><x-for each="more" as="g"><div class="gc"><h3 :style="border-color: {{ g.c }}">{{ g.t }}</h3><ul class="rw"><x-for each="g.rows" as="r"><li><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><span>{{ r.t }}</span></li></x-for></ul></div></x-for></div>
+</div></section>
+
+<section class="sx" id="tools"><div class="in">
+<h2>做網站用的東西</h2>
+<ul class="rw r2"><x-for each="tools" as="r"><li><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><span>{{ r.t }}</span></li></x-for></ul>
+<p>名稱和商標都屬於各個單位。列在這一頁，不代表他們認識或支持這個網站。</p>
+</div></section>
 </main>
 <footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
 <x-part name="end"></x-part>
 </footer>
 </template>
-<script type="module" src="js/soon.js"></script>
+<script type="module" src="js/sites.js"></script>
 </body>
 </html>

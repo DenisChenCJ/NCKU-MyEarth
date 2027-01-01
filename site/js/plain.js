@@ -1,4 +1,4 @@
-// 還在準備的頁面：只放共用的頁首、頁尾和資料日期
+// 只有文字的頁面：隱私權聲明、使用與授權，還有正在寫的網站說明
 import { mount, load } from './page.js';
 import { NAMES } from './names.js';
 

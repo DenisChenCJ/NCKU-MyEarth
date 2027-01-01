@@ -276,12 +276,13 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 <x-part name="picker"></x-part>
 <dialog class="dlg small" data-open="goal" aria-labelledby="goal-t">
 <div class="dh"><h2 id="goal-t"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" :stroke="{{ goal.ink }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="{{ goal.d }}"></path></svg>{{ goal.n }} {{ goal.t }}</h2><button type="button" class="x" aria-label="關閉" @click="shut"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div>
+<div class="db">
 <div class="gs"><span class="gw">{{ goal.who }}</span><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" :fill="{{ goal.b }}"></circle><path :d="{{ goal.a }}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ goal.state }}</span></div>
 <p class="gl2">{{ goal.line }}</p>
 <x-if test="goal.was"><div class="two"><div><span>{{ goal.wy }} 年</span><b>{{ goal.was }}</b></div><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10H26M18 2L27 10L18 18" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><span>{{ goal.ny }} 年</span><b>{{ goal.now }}</b></div></div></x-if>
 <x-if test="goal.more"><a class="pill go" :href="{{ energy }}">看能源從哪裡來、怎麼換</a></x-if>
 <x-if test="goal.src"><a class="src" :href="{{ goal.src }}" target="_blank" rel="noopener">看原始資料：Our World in Data</a></x-if>
-</dialog>
+</div></dialog>
 </template>
 <script type="module" src="js/home.js"></script>
 </body>

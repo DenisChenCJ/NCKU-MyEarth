@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """從 earth.sqlite 算出首頁、能源頁和報告書要用的數字，存成 data/home.json、data/energy.json 和 data/report.json。
+要靠人更新的數字寫在 manual.json，這裡也會檢查有沒有過期，存成 data/manual.json。
 
 畫面上會跟著資料變的數字都在這裡算，網頁只負責顯示。
 算出來的東西不合理就直接停下來，網站會留在上一版，不會放出錯的數字。
 """
 import argparse, datetime as dt, json, os, sqlite3, sys
 
-# ---------- 手動填的數字（沒有免費資料可以自動抓，要更新就改這裡） ----------
-BEST, LOW, HIGH = 0.45, 0.27, 0.63  # 每排 1 兆噸 CO₂ 升溫幾度：IPCC AR6 第一工作組決策者摘要 D.1.1
-TURBINE = 11.04e8 / 31              # 一支大風車一年發幾度：台電離岸二期，31 支共 11.04 億度
-REACTOR = 951e3 * 8760 * 0.9        # 一部核電機組一年發幾度：核三廠 951 MW，一年九成時間發電
-PANEL = 0.45                        # 一片太陽能板 0.45 瓩
-POWER_PER_FUEL = 0.4                # 燒 1 度煤、油、氣，約等於用 0.4 度電
+# ---------- 要靠人更新的數字，都寫在 manual.json ----------
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "manual.json"), encoding="utf-8") as f:
+    MANUAL = json.load(f)
+HAND = {q["id"]: q["v"] for q in MANUAL["numbers"]}
+BEST, LOW, HIGH = (HAND["heat"][k] for k in ("best", "low", "high"))  # 每多排 1 兆噸 CO₂ 升溫幾度
+TURBINE = HAND["wind"]["yi"] * 1e8 / HAND["wind"]["count"]            # 一支大風車一年發幾度
+REACTOR = HAND["nuclear"]["wan"] * 1e4 * 8760 * HAND["nuclear"]["part"] / 100  # 一部核電機組一年發幾度
+PANEL = HAND["panel"]["watt"] / 1000                                  # 一片太陽能板幾瓩
+POWER_PER_FUEL = HAND["swap"]["x"]                                    # 燒 1 度煤、油、氣，約等於用幾度電
+TAIWAN_KM2 = HAND["area"]["km2"]                                      # 世界銀行沒有台灣的土地面積
+# 自己訂的規則
 BASE_YEAR = 2015                    # 聯合國訂下 17 項目標的那一年
 SAME = 0.03                         # 變化不到 3% 算「差不多」
-TAIWAN_KM2 = 36197                  # 世界銀行沒有台灣的土地面積，用內政部的數字
 
 # ---------- 名稱 ----------
 PLACES = dict(TWN="台灣", JPN="日本", KOR="南韓", CHN="中國", IND="印度", IDN="印尼", THA="泰國", TUR="土耳其", GBR="英國", FRA="法國",
@@ -514,7 +519,7 @@ class Site:
                     taiwan_oil = dict(p=round(-t["change"] * 100), q=round(t["bought"] * 100))
         sun_world = self.sun("WLD")
         return dict(date=self.today.isoformat(), base=self.base, best=BEST, total=round(self.total, 2), start=self.start, world=round(d.last("per-capita-energy-use", "WLD")[1]),
-                    cap=round((1.5 - self.base) / BEST / self.total * 1000, 3), turbine=round(TURBINE), reactor=round(REACTOR), panel=PANEL, swap=POWER_PER_FUEL,
+                    cap=round((1.5 - self.base) / BEST / self.total * 1000, 3), turbine=round(TURBINE), reactor=round(REACTOR), panel=PANEL, swap=POWER_PER_FUEL, hand={k: HAND[k] for k in ("wind", "panel", "nuclear", "car", "home", "ac")},
                     countries=[self.country(c, sun_world) for c in ENERGY_ORDER], top=top, recipes=recipes, fast=fast, race=self.race(), less=less, taiwanOil=taiwan_oil)
 
 
@@ -549,6 +554,25 @@ def check(home, energy, report):
     return bad
 
 
+def manual(date):
+    """要靠人更新的清單：把數字填進句子裡，過了該確認的時間就標出來。"""
+    month, late = date[:7], []
+    show = lambda v: format(v, ",") if isinstance(v, int) and v >= 10000 else str(v)
+    def stamp(q, text):
+        over = bool(q["next"]) and month >= q["next"]
+        if over:
+            late.append(text)
+        return dict(n=text, checked=q["checked"], next=q["next"], late=over)
+    numbers = []
+    for q in MANUAL["numbers"]:
+        fill = lambda s: s.format(**{k: show(v) for k, v in q["v"].items()})
+        numbers.append(dict(stamp(q, fill(q["n"])), use=q["use"], tip=q["tip"], src=[[fill(s), link] for s, link in q["src"]]))
+    words = [dict(stamp(q, q["n"]), when=q["when"]) for q in MANUAL["words"]]
+    for text in late:
+        print("::warning::該有人再確認一次：%s（改 scripts/manual.json）" % text)
+    return dict(date=date, numbers=numbers, words=words)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--db", default="earth.sqlite")
@@ -564,7 +588,7 @@ def main():
     if bad:
         print("::error::網站的數字沒過檢查：" + "；".join(bad[:10]))
         return 1
-    for name, body in (("home", home), ("energy", energy), ("report", report)):
+    for name, body in (("home", home), ("energy", energy), ("report", report), ("manual", manual(a.date))):
         path = os.path.join(a.out, name + ".json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(body, f, ensure_ascii=False, separators=(",", ":"))
