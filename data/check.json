@@ -1,14 +1,10 @@
 {
- "checked_at_taipei": "2027-01-02 00:49",
+ "checked_at_taipei": "2027-01-02 02:02",
  "series": 82,
  "rows": 571199,
  "compared_with_last": true,
  "kept_old": [],
- "changed": [
-  "land-area-km",
-  "population-with-un-projections",
-  "temperature-anomaly"
- ],
+ "changed": [],
  "detail": {
   "annual-co2-emissions-per-country": {
    "state": "新資料",
