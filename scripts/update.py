@@ -203,13 +203,15 @@ def main():
         site[name] = d
     with open(os.path.join(a.out, "countries.json"), "w", encoding="utf-8") as f:
         json.dump(site, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    key = lambda rows: {(e, y): float(v) for e, _, y, v in rows}
+    changed = [n for n in sorted(series) if old and key(series[n]) != key(old.get(n, []))]
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     with open(os.path.join(a.out, "check.json"), "w", encoding="utf-8") as f:
-        json.dump({"checked_at_taipei": now, "series": len(status), "rows": sum(q["rows"] for q in status.values()), "kept_old": kept,
+        json.dump({"checked_at_taipei": now, "series": len(status), "rows": sum(q["rows"] for q in status.values()), "kept_old": kept, "changed": changed,
                    "detail": {n: {k: status[n][k] for k in ("state", "latest_year", "rows", "note")} for n in sorted(status)}},
                   f, ensure_ascii=False, indent=1)
-    line = "%d 項資料、%s 筆，沿用舊資料 %d 項，資料庫 %.1f MB，花了 %.0f 秒" % (
-        len(status), format(sum(q["rows"] for q in status.values()), ","), len(kept), os.path.getsize(a.db) / 1e6, time.time() - start)
+    line = "%d 項資料、%s 筆，和上次不同 %d 項，沿用舊資料 %d 項，資料庫 %.1f MB，花了 %.0f 秒" % (
+        len(status), format(sum(q["rows"] for q in status.values()), ","), len(changed), len(kept), os.path.getsize(a.db) / 1e6, time.time() - start)
     print(line)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
