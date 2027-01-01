@@ -1,0 +1,50 @@
+name: 每週更新資料
+
+on:
+  schedule:
+    - cron: "17 19 * * 0" # 台灣時間每週一凌晨 3:17
+  workflow_dispatch: # 也可以在 Actions 頁面手動執行
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/update.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 拿回上一次的資料庫
+        run: |
+          if gh release view data > /dev/null 2>&1; then
+            gh release download data --pattern earth.sqlite --output old.sqlite
+          else
+            echo "第一次執行，還沒有舊資料"
+          fi
+
+      - name: 抓資料、檢查、存檔
+        run: python3 scripts/update.py --old old.sqlite --db earth.sqlite --out data
+
+      - name: 把資料庫放到 Releases
+        run: |
+          gh release view data > /dev/null 2>&1 || gh release create data --title "最新資料庫" --notes "每週自動更新的 SQLite 資料庫，可以直接下載使用。"
+          gh release upload data earth.sqlite --clobber
+
+      - name: 把這次的結果寫回倉庫
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "更新資料 $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase
+          git push
