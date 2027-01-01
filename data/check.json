@@ -1,8 +1,9 @@
 {
- "checked_at_taipei": "2027-01-01 17:17",
+ "checked_at_taipei": "2027-01-01 17:19",
  "series": 79,
  "rows": 517938,
  "kept_old": [],
+ "changed": [],
  "detail": {
   "annual-co2-emissions-per-country": {
    "state": "新資料",
