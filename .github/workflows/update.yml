@@ -97,3 +97,40 @@ jobs:
           app_location: site
           skip_app_build: true
           skip_api_build: true
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 看看倉庫有沒有打開 GitHub Pages
+        id: check
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2> /dev/null || true)
+          if [ "$type" = "workflow" ]; then
+            echo "on=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::還沒打開 GitHub Pages（來源要選 GitHub Actions），這次先跳過"
+          fi
+
+      - uses: actions/download-artifact@v8
+        if: steps.check.outputs.on == 'yes'
+        with:
+          name: site
+          path: site
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.check.outputs.on == 'yes'
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v5
+        if: steps.check.outputs.on == 'yes'
