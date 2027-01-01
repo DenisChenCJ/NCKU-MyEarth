@@ -1,10 +1,14 @@
 {
- "checked_at_taipei": "2027-01-01 17:47",
- "series": 79,
- "rows": 517938,
+ "checked_at_taipei": "2027-01-02 00:49",
+ "series": 82,
+ "rows": 571199,
  "compared_with_last": true,
  "kept_old": [],
- "changed": [],
+ "changed": [
+  "land-area-km",
+  "population-with-un-projections",
+  "temperature-anomaly"
+ ],
  "detail": {
   "annual-co2-emissions-per-country": {
    "state": "新資料",
@@ -228,6 +232,12 @@
    "rows": 4494,
    "note": ""
   },
+  "land-area-km": {
+   "state": "新資料",
+   "latest_year": 2023,
+   "rows": 13168,
+   "note": ""
+  },
   "life-expectancy": {
    "state": "新資料",
    "latest_year": 2023,
@@ -262,6 +272,12 @@
    "state": "新資料",
    "latest_year": 2024,
    "rows": 6912,
+   "note": ""
+  },
+  "population-with-un-projections": {
+   "state": "新資料",
+   "latest_year": 2100,
+   "rows": 39562,
    "note": ""
   },
   "prevalence-of-undernourishment": {
@@ -460,6 +476,12 @@
    "state": "新資料",
    "latest_year": 2025,
    "rows": 8536,
+   "note": ""
+  },
+  "temperature-anomaly": {
+   "state": "新資料",
+   "latest_year": 2026,
+   "rows": 531,
    "note": ""
   },
   "ti-corruption-perception-index": {
