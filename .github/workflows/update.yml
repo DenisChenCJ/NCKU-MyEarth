@@ -1,4 +1,4 @@
-name: 每週更新資料
+name: 更新資料和網站
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # 也可以在 Actions 頁面手動執行
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/update.yml"]
+    paths: ["scripts/**", "site/**", ".github/workflows/update.yml"]
 
 permissions:
   contents: write
@@ -48,3 +48,52 @@ jobs:
           git commit -m "更新資料 $(TZ=Asia/Taipei date +%F)"
           git pull --rebase
           git push
+
+  build:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # 要拿到上一步剛寫回來的新資料
+
+      - name: 把網頁和資料放在一起
+        run: |
+          cp -r data site/data
+          cd site && zip -qr ../site.zip . && cd ..
+          gh release upload data site.zip --clobber
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site
+
+  azure:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AZURE_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+    steps:
+      - name: 還沒放金鑰就先跳過
+        if: env.AZURE_TOKEN == ''
+        run: echo "::notice::還沒設定 AZURE_STATIC_WEB_APPS_API_TOKEN，這次沒有上傳到 Azure"
+
+      - uses: actions/download-artifact@v8
+        if: env.AZURE_TOKEN != ''
+        with:
+          name: site
+          path: site
+
+      - name: 上傳到 Azure
+        if: env.AZURE_TOKEN != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: site
+          skip_app_build: true
+          skip_api_build: true

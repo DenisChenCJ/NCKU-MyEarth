@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>我的地球（準備中）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#BFE7F7;color:#17344C;font-family:Huninn,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:44px 18px 40px;text-align:center}
+main>svg{width:150px;height:134px}
+h1{margin:10px 0 4px;font-size:38px;line-height:1.25;font-weight:400}
+main>p{margin:0 0 24px;font-size:18px;line-height:1.6}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+dl>div{background:#FFFFFF;border:3px solid #17344C;border-radius:22px;padding:16px 14px}
+dt{font-size:16px;line-height:1.4}dd{margin:4px 0 0;font-size:25px;line-height:1.35}
+footer{background:#2D5A79;color:#FFFFFF;padding:16px 18px 24px;font-size:14px;line-height:1.6;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;text-align:center}
+.dn{display:inline-block;position:relative;padding:12px 4px;margin:-12px -2px;font-size:17px;text-decoration:none;background:linear-gradient(90deg,#8FD6AC,#FFD34D 38%,#FFABC8 70%,#A5C8F3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dn::after{content:"";position:absolute;left:4px;right:4px;bottom:9px;height:2px;border-radius:1px;background:linear-gradient(90deg,#8FD6AC,#FFD34D 38%,#FFABC8 70%,#A5C8F3)}
+.dn:focus-visible{outline:3px solid #FFD34D}
+</style>
+</head>
+<body>
+<main>
+<svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true" style="flex: none"><circle cx="25" cy="25" r="21" fill="#4DB3E2" stroke="#17344C" stroke-width="3"></circle><path d="M11 16c5-7 13-8 18-5 1 4-4 4-5 7-4 2-7 4-10 2-3-1-4-2-3-4ZM33 30c5-2 8 0 9 2-2 5-5 7-8 6-2-2-3-6-1-8Z" fill="#83C966"></path><circle cx="18" cy="26" r="2.4" fill="#17344C"></circle><circle cx="31" cy="24" r="2.4" fill="#17344C"></circle><path d="M20 33q6 5 11 -1" fill="none" stroke="#17344C" stroke-width="2.4" stroke-linecap="round"></path><path d="M30 34L47 41" stroke="#17344C" stroke-width="7" stroke-linecap="round"></path><path d="M30 34L45 40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path><circle cx="48" cy="41.5" r="5" fill="#FF7F5C" stroke="#17344C" stroke-width="2.4"></circle></svg>
+<h1>我的地球</h1>
+<p>網站還在準備中。這一頁先用來確認，資料會不會自己更新。</p>
+<dl aria-live="polite">
+<div><dt>上次檢查資料</dt><dd id="when">讀取中</dd></div>
+<div><dt>手上的資料</dt><dd id="rows">讀取中</dd></div>
+<div><dt id="co2y">台灣每人一年排碳</dt><dd id="co2">讀取中</dd></div>
+</dl>
+</main>
+<footer><span lang="en">© NCKU Smart Technology and Sustainable Living (115-1)</span><span lang="en">Designed by <a class="dn" href="https://denischencj.github.io/">Denis</a>, created by Claude</span></footer>
+<script>
+const put = (id, text) => { document.getElementById(id).textContent = text; };
+const get = (path) => fetch(path, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+get('data/check.json').then((d) => {
+  put('when', d.checked_at_taipei);
+  put('rows', d.series + ' 項，' + (d.rows / 10000).toFixed(0) + ' 萬筆');
+}).catch(() => { put('when', '讀不到資料'); put('rows', '讀不到資料'); });
+get('data/countries.json').then((d) => {
+  const t = d['co2:co2_per_capita'].Taiwan, y = Math.max(...Object.keys(t).map(Number));
+  put('co2y', '台灣每人一年排碳（' + y + ' 年）');
+  put('co2', t[y].toFixed(1) + ' 噸');
+}).catch(() => put('co2', '讀不到資料'));
+</script>
+</body>
+</html>
