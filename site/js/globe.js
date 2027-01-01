@@ -1,7 +1,7 @@
 // 會轉的地球。拖一下就轉，點國家就選。
 // 只有地球轉，站在外圈的人和建築不動。
 const CX = 430, CY = 392, R = 262, RAD = Math.PI / 180;
-const GREEN = '#A6E08A', PALE = '#CDEBBB', PICKED = '#FFD34D', INK = '#17344C';
+const GREEN = '#A6E08A', PALE = '#CDEBBB', PICKED = '#FFD34D', HOVER = '#FFF3A8', INK = '#17344C', SEA = '#86D3F2';
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 地圖上的小裝飾：[經度, 緯度, 圖]
@@ -36,19 +36,23 @@ const inside = (flat, x, y) => {
 export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
   const land = world.c.map(([code, rings]) => {
     const at = middle(rings[0]);
-    // 台灣在這個比例只有幾個像素，放大 2.3 倍才看得到、點得到
-    const grown = code === 'TWN' ? rings.map((r) => r.map((v, i) => Math.round((at[i % 2] + (v / 10 - at[i % 2]) * 2.3) * 10))) : rings;
-    return { code, rings: grown, shape: grown.map(pack), at };
+    if (code !== 'TWN') return { code, rings, shape: rings.map(pack), at };
+    // 台灣在這個比例只有幾個像素，所以放大 1.9 倍，再往東移一點，和旁邊的陸地隔開
+    const to = [at[0] + 3.2, at[1]];
+    const grown = rings.map((r) => r.map((v, i) => Math.round((to[i % 2] + (v / 10 - at[i % 2]) * 1.9) * 10)));
+    return { code, rings: grown, shape: grown.map(pack), at: to };
   });
   const places = Object.fromEntries(land.filter((c) => names[c.code]).map((c) => [c.code, c]));
   const borders = world.b.map(pack);
   const cap = pack([...Array(28)].flatMap((_, i) => [(i * 360 / 28 - 180) * 10, (79 + (i % 2) * 3.5) * 10]));
 
-  svg.innerHTML = '<defs><clipPath id="sea"><circle cx="430" cy="392" r="262"/></clipPath></defs><circle cx="430" cy="392" r="262" fill="#86D3F2"/><g clip-path="url(#sea)">'
+  svg.innerHTML = '<defs><clipPath id="sea"><circle cx="430" cy="392" r="262"/></clipPath></defs><circle cx="430" cy="392" r="262" fill="' + SEA + '"/><g clip-path="url(#sea)">'
     + '<path data-k="edge" fill="' + INK + '" stroke="' + INK + '" stroke-width="12" stroke-linejoin="round"/><path data-k="rest" fill="' + PALE + '" stroke="' + PALE + '" stroke-width="6.5" stroke-linejoin="round"/>'
     + '<path data-k="ours" fill="' + GREEN + '" stroke="' + GREEN + '" stroke-width="6.5" stroke-linejoin="round"/><path data-k="ice" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>'
     + '<path data-k="line" fill="none" stroke="#5FAE5A" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round"/><path data-k="cap" fill="#FFFFFF" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>'
     + '<path data-k="over" fill="#FFF3A8" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><path data-k="one" fill="' + PICKED + '" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>'
+    // 台灣畫在所有陸地上面，外面先鋪一圈海。地球轉到任何角度，台灣四周都一定是海
+    + '<path data-k="sea" fill="' + SEA + '" stroke="' + SEA + '" stroke-width="22" stroke-linejoin="round"/><path data-k="tw" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>'
     + '<g stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' + STICKERS.map((s) => '<g data-s>' + s[2] + '</g>').join('') + '</g>'
     + '<path d="M618 150C720 270 700 500 520 640C640 640 720 520 720 392C720 290 680 200 618 150Z" fill="' + INK + '" opacity=".1"/></g>'
     + '<circle cx="430" cy="392" r="262" fill="none" stroke="' + INK + '" stroke-width="5"/>'
@@ -92,6 +96,7 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
     let edge = '', rest = '', ours = '', ice = '';
     for (const c of land) {
       const d = shape(c);
+      if (c.code === 'TWN') { part.sea.setAttribute('d', d); part.tw.setAttribute('d', d); part.tw.setAttribute('fill', picked === 'TWN' ? PICKED : over === 'TWN' ? HOVER : GREEN); continue; }
       edge += d;
       if (c.code === 'ICE') ice += d; else if (places[c.code]) ours += d; else rest += d;
     }
@@ -103,7 +108,7 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
       if (ok) line += d;
     }
     part.line.setAttribute('d', line); part.cap.setAttribute('d', ring(cap));
-    part.one.setAttribute('d', picked ? shape(places[picked]) : ''); part.over.setAttribute('d', over && over !== picked ? shape(places[over]) : '');
+    part.one.setAttribute('d', picked && picked !== 'TWN' ? shape(places[picked]) : ''); part.over.setAttribute('d', over && over !== picked && over !== 'TWN' ? shape(places[over]) : '');
     for (const s of stickers) {
       const [x, y, c] = spot(...s.p), k = Math.max(0, Math.min(1, (c - 0.28) / 0.2));
       s.el.style.display = k ? '' : 'none';
@@ -113,7 +118,7 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
   }
 
   // ---- 動起來：沒人碰就慢慢自轉；選了國家就轉過去
-  let dirty = true, drag = null, rest = 0, shown = true, last = 0;
+  let dirty = true, drag = null, slide = null, rest = 0, shown = true, last = 0;
   const touch = () => { rest = performance.now() + 9000; };
   new IntersectionObserver((e) => { shown = e[e.length - 1].isIntersecting; }).observe(svg);
   function frame(t) {
@@ -124,15 +129,20 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
         const k = Math.min(1, (t - turn.t) / 800), e = 1 - Math.pow(1 - k, 3);
         lon = turn.lon + turn.dx * e; lat = turn.lat + turn.dy * e; dirty = true;
         if (k === 1) turn = null;
+      } else if (slide) {
+        lon = wrap(lon + slide.x * dt); lat = level(lat + slide.y * dt); dirty = true;
+        const k = Math.exp(-dt / 320); slide.x *= k; slide.y *= k;
+        if (Math.hypot(slide.x, slide.y) < 0.004) slide = null;
       } else if (!drag && !picked && !over && t > rest && !still()) { lon -= dt * 0.005; lat += (16 - lat) * 0.02; dirty = true; }
       if (dirty) { dirty = false; draw(); }
     }
     requestAnimationFrame(frame);
   }
-  const wrap = (v) => ((v + 540) % 360 + 360) % 360 - 180;
+  const wrap = (v) => ((v + 540) % 360 + 360) % 360 - 180, level = (v) => Math.max(-50, Math.min(60, v));
   function goTo(code) {
     const c = places[code]; if (!c) return;
-    const dx = wrap(c.at[0] - lon), dy = Math.max(-35, Math.min(42, c.at[1] - 6)) - lat;
+    const dx = wrap(c.at[0] - lon), dy = Math.max(-16, Math.min(38, c.at[1] - 6)) - lat; // 不要傾斜太多，選了南半球的國家也看得到北半球
+    slide = null;
     if (still()) { lon += dx; lat += dy; dirty = true; } else turn = { t: performance.now(), lon, lat, dx, dy };
   }
 
@@ -149,12 +159,17 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
     const hit = land.find((q) => q.rings.some((r) => [0, 3600, -3600].some((w) => inside(r, lo * 10 + w, la * 10))));
     return hit ? hit.code || 'NONE' : null;
   }
-  grab.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, lon, lat, far: 0 }; turn = null; touch(); grab.setPointerCapture(ev.pointerId); });
+  grab.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, lon, lat, far: 0, t: ev.timeStamp, sx: 0, sy: 0 }; turn = slide = null; touch(); grab.setPointerCapture(ev.pointerId); });
   grab.addEventListener('pointermove', (ev) => {
     if (drag) {
-      const k = 860 / svg.getBoundingClientRect().width / R / RAD, dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      // 手指比滑鼠短程，轉快一點
+      const k = 860 / svg.getBoundingClientRect().width / R / RAD * (ev.pointerType === 'mouse' ? 1 : 1.3), dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
       drag.far = Math.max(drag.far, Math.hypot(dx, dy));
-      if (drag.far > 5) { lon = wrap(drag.lon - dx * k); if (ev.pointerType === 'mouse') lat = Math.max(-50, Math.min(60, drag.lat + dy * k)); over = null; dirty = true; }
+      if (drag.far > 5) {
+        const a = wrap(drag.lon - dx * k), b = level(drag.lat + dy * k), ms = Math.max(1, ev.timeStamp - drag.t);
+        drag.sx = drag.sx * 0.6 + wrap(a - lon) / ms * 0.4; drag.sy = drag.sy * 0.6 + (b - lat) / ms * 0.4; drag.t = ev.timeStamp;
+        lon = a; lat = b; over = null; dirty = true;
+      }
       touch();
     } else if (ev.pointerType === 'mouse') {
       const code = find(ev), next = places[code] ? code : null;
@@ -164,6 +179,7 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
   });
   const end = (ev) => {
     const was = drag; drag = null; touch();
+    if (was && was.far > 5 && ev.type === 'pointerup' && ev.timeStamp - was.t < 80 && !still()) slide = { x: was.sx, y: was.sy };
     if (!was || was.far > 5 || ev.type !== 'pointerup') return;
     const code = find(ev);
     if (places[code]) onPick(code); else if (code) onMiss();
@@ -173,7 +189,7 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
   grab.addEventListener('keydown', (ev) => {
     const step = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[ev.key];
     if (!step) return;
-    ev.preventDefault(); turn = null; lon = wrap(lon + step[0]); lat = Math.max(-50, Math.min(60, lat + step[1])); touch(); dirty = true;
+    ev.preventDefault(); turn = slide = null; lon = wrap(lon + step[0]); lat = level(lat + step[1]); touch(); dirty = true;
   });
 
   draw(); requestAnimationFrame(frame);

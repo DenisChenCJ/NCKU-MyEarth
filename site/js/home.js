@@ -1,7 +1,8 @@
 // 首頁：看整個地球、換一個國家、自己調
-import { mount, load, fail } from './page.js';
+import { mount, load, fail, stick } from './page.js';
 import { makeGlobe } from './globe.js';
 import { ICON, FIXED, WORLD, TAIWAN } from './icons.js';
+import { ANIMAL, THING } from './extras.js';
 
 const TILES = {
   E: [[6, '淨水', 'M12 3C8 9 6 12 6 15a6 6 0 0 0 12 0c0-3-2-6-6-12Z'],
@@ -39,6 +40,10 @@ const FIRST = 1950, LAST = 2050;
 const one = (v) => v.toFixed(1), plus = (v) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '°C', com = (v) => Math.round(v).toLocaleString('en-US');
 const newest = (d) => { const y = Math.max(...Object.keys(d).map(Number)); return [y, d[y]]; };
 
+// 地球正上方的地標叫什麼
+const MARK = { JPN: '富士山', KOR: '景福宮', CHN: '紫禁城', IND: '泰姬瑪哈陵', IDN: '婆羅浮屠', THA: '鄭王廟', TUR: '聖索菲亞', GBR: '巨石陣', FRA: '巴黎鐵塔', DEU: '布蘭登堡門', ITA: '競技場', ESP: '聖家堂',
+  NLD: '風車', GRC: '帕德嫩神廟', USA: '自由女神', CAN: '西恩塔', MEX: '羽蛇神金字塔', BRA: '基督像', PER: '馬丘比丘', EGY: '金字塔', ZAF: '桌山', KEN: '金合歡樹', AUS: '雪梨歌劇院' };
+
 // 外圈的 100 個人，位置固定
 const COATS = ['#FFF3CF', '#D9EEF9', '#FFD3E2', '#E5DFF6', '#FFFFFF', '#CDEFD8'], SKINS = ['#FFE0C2', '#F2C49B', '#C98F63', '#9A6A48'], HAIRS = ['#2B2B33', '#6B4226', '#17344C', '#A8672F'];
 const CROWD = [];
@@ -51,8 +56,9 @@ for (let row = 2; row >= 0; row--) {
     }
   }
 }
-const around = (deg, art, scale) => '<g transform="translate(430 392) rotate(' + deg + ') translate(0 -262)' + (scale ? ' translate(-37 -56) scale(0.74)' : '') + '">' + art + '</g>';
-const BASE = Object.entries(FIXED).map(([deg, art]) => around(deg, art)).join('');
+const around = (deg, art, scale) => '<g transform="translate(430 392) rotate(' + deg + ') translate(0 -262)' + (scale ? ' translate(-40 -61) scale(0.8)' : '') + '">' + art + '</g>';
+// 國家的三個圖放在最上面（324、0、36 度），才不會倒過來看不清楚；樹和工廠移到兩邊
+const BASE = Object.entries(FIXED).map(([deg, art]) => around({ 324: 252, 36: 108 }[deg] || deg, art)).join('');
 
 function start(D) {
   const sumTo = {}; let total = 0;
@@ -74,6 +80,20 @@ function start(D) {
     return { l: (a - FIRST) + '%', w: Math.max(1, b - a) + '%', bg: full ? color : 'repeating-linear-gradient(90deg, ' + color + ' 0 14px, #FFD34D 14px 20px)', t: a - FIRST >= 28 ? a + ' 年以前沒有資料' : '' };
   };
   const perK = (v) => (v * 10 < 0.5 ? '不到 1' : com(v * 10));
+
+  // 記得現在看到哪裡。去別頁再回來，國家、模式和年份都還在
+  const forget = () => { try { sessionStorage.removeItem('home'); } catch { /* 瀏覽器不給存也沒關係 */ } };
+  const remember = ({ c, last, tune, en, cl, year }) => {
+    try { sessionStorage.setItem('home', JSON.stringify({ c, last, tune, en, cl, year })); } catch { /* 同上 */ }
+    const to = (c === 'WLD' ? '' : '?c=' + c) + (tune ? '#tune' : '');
+    if (to !== location.search + location.hash) history.replaceState(null, '', to || location.pathname);
+  };
+  // 播放或開始調的時候，讓整顆地球留在畫面裡
+  const showEarth = () => requestAnimationFrame(() => {
+    const g = document.getElementById('earth').getBoundingClientRect(), top = document.getElementById('hd').offsetHeight, bar = document.getElementById('time') || document.getElementById('knobs');
+    const low = innerHeight - (bar && innerWidth <= 1080 || bar && bar.id === 'time' ? bar.offsetHeight : 0), pad = g.height * 0.035;
+    if (g.top + pad < top - 4 || g.bottom - pad > low + 4) scrollTo({ top: scrollY + g.top + pad - top - 4, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   let timer = 0, tipTimer = 0;
   const stop = () => { clearInterval(timer); timer = 0; };
@@ -111,21 +131,23 @@ function start(D) {
       poor: poor ? ('每千人約 ' + perK(poor[1]) + ' 人赤貧').replace('約 不到', '不到') : '赤貧的人沒有資料', poor2: poor && poor[0] !== y ? '這是 ' + poor[0] + ' 年的調查' : ('現在約 ' + perK(Q[1]) + ' 人').replace('約 不到', '不到'),
       co2: co2 ? '每人一年排碳 ' + one(co2[1]) + ' 噸' : '排碳沒有資料', co22: '現在是 ' + one(C[1]) + ' 噸',
     };
+    who.art = isW ? '' : '地球上方的三個圖：' + (c === 'TWN' ? '黑熊、台北 101、天燈' : [ANIMAL[c][0], MARK[c], THING[c][0]].join('、'));
     who.place = isW ? '地球' : P.n; who.more = isW ? '挑一個國家' : '換一個國家';
 
     // ---- 右邊的升溫
     const width = (t) => Math.max(2, Math.min(100, t / 3 * 100)).toFixed(0) + '%';
-    const same = heatAt(newest(world.co2)[1], y < D.start ? LAST : y), five = { t: '近五年平均 ' + plus(D.base), w: width(D.base), c: '#FFD34D' };
-    const range = (a, b) => (a === b ? '可能範圍約 ' + a + '°C' : '可能範圍 ' + a + '–' + b + '°C');
+    const same = heatAt(newest(world.co2)[1], y < D.start ? LAST : y);
+    const row = (k, t, c) => ({ k, v: plus(t), w: width(t), c }), now = row('現在（近五年平均）', D.base, '#FFD34D');
+    const range = (a, b) => '科學家估計，大約' + (a === b ? '是 ' + a : '落在 ' + a + ' 到 ' + b) + '°C';
     const when = y > D.year ? '，' + y + ' 年地球會升溫' : '，' + y + ' 年地球升溫';
-    const heat = isT ? { head: '照你配的做，' + LAST + ' 年地球會升溫', t: plus(mixT), range: range(lo, hi), bars: [five, { t: '照現在這樣，' + LAST + ' 年 ' + plus(heatAt(wc, LAST)), w: width(heatAt(wc, LAST)), c: '#FFB078' }, { t: '你配的，' + LAST + ' 年 ' + plus(mixT), w: width(mixT), c: face[2] }] }
-      : past ? { head: y + ' 年，地球已經升溫', t: plus(warm), range: '那五年的平均，和 1861 到 1890 年比', bars: [{ t: y + ' 年 ' + plus(warm), w: width(warm), c: face[2] }, five] }
+    const heat = isT ? { head: '照你配的做，' + LAST + ' 年地球會升溫', t: plus(mixT), range: range(lo, hi), rows: [now, row(LAST + ' 年，照現在這樣下去', heatAt(wc, LAST), '#FFB078'), row(LAST + ' 年，照你配的做', mixT, face[2])] }
+      : past ? { head: y + ' 年，地球已經升溫', t: plus(warm), range: '這是 ' + (y - 4) + ' 到 ' + y + ' 年的平均，和 1861–1890 年比', rows: [row(y + ' 年', warm, face[2]), now] }
         : { head: (isW ? '照現在這樣下去' : '如果全世界都像' + P.n) + when, t: plus(warm), range: range(one(heatAt(tons, y, D.low)), one(heatAt(tons, y, D.high))),
-          bars: [five, { t: (isW ? '照現在這樣，' : '維持現況，') + y + ' 年 ' + plus(same), w: width(same), c: '#FFB078' }, ...(isW ? [] : [{ t: '都像' + P.n + '，' + y + ' 年 ' + plus(warm), w: width(warm), c: face[2] }])] };
+          rows: [now, row(y + ' 年，照現在這樣下去', same, isW ? face[2] : '#FFB078'), ...(isW ? [] : [row(y + ' 年，全世界都像' + P.n, warm, face[2])])] };
     heat.ink = face[3];
     const they = sad + ' 個人沒有笑，他們' + (past ? '那時候' : '') + '還在赤貧。';
     const say = !poor ? '那時候沒有貧窮資料，看不出有多少人過得辛苦。'
-      : sad ? '圈上有 ' + they + (isW || past ? '' : warm < 1.5 ? '地球倒是守住了。' : '')
+      : sad ? '地球旁邊的 100 個人裡，有 ' + they + (isW || past ? '' : warm < 1.5 ? '地球倒是守住了。' : '')
         : past ? '那時候每 100 人，赤貧的不到 1 人。' : !fine ? '赤貧的人很少，但還有人吃不飽，或平均壽命比世界短。' : warm < 1.5 ? '100 個人過得不錯，地球也撐得住。' : '100 個人過得不錯，但地球撐不住。';
 
     // ---- 17 項
@@ -144,40 +166,44 @@ function start(D) {
     return {
       m, sdgE: tile('E'), sdgS: tile('S'), sdgG: tile('G'), isT, notT: !isT, who, heat, say,
       energy: 'energy.html' + (isW ? '' : '?c=' + c),
-      people: CROWD.map((p, i) => ({ ...p, c: low(i) ? '#C6D0D8' : p.coat, m: low(i) ? 'M16 26 q4 -4 8 0' : 'M16 24 q4 4 8 0' })),
-      w: tab(isW, () => set({ c: 'WLD' })), c: { ...tab(!isW, () => set({ c: s.last })), n: shown, say: '看' + shown },
+      formula: 'sources.html' + (isW ? '' : '?c=' + c) + '#warm',
+      people: CROWD.map((p, i) => ({ ...p, c: low(i) ? '#C6D0D8' : p.coat, m: low(i) ? 'M14.5 27 q5.5 -6 11 0' : 'M14.5 23 q5.5 6 11 0', b: low(i) ? 'M11.5 15.2 l5 -2.2 M28.5 15.2 l-5 -2.2' : '', d: low(i) ? 'M13 21.5 q-2.8 4 0 5 q2.8 -1 0 -5Z' : '' })),
+      w: tab(isW, () => set({ c: 'WLD' })), c: { ...tab(!isW, () => set({ c: s.last })), n: shown, say: '看' + shown, now: isW ? '地球' : P.n },
+      fresh: () => { stop(); forget(); },
       open: () => { stop(); set({ pick: true, q: '', area: '全部' }); }, shut: () => set({ pick: false, goal: 0 }),
       see: mode(isW && !isT, () => go('WLD')), swap: mode(!isW && !isT, () => go(s.last)),
-      tune: mode(isT, () => { if (isT) return; stop(); set({ tune: true, en: nearest(D.use, 'kwh', P.kwh), cl: nearest(D.clean, 'ci', P.ci) }); }),
+      tune: mode(isT, () => { if (isT) return; stop(); set({ tune: true, en: nearest(D.use, 'kwh', P.kwh), cl: nearest(D.clean, 'ci', P.ci) }); showEarth(); }),
       show: () => best && set({ tune: true, en: best[0], cl: best[1] }),
       alone: D.alone.length ? '有資料的國家裡，' + D.alone.slice(0, 3).join('、') + '單獨就做得到。' : '有資料的國家裡，沒有一國單獨做得到，要把多國的做法合起來。',
-      en: { ...knob(D.use, s.en, 'en', '每人每天 ' + Math.round(e.kwh / 365) + ' 度'), y: com(e.kwh), say: '像' + e.n + '，每人每天用 ' + Math.round(e.kwh / 365) + ' 度，一年 ' + com(e.kwh) + ' 度' },
-      cl: { ...knob(D.clean, s.cl, 'cl', '每度排 ' + Math.round(k.ci) + ' 克 CO₂'), say: '像' + k.n + '，每度排 ' + Math.round(k.ci) + ' 克二氧化碳' },
+      en: { ...knob(D.use, s.en, 'en', '每人每天用 ' + Math.round(e.kwh / 365) + ' 度'), y: com(e.kwh), say: '像' + e.n + '，每人每天用 ' + Math.round(e.kwh / 365) + ' 度，一年 ' + com(e.kwh) + ' 度' },
+      cl: { ...knob(D.clean, s.cl, 'cl', '每用 1 度排 ' + Math.round(k.ci) + ' 克 CO₂'), say: '像' + k.n + '，每度排 ' + Math.round(k.ci) + ' 克二氧化碳' },
       mix: {
         t: plus(mixT), ink: face[3], kwh: com(e.kwh), ci: String(Math.round(k.ci)), pc: one(pc), cum: (pc * total / 1000).toFixed(2), bg: good && cool ? '#D6F2C8' : '#FFE6EF',
         head: good && cool ? '兩邊都做到了！' : good ? '人過得去，地球還不行' : cool ? '地球守住了，人還不行' : '人和地球都還不行',
-        poort: okP ? '赤貧不到 1 人' : '赤貧 ' + sad + ' 人', poorc: tint(okP), poord: tick(okP),
-        foodt: e.hun <= 2.5 ? '吃不飽不到 3 人' : '吃不飽 ' + Math.round(e.hun) + ' 人', foodc: tint(okF), foodd: tick(okF),
+        poort: okP ? '100 人裡，赤貧不到 1 人' : '100 人裡有 ' + sad + ' 人赤貧', poorc: tint(okP), poord: tick(okP),
+        foodt: e.hun <= 2.5 ? '100 人裡，吃不飽不到 3 人' : '100 人裡有 ' + Math.round(e.hun) + ' 人吃不飽', foodc: tint(okF), foodd: tick(okF),
         lifet: '平均活到 ' + one(e.le) + ' 歲', lifec: tint(okL), lifed: tick(okL),
         airt: cool ? '升溫沒超過 1.5°C' : mixT < 1.55 ? '升溫剛好超過 1.5°C' : '升溫超過 1.5°C', airc: tint(cool), aird: tick(cool),
-        note: '用' + e.n + '最新的資料，每 100 人來看。過得好不好，用能多寡不是唯一原因。',
+        note: '貧窮、吃不飽和壽命，用的是' + (e.c === 'WLD' ? '全世界' : e.n) + '最新的資料。過得好不好，不是只看用了多少能源。',
       },
       rep: { n: isW ? '地球' : P.n, href: 'report.html' + (isW ? '' : '?c=' + c) },
       halo: { t: face[0], a: face[1], b: face[2], g: level === 0 ? '3px' : '0px', y: level === 1 ? '3px' : '0px', o: level === 2 ? '3px' : '0px', r: level === 3 ? '3px' : '0px' },
-      town: BASE + (isT ? around(0, ICON[e.c] && e.c !== 'WLD' ? ICON[e.c] : WORLD[0], e.c !== 'WLD') + around(108, WORLD[108]) + around(144, WORLD[144]) + around(252, k.c !== 'WLD' ? ICON[k.c] : WORLD[252], k.c !== 'WLD')
-        : c === 'TWN' ? [0, 108, 144, 252].map((d) => around(d, TAIWAN[d])).join('') : (isW ? around(0, WORLD[0]) : around(0, ICON[c], true)) + [108, 144, 252].map((d) => around(d, WORLD[d])).join('')),
+      // 圈上的圖跟著選的國家走；「調」的拉桿只改變地球，不改變這些圖
+      town: BASE + (c === 'TWN' || isW ? [[0, 0], [36, 108], [144, 144], [324, 252]].map(([deg, k]) => around(deg, (isW ? WORLD : TAIWAN)[k]))
+        : [around(324, ANIMAL[c][1], true), around(0, ICON[c], true), around(36, THING[c][1], true), around(144, WORLD[144])]).join(''),
       tip: s.tip,
       time: {
         y, x: y - FIRST + '%', now: D.year - FIRST + '%', icon: timer ? PAUSE : PLAY, say: timer ? '暫停' : '播放，從 1950 年開始看', text: y + ' 年，升溫 ' + plus(warm),
         set: (ev) => { stop(); set({ year: Number(ev.target.value) }); },
         play: () => {
           if (timer) { stop(); set({}); return; }
+          showEarth();
           timer = setInterval(() => { const next = s.year + 1; if (next >= LAST) stop(); set({ year: Math.min(LAST, next) }); }, 110);
           set({ year: s.year >= LAST ? FIRST : s.year });
         },
       },
       has: { life: span(P.life, '#D6457F'), co2: span(P.co2, '#1F7656'), poor: span(P.poor, '#2B589F') },
-      past: '過去：' + (isW ? '全世界' : P.n) + '那一年的真實樣子', future: isW ? '未來：照現在這樣下去' : '未來：全世界都像' + P.n,
+      past: '今天以前：' + (isW ? '全世界' : P.n) + '那一年的真實資料', future: isW ? '今天以後：照現在這樣下去的推算' : '今天以後：全世界都像' + P.n + '的推算',
       world: { life: one(D.life), start: D.start, best: D.best, base: D.base.toFixed(2) },
       assume: isT ? '假設全世界從 ' + D.start + ' 年起都照你配的用能源，直到 2050 年，' : isW ? '假設全世界每人碳排一直是 ' + one(tons) + ' 噸，直到 2050 年，' : '假設全世界每人碳排都變成 ' + one(tons) + ' 噸，直到 2050 年，',
       find: {
@@ -193,7 +219,9 @@ function start(D) {
   }
 
   const q = new URLSearchParams(location.search), from = D.places[q.get('c')] && q.get('c') !== 'WLD' ? q.get('c') : 'WLD';
-  let globe;
+  const tune = location.hash === '#tune';
+  let saved = {}, globe;
+  try { const was = JSON.parse(sessionStorage.getItem('home')); if (was && was.c === from && was.tune === tune) saved = was; } catch { /* 沒有記錄就從頭開始 */ }
   const dialogs = (state, set) => {
     for (const d of document.querySelectorAll('dialog[data-open]')) {
       const want = Boolean(state[d.dataset.open]);
@@ -204,12 +232,16 @@ function start(D) {
         d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
       }
     }
-    if (globe) globe.select(state.c === 'WLD' || state.tune ? null : state.c);
+    if (globe) globe.select(state.c === 'WLD' ? null : state.c);
+    remember(state);
   };
   const app = mount(view, {
     date: D.date, after: dialogs,
-    state: { c: from, last: from === 'WLD' ? 'TWN' : from, tune: location.hash === '#tune', en: nearest(D.use, 'kwh', D.places[from].kwh), cl: nearest(D.clean, 'ci', D.places[from].ci), open: '', year: LAST, pick: false, goal: 0, q: '', area: '全部', tip: '' },
+    state: { c: from, last: from === 'WLD' ? 'TWN' : from, tune, en: nearest(D.use, 'kwh', D.places[from].kwh), cl: nearest(D.clean, 'ci', D.places[from].ci), year: LAST, ...saved, open: '', pick: false, goal: 0, q: '', area: '全部', tip: '' },
   });
+  // 17 項捲走以後，頁首下面補一條線；手機會把網站名稱換成現在看的國家
+  stick('#sdg');
+
   load('map/world.json').then((world) => {
     globe = makeGlobe({
       svg: document.getElementById('globe'), grab: document.getElementById('grab'), world, names,

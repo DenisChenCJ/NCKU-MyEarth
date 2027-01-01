@@ -17,14 +17,14 @@
 <div id="app"><div class="wait"><img src="icon.svg" width="120" height="107" alt=""><p>地球正在轉過來…</p></div></div>
 <noscript><div class="wait"><p>這個網站需要打開瀏覽器的 JavaScript 才看得到。</p></div></noscript>
 <template id="view">
-<header style="background: #FFFFFF; border-bottom: 3px solid #17344C; padding: 12px max(16px, calc(50vw - 688px)); display: flex; align-items: center; justify-content: space-between; gap: 12px"><a href="index.html" style="display: flex; align-items: center; gap: 10px; font-size: 25px; line-height: 1.1; white-space: nowrap"><svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true" style="flex: none"><circle cx="25" cy="25" r="21" fill="#4DB3E2" stroke="#17344C" stroke-width="3"></circle><path d="M11 16c5-7 13-8 18-5 1 4-4 4-5 7-4 2-7 4-10 2-3-1-4-2-3-4ZM33 30c5-2 8 0 9 2-2 5-5 7-8 6-2-2-3-6-1-8Z" fill="#83C966"></path><circle cx="18" cy="26" r="2.4" fill="#17344C"></circle><circle cx="31" cy="24" r="2.4" fill="#17344C"></circle><path d="M20 33q6 5 11 -1" fill="none" stroke="#17344C" stroke-width="2.4" stroke-linecap="round"></path><path d="M30 34L47 41" stroke="#17344C" stroke-width="7" stroke-linecap="round"></path><path d="M30 34L45 40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path><circle cx="48" cy="41.5" r="5" fill="#FF7F5C" stroke="#17344C" stroke-width="2.4"></circle></svg><span>我的地球</span></a><a class="pill" href="index.html" style="min-height: 46px; font-size: 17px">回首頁</a></header>
+<header class="hd"><a :href="{{ home }}"><x-part name="logo"></x-part></a><a class="bt" :href="{{ home }}">回首頁</a></header>
 <main class="soon">
 <img src="icon.svg" width="150" height="134" alt="">
 <h1>使用與授權</h1>
 <p>這一頁會說明網站的內容和資料可以怎麼用、要怎麼註明出處。內容正在寫。</p>
 <div class="row"><a class="pill" href="index.html">看地球</a><a class="pill" href="energy.html" style="background: #D6F2C8">看能源</a></div>
 </main>
-<footer class="ft"><div class="fw" style="grid-template-areas: 'n'; grid-template-columns: minmax(0, 1fr)"><x-part name="links"></x-part></div>
+<footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
 <x-part name="end"></x-part>
 </footer>
 </template>

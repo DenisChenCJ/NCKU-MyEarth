@@ -88,6 +88,7 @@ WORDS = {
 # ---------- 能源頁 ----------
 FUEL = dict(coal="煤", oil="石油", gas="天然氣")
 POWER = dict(FUEL, nuclear="核能", hydro="水力", wind="風力", solar="太陽能", bioenergy="生質能")
+CLEAN = ("wind", "solar", "nuclear")  # 可以拿來補的三種電
 SECTOR = {"power": "發電廠", "manufacturing": "工廠", "transportation": "車、船、飛機", "buildings": "住家和商店燒的油氣", "agriculture": "農業",
     "fossil-fuel-operations": "開採和煉油", "waste": "垃圾和污水", "fluorinated-gases": "冷媒等氣體", "mineral-extraction": "採礦"}
 # 為什麼做得到：人工查證過的才寫。{wind} 會換成最新的風力占比
@@ -248,11 +249,19 @@ class Site:
         p = self.power(c, self.power_year(c))
         return whole([p["coal"] + p["oil"] + p["gas"], p["nuclear"], p["hydro"], p["wind"], p["solar"], p["bioenergy"] + p["other_renewables_excluding_bioenergy"]])
 
+    def speed(self, c, kind):
+        """最近五年，這種電平均每人每年多幾度。"""
+        y, v = self.power_year(c), self.d.of("energy:%s_electricity_per_capita_kwh" % kind, c)
+        return ((v.get(y) or 0) - (v.get(y - 5) or 0)) / 5
+
     def pace(self, c):
-        """最近五年，風力加太陽能平均每人每年多幾度。"""
-        y = self.power_year(c)
-        v = lambda y: sum(self.d.of("energy:%s_electricity_per_capita_kwh" % k, c).get(y) or 0 for k in ("wind", "solar"))
-        return (v(y) - v(y - 5)) / 5
+        return self.speed(c, "wind") + self.speed(c, "solar")
+
+    def race(self):
+        """風力、太陽能、核能，各是哪一國蓋得最快（人口五百萬以上）。"""
+        big = [c for c in NAME if c != "WLD" and self.d.of("population-with-un-projections", c).get(self.full, 0) >= 5e6 and (self.power_year(c) or 0) >= self.full - 1]
+        top = [(max(big, key=lambda c: self.speed(c, k)), k) for k in CLEAN]
+        return [dict(c=c, n=NAME[c], v=round(self.speed(c, k))) for c, k in top]
 
     def fuels(self, c):
         """每人一年燒掉幾度煤、油、氣。沒有能源資料的國家，用排碳量回推。"""
@@ -304,7 +313,8 @@ class Site:
             share = lambda p: p["coal"] / sum(p.values()) * 100
             grew = sorted(((b[k] - a[k], POWER[k]) for k in POWER), reverse=True)[:2]
             grew = [n for v, n in grew if v > 100]
-            see = "發電用煤 %.0f%% → %.0f%%" % (share(a), share(b)) + ("，改用" + "、".join(grew) if grew else "") + "。" + ("天然氣也會排碳，只是比煤少。" if grew[:1] == ["天然氣"] else "")
+            less = "降到 %.0f%%" % share(b) if share(b) >= 0.5 else "降到幾乎沒有"
+            see = "每 100 度電裡，燒煤發的從 %.0f 度" % share(a) + less.replace("%", " 度") + ("，改用" + "和".join(grew) if grew else "") + "。" + ("天然氣也會排碳，只是比煤少。" if grew[:1] == ["天然氣"] else "")
         text, who, link = STORY.get((fuel, c), ("", "", NO_STORY))
         return dict(n=NAME[c], a=round(r["a"], 2), b=round(r["b"], 2), y=r["y"], p=round(-r["change"] * 100), t0=round(r["t0"], 1), t1=round(r["t1"], 1), dc=round(-r["bought"] * 100),
                     see=see, story=text.format(wind=self.power_mix(c)[3]), src="來源：" + who if who else "數字來源：Our World in Data", href=link)
@@ -318,7 +328,7 @@ class Site:
         return dict(c=c, n=NAME[c], pop=round(d.of("population-with-un-projections", c)[y]), kwh=round(use[1]), y=use[0], mix=self.energy_mix(c), fos=[round(v) for v in self.fuels(c)[1]],
                     co2=[round(v, 2) for v in tons], rest=round(max(0, d.of("co2:co2_per_capita", c)[y] - sum(round(v, 2) for v in tons)), 2),
                     sec=[[SECTOR[k], round(v / sum(s.values()) * 100)] for k, v in sorted(s.items(), key=lambda q: -q[1])[:5]],
-                    el=mix, pace=round(self.pace(c)), sun=self.sun(c) or sun_world, area=round(TAIWAN_KM2 if c == "TWN" else area), acc=100 if reach is None else round(reach),
+                    el=mix, pace=round(self.pace(c)), step=[round(self.speed(c, k), 1) for k in CLEAN], sun=self.sun(c) or sun_world, area=round(TAIWAN_KM2 if c == "TWN" else area), acc=100 if reach is None else round(reach),
                     ren=100 - mix[0] - mix[1], have=[round(latest("wind-generation") * 1e9 / TURBINE), round(latest("solar-energy-consumption") * 1e9), round(latest("nuclear-energy-generation") * 1e9 / REACTOR, 1)])
 
     def energy(self):
@@ -351,7 +361,7 @@ class Site:
         sun_world = self.sun("WLD")
         return dict(date=self.today.isoformat(), base=self.base, best=BEST, total=round(self.total, 2), start=self.start, world=round(d.last("per-capita-energy-use", "WLD")[1]),
                     cap=round((1.5 - self.base) / BEST / self.total * 1000, 3), turbine=round(TURBINE), reactor=round(REACTOR), panel=PANEL, swap=POWER_PER_FUEL,
-                    countries=[self.country(c, sun_world) for c in ENERGY_ORDER], top=top, recipes=recipes, fast=fast, less=less, taiwanOil=taiwan_oil)
+                    countries=[self.country(c, sun_world) for c in ENERGY_ORDER], top=top, recipes=recipes, fast=fast, race=self.race(), less=less, taiwanOil=taiwan_oil)
 
 
 def check(home, energy):
@@ -376,6 +386,7 @@ def check(home, energy):
         need(abs(sum(k["co2"]) + k["rest"] - same[max(same)]) < 0.1, "%s 兩頁的碳排對不起來" % k["n"])
         need(sum(k["el"]) == 100 and (k["mix"] is None or sum(k["mix"]) == 100), "%s 的比例加起來不是 100" % k["n"])
     need(all(len(energy["top"][f]) >= 3 for f in FUEL), "資優生不到三名")
+    need(len(energy["race"]) == 3 and all(50 < r["v"] < 5000 for r in energy["race"]), "三種能源最快的國家算不出來")
     need(sum(r["s"] is not None for r in energy["recipes"]) >= 3 and len(energy["fast"]) == len(energy["less"]) == 2, "照抄的比例不夠")
     return bad
 

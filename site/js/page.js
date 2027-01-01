@@ -96,6 +96,27 @@ export const load = (path) => fetch(path, { cache: 'no-cache' }).then((r) => {
   return r.json();
 });
 
+// 「回首頁」要回到剛才在首頁看的國家。在這一頁換過國家的話，就帶著新的國家回去
+export function homeLink(changed) {
+  let to = changed;
+  if (!to) {
+    try {
+      const was = JSON.parse(sessionStorage.getItem('home'));
+      if (was) return 'index.html' + (was.c === 'WLD' ? '' : '?c=' + encodeURIComponent(was.c)) + (was.tune ? '#tune' : '');
+    } catch { /* 沒有記錄就看網址 */ }
+    to = new URLSearchParams(location.search).get('c');
+  }
+  return 'index.html' + (to && to !== 'WLD' ? '?c=' + encodeURIComponent(to) : '');
+}
+
+// 往下滑、看不到 mark 那一塊以後，頁首改成顯示現在看的國家
+export function stick(mark) {
+  const hd = document.querySelector('.hd'), el = document.querySelector(mark);
+  const look = () => hd.classList.toggle('stuck', el.getBoundingClientRect().bottom <= hd.offsetHeight + 2);
+  addEventListener('scroll', look, { passive: true });
+  look();
+}
+
 // 把頁面長出來。view(狀態, 改狀態) 回傳畫面要用的所有資料
 export function mount(view, { state = {}, date = '', after } = {}) {
   const root = document.getElementById('app'), from = document.getElementById('view').content;
@@ -103,7 +124,7 @@ export function mount(view, { state = {}, date = '', after } = {}) {
   root.textContent = '';
   const tree = build(from.childNodes, root, null);
   const set = (change) => { Object.assign(state, change); draw(); };
-  const draw = () => { tree.update({ date: date && day(date), ...view(state, set) }); if (after) after(state, set); };
+  const draw = () => { tree.update({ date: date && day(date), home: homeLink(), ...view(state, set) }); if (after) after(state, set); };
   draw();
   return { state, set };
 }

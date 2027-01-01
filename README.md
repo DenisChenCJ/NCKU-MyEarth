@@ -5,7 +5,7 @@
 - 網站：<https://black-cliff-0bbbfa200.5.azurestaticapps.net>
 - 備用網址：<https://denischencj.github.io/NCKU-MyEarth/>
 
-目前做好首頁和能源頁，報告書和其他頁面陸續加入。
+目前做好首頁、能源頁，以及「數據來源和公式」頁。報告書和其他頁面陸續加入。
 
 ## 資料怎麼更新
 
