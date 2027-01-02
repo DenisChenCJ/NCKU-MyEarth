@@ -71,8 +71,8 @@ export const MORE = [
 export const TOOLS = [
   ['jf open 粉圓', 'https://github.com/justfont/open-huninn-font', '網站用的圓圓字型，justfont 免費開放大家使用'],
   ['Natural Earth', 'https://www.naturalearthdata.com/', '地球上的地圖，再改畫成圓圓的樣子'],
-  ['GitHub', 'https://github.com/DenisChenCJ/NCKU-MyEarth', '放這個網站、程式和資料的地方，也負責每週自動更新'],
-  ['Microsoft Azure', 'https://azure.microsoft.com/zh-tw/products/app-service/static', '同樣的內容在這裡也放了一份'],
+  ['GitHub', 'https://github.com/DenisChenCJ/NCKU-MyEarth', '放程式和資料的地方，也負責每週自動更新'],
+  ['Microsoft Azure', 'https://azure.microsoft.com/zh-tw/products/app-service/static', '放這個網站的主機'],
   ['Claude', 'https://www.anthropic.com/', '和 Denis 一起查資料、畫圖、寫程式的 AI'],
 ];
 // 學者做的其他計畫，接在學者的個人網站後面

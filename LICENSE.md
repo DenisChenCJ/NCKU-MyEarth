@@ -14,7 +14,7 @@ Copyright © 2027 Denis。「我的地球」是國立成功大學「Smart Techno
 
 ## 不包含在這份授權裡的東西
 
-- **外部資料**：`data/` 裡的 JSON、Releases 裡的 `earth.sqlite`，都含有其他單位的資料，要照原本單位的規定使用。有些不能商業使用，有些不能修改後再發表。每個單位的規定列在[使用與授權](https://denischencj.github.io/NCKU-MyEarth/terms.html#data)，資料檔是 [scripts/licences.json](scripts/licences.json)。
+- **外部資料**：`data/` 裡的 JSON、Releases 裡的 `earth.sqlite`，都含有其他單位的資料，要照原本單位的規定使用。有些不能商業使用，有些不能修改後再發表。每個單位的規定列在[使用與授權](https://myearth.denis.tw/terms.html#data)，資料檔是 [scripts/licences.json](scripts/licences.json)。
 - **地圖的原始形狀**：Natural Earth，公眾領域。
 - **字型**：jf open 粉圓，SIL Open Font License 1.1。
 - **演講影片、單位的名稱和商標**：屬於原本的主人。
@@ -22,4 +22,4 @@ Copyright © 2027 Denis。「我的地球」是國立成功大學「Smart Techno
 
 ## English summary
 
-Original text, illustrations, charts and reports on this site are © 2027 Denis, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Third-party data, the base map, fonts, videos, names and trademarks are **not** covered and remain under their owners' terms (see [the list](https://denischencj.github.io/NCKU-MyEarth/terms.html#data)). Source code is published for reading only and is not covered by the Creative Commons licence.
+Original text, illustrations, charts and reports on this site are © 2027 Denis, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Third-party data, the base map, fonts, videos, names and trademarks are **not** covered and remain under their owners' terms (see [the list](https://myearth.denis.tw/terms.html#data)). Source code is published for reading only and is not covered by the Creative Commons licence.

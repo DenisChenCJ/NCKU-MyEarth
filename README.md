@@ -2,9 +2,9 @@
 
 把公開的環境、社會和經濟資料，做成看得懂、可以動手玩的地球。
 
-網站：<https://denischencj.github.io/NCKU-MyEarth/>
+網站：<https://myearth.denis.tw/>
 
-這是 Denis 在國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的個人期末報告，由 Denis 和 Claude 一起完成。為什麼做、老師可以怎麼用、發現錯誤要告訴誰，都寫在[網站說明](https://denischencj.github.io/NCKU-MyEarth/guide.html)。
+這是 Denis 在國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的個人期末報告，由 Denis 和 Claude 一起完成。為什麼做、老師可以怎麼用、發現錯誤要告訴誰，都寫在[網站說明](https://myearth.denis.tw/guide.html)。
 
 ## 資料怎麼更新
 
@@ -15,14 +15,19 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 3. 存檔，並記下這次檢查的時間和結果。
 4. 算出網頁上要用的數字。算出來不合理就停下來，網站維持上一版。
 5. 檢查學者的影片和相關網站還在不在。影片下架時，網頁會自動標示。
-6. 更新網站。同樣的內容也會放一份到 [Azure](https://black-cliff-0bbbfa200.5.azurestaticapps.net)。
+6. 更新網站。主要的網站放在 Azure，同樣的內容也會放一份到 [GitHub Pages](https://denischencj.github.io/NCKU-MyEarth/)。
 
 ## 網站會不會用到上限
 
 一般上課和分享離上限很遠。一個人把七頁全部看過一次，大約用 0.5 MB，所以 100 GB 大約夠 20 萬人次。
 
+- Azure 免費方案（myearth.denis.tw）：每個月最多 100 GB，[超過以後會停下來](https://azure.microsoft.com/en-us/pricing/details/app-service/static/)。同一個帳號（訂閱）裡的其他免費網站，會一起算。
 - GitHub Pages：[每個月建議不要超過 100 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)，比較有彈性，不是一到就停。
-- Azure 免費方案：每個月最多 100 GB，[超過以後會停下來](https://azure.microsoft.com/en-us/pricing/details/app-service/static/)。同一個帳號（訂閱）裡的其他免費網站，會一起算。
+
+## 網址要注意的事
+
+- `denis.tw` 在 2027 年 6 月 23 日到期，要在那之前續購，不然 myearth.denis.tw 會打不開。GitHub Pages 的網址不受影響。
+- myearth.denis.tw 是一筆 CNAME 記錄，指到 `black-cliff-0bbbfa200.5.azurestaticapps.net`。
 
 ## 哪些要靠人更新
 
@@ -100,7 +105,7 @@ python3 -m http.server 8000 --directory site
 ## 授權
 
 - 我們做的文字、插畫、圖表和報告書：[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant)。寫上出處就可以分享和修改，不能用在商業用途。
-- 外部資料：照原本單位的規定。大多寫上出處就能用；聯合國環境署、UNICEF、國際透明組織等單位另有條件，全部列在[使用與授權](https://denischencj.github.io/NCKU-MyEarth/terms.html#data)。
+- 外部資料：照原本單位的規定。大多寫上出處就能用；聯合國環境署、UNICEF、國際透明組織等單位另有條件，全部列在[使用與授權](https://myearth.denis.tw/terms.html#data)。
 - 程式碼：不包含在 CC BY-NC 4.0 裡，目前只開放閱讀。
 
 完整的範圍寫在 [LICENSE.md](LICENSE.md)。
