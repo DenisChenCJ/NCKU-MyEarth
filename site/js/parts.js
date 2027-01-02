@@ -34,7 +34,7 @@ export const PARTS = {
 <path d="M0 118C240 104 420 114 660 112C900 110 1160 120 1440 110V128H0Z" fill="#2D5A79"></path>
 </svg>
 <div class="end"><div class="cw">
-<div class="c1"><span lang="en" class="ow">© NCKU Smart Technology and Sustainable Living (115-1)</span><nav aria-label="網站聲明" class="lw"><a href="privacy.html">隱私權聲明</a><a href="terms.html">使用與授權</a></nav></div>
+<div class="c1"><span lang="en" class="ow">© 2027 Denis · NCKU Smart Technology and Sustainable Living (115-1)</span><nav aria-label="網站聲明" class="lw"><a href="privacy.html">隱私權聲明</a><a href="terms.html">使用與授權</a></nav></div>
 <div class="c1"><span class="dt">資料更新日期：{{ date }}</span><span lang="en" class="by">Designed by <a class="dn" href="https://denischencj.github.io/" target="_blank" rel="noopener" aria-label="Denis 的個人網站，另開新頁">Denis</a>, created by <a class="cl3" href="https://www.anthropic.com/" target="_blank" rel="noopener" aria-label="Claude 的公司 Anthropic 官網，另開新頁">Claude</a></span></div>
 </div></div>`,
 };
