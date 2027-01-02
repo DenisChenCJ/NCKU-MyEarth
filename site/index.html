@@ -37,7 +37,10 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:36px;height:36px
 .tm{position:sticky;bottom:0;z-index:6;background:#FFD34D;border-top:3px solid #17344C;padding:7px 32px max(5px,env(safe-area-inset-bottom))}.td{background:#FFD34D;padding:4px 32px 16px}
 .tr{max-width:1376px;margin:0 auto;display:flex;align-items:center;gap:16px}.play{flex:none;width:58px;height:58px;padding:0;border:3px solid #17344C;border-radius:50%;background:#FFFFFF}.play svg{display:block;margin:0 auto}
 .yl{flex:none;width:96px;font-size:15px;line-height:1.1}.yl b{display:block;font-size:37px;line-height:1.05;font-weight:400}.th{flex:none;width:104px;box-sizing:border-box;padding:7px 4px;border:3px solid #17344C;border-radius:16px;font-size:16px;line-height:1.25;text-align:center}.th span{white-space:nowrap}
-.ts{flex:1;min-width:0;padding:0 30px 0 34px}.td .ts{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:18px}.tx{flex:0 0 306px;font-size:15px;line-height:1.5}
+.ts{flex:1;min-width:0;padding:0 30px 0 34px}.td .ts{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:18px}/* 資料線的左右兩端要和上面拉桿的 1950、2050 對齊：.tx 加上間隔，等於拉桿左邊播放鈕、年份、溫度的寬度 */
+.tx{flex:0 0 290px;font-size:15px;line-height:1.5}
+/* 「某年以前沒有資料」寫在線的左邊；<b> 放不下就會掉到下一行，被藏起來，不會壓到線 */
+.pv{position:absolute;left:0;top:0;height:18px;overflow:hidden;line-height:16px}.pv i{display:inline-block;width:1px;height:16px}.pv b{display:inline-block;padding-right:8px;font-weight:400;white-space:nowrap}
 .rail{position:relative;height:60px}.ra,.rb{position:absolute;top:34px;height:22px;box-sizing:border-box;font-size:14px;line-height:21px;white-space:nowrap}.ra{left:0;padding-left:14px;border-radius:11px 0 0 11px;background:#17344C;color:#FFFFFF}.rb{right:0;padding-left:10px;border:3px dashed #17344C;border-left:0;background:#FFFFFF;line-height:15px}
 .tb2{position:absolute;top:0;width:40px;height:64px;margin-left:-20px;pointer-events:none}
 input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);height:64px;opacity:0;cursor:grab;touch-action:pan-y}input.yr::-webkit-slider-runnable-track{height:64px;border:0;background:none}input.yr::-webkit-slider-thumb{width:56px;height:64px;margin:0;border:0;border-radius:0}input.yr::-moz-range-track{height:64px;border:0;background:none}input.yr::-moz-range-thumb{width:56px;height:64px;border:0;border-radius:0}
@@ -58,7 +61,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 .kr{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;font-size:17px;line-height:1.2}.kr b{font-size:29px;line-height:1;font-weight:400;white-space:nowrap}
 .kn1{border:0;padding:0;gap:0;border-radius:0}.kh svg,.ke{display:none}.kh>div{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}.kh label{font-size:16px}.kv{flex-direction:row;align-items:baseline;gap:7px;font-size:14px}.kv b{font-size:16px}.kn input[type=range]{height:40px}
 .kx{order:4;width:100%}.rc{order:5;flex:1 1 300px!important;max-width:none!important}.pc{order:5;flex:1 1 300px;min-width:0;box-sizing:border-box;margin-top:0!important}
-.tx{display:none}.sc1>span{display:none}.lx{display:none}
+.tx{display:none}.td .ts{margin-left:306px}.sc1>span{display:none}.lx{display:none}
 }
 @container pg (max-width: 760px){
 .hg{display:none}.tw2{margin-left:auto;gap:6px}.tw2 svg{display:none}.stuck .tw2{margin-left:0}
@@ -77,7 +80,7 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 .rc{flex:none!important;width:100%;gap:12px!important}.pc{flex:none;width:100%}
 .tm{padding:6px 12px max(4px,env(safe-area-inset-bottom))}.td{padding:6px 12px 16px}.tr{gap:9px}.play{width:48px;height:48px}.play svg{width:20px;height:20px}
 .yl{width:54px}.yt{display:none}.yl b{font-size:23px;line-height:1.1}.tr{position:relative}.th{position:absolute;left:57px;top:50%;margin-top:5px;width:auto;padding:0;border:0;background:none!important;font-size:14px}.th span{display:none}.yl{padding-bottom:22px}
-.ts{padding:0 20px 0 14px}.td .ts{padding-left:112px}.ra span{font-size:13px}.ra{padding-left:9px}.rb{padding-left:3px;font-size:12px}.q1,.pv{display:none}.tk{font-size:14px}
+.ts{padding:0 20px 0 14px}.td .ts{margin-left:0;padding-left:134px}.ra span{font-size:13px}.ra{padding-left:9px}.rb{padding-left:3px;font-size:12px}.q1,.pv{display:none}.tk{font-size:14px}
 .cb{padding:14px!important}.cr{flex-direction:column;flex-wrap:nowrap!important;gap:3px!important}
 .bx{flex:none!important;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px!important;text-align:left!important}.op{font-size:18px!important}
 }
@@ -231,9 +234,9 @@ input.yr{position:absolute;left:-28px;right:-28px;top:0;width:calc(100% + 56px);
 <section aria-label="每一種資料有哪些年份" class="td"><div class="tr">
 <div class="tx">{{ past }}<br>{{ future }}</div>
 <div class="ts">
-<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">壽命資料</span><span class="pv" style="position: absolute; left: 0; line-height: 16px">{{ has.life.t }}</span><div :style="position: absolute; left: {{ has.life.l }}; width: {{ has.life.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.life.bg }}"></div></div>
-<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">碳排資料</span><span class="pv" style="position: absolute; left: 0; line-height: 16px">{{ has.co2.t }}</span><div :style="position: absolute; left: {{ has.co2.l }}; width: {{ has.co2.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.co2.bg }}"></div></div>
-<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">貧窮資料</span><span class="pv" style="position: absolute; left: 0; line-height: 16px">{{ has.poor.t }}</span><div :style="position: absolute; left: {{ has.poor.l }}; width: {{ has.poor.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.poor.bg }}"></div></div>
+<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">壽命資料</span><span class="pv" :style="width: {{ has.life.l }}"><i></i><b>{{ has.life.t }}</b></span><div :style="position: absolute; left: {{ has.life.l }}; width: {{ has.life.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.life.bg }}"></div></div>
+<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">碳排資料</span><span class="pv" :style="width: {{ has.co2.l }}"><i></i><b>{{ has.co2.t }}</b></span><div :style="position: absolute; left: {{ has.co2.l }}; width: {{ has.co2.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.co2.bg }}"></div></div>
+<div style="position: relative; height: 18px"><span style="position: absolute; right: 100%; margin-right: 10px; white-space: nowrap">貧窮資料</span><span class="pv" :style="width: {{ has.poor.l }}"><i></i><b>{{ has.poor.t }}</b></span><div :style="position: absolute; left: {{ has.poor.l }}; width: {{ has.poor.w }}; top: 5px; height: 8px; border-radius: 4px; background: {{ has.poor.bg }}"></div></div>
 </div>
 </div></section>
 </x-if>

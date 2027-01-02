@@ -20,11 +20,10 @@ html:lang(ja) .tile>span:nth-of-type(2){font-size:13.5px;letter-spacing:-.5px}
 @media (max-width:760px){html:lang(ja) .md>button>span+span{word-break:normal}}
 /* 溫度標籤的寬度不能改，拉桿才會和下面的資料年份對齊；英文放不下就分兩行 */
 @media (min-width:761px){html:lang(en) #time .th{padding:3px 2px;font-size:15px}html:lang(en) #time .th span{display:block}}
-@media (min-width:761px) and (max-width:1080px){.td .ts{margin-left:306px}}
 @media (min-width:761px){html:lang(en) .cr .bx>div:first-child{white-space:normal!important;font-size:22px!important}}
 @media (min-width:1081px) and (max-width:1340px){html:lang(en) .cr .bx>div:first-child{font-size:18px!important}html:lang(ja) .cr .bx>div:first-child,html:lang(ko) .cr .bx>div:first-child{font-size:19px!important}}
 .yl b{white-space:nowrap}
-.td .tx{box-sizing:border-box;padding-right:38px;font-size:14px;line-height:1.4}
+.td .tx{box-sizing:border-box;padding-right:42px;font-size:14px;line-height:1.4}html:lang(en) .td .tx{padding-right:56px}html:lang(ko) .td .tx{padding-right:46px}
 @media (max-width:760px){.cl2 .bt{white-space:normal;justify-content:center;padding:6px 16px}.hero .h1{text-wrap:balance}}
 .pc a,.pc button,.fn a,.pill,.bt,.chip{text-align:center}
 @media (max-width:760px){
