@@ -140,3 +140,10 @@ export const PEOPLE = [
       ['55tcDIROqRA', '用人文思考善用 AI', '怎麼用 AI，又不會活得像機器人', '24:00', 2025, '大愛人文講堂', 'zh']],
     go: ['report.html?c=TWN', '打開台灣的報告書，看看第 8 項就業和第 9 項創新，變好了還是變差了。'], ask: 'AI 也要用很多電。這些電應該從哪裡來？' },
 ];
+
+// 外語版用：YouTube 上有日文、韓文字幕的影片（2027-01-02 查的）。英文只列原本講中文、但是有英文字幕的
+export const SUBS = {
+  en: 'aFX1pA-Hyoc',
+  ja: 'Sm5xF-UYgdg BZoKfap4g4w u4L130DkdOw o08ykAqLOxk N3SQlrmV1cE N8Votwxx8a0 8Sl28fkrozE tlWuP7wESZw XkEys3PeseA zaTH7LnyCdE Ztx0Bch3h9s L4N1q4RNi9I Rhcrbcg8HBw mT3P0YSNonE 6MK6tuZ7Rws RnvCbquYeIM sod-eJBf9Y0 cXQrbxD9_Ng WMF-Z74C1QE',
+  ko: 'Sm5xF-UYgdg BZoKfap4g4w u4L130DkdOw Kl3VVrggKz4 o08ykAqLOxk N3SQlrmV1cE N8Votwxx8a0 8Sl28fkrozE Vl6VhCAeEfQ XkEys3PeseA zaTH7LnyCdE L4N1q4RNi9I Rhcrbcg8HBw 1BHOflzxPjI mT3P0YSNonE 6MK6tuZ7Rws RnvCbquYeIM DW0jTe80kmM sod-eJBf9Y0 cXQrbxD9_Ng WMF-Z74C1QE',
+};

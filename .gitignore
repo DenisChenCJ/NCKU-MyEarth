@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 # 網站用的資料在上線時才從 data/ 複製過來
 site/data/
+# 英文、日文、韓文的頁面由 scripts/pages.py 產生，不用存
+site/en/
+site/ja/
+site/ko/
+site/lang/

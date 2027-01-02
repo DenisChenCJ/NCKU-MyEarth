@@ -1,0 +1,51 @@
+/* 中文以外的頁面才會讀這個檔案：字型、斷行，以及字比較長時要調整的版面 */
+html:lang(ja) *{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif!important;font-weight:500}
+html:lang(ja) body{line-break:strict;word-break:auto-phrase}
+html:lang(ja) :is(h1,h2,h3){word-break:normal!important;word-break:auto-phrase!important}
+html:lang(ko) *{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif!important}
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+.ainote{width:100%;margin:0;padding:2px 0 4px;color:#D9EEF9;font-size:14px;line-height:1.5}
+@media (max-width:760px){.ainote{order:0}}
+
+/* ---------- 首頁 ---------- */
+html:lang(en) .tile>span:nth-of-type(2){font-size:12px;letter-spacing:-.4px}
+html:lang(ja) .tile>span:nth-of-type(2){font-size:13.5px;letter-spacing:-.5px}
+html:lang(ja) .md>button>span+span{word-break:normal}
+.yl b{white-space:nowrap}
+.td .tx{box-sizing:border-box;padding-right:38px;font-size:14px;line-height:1.4}
+.pc a,.pc button,.fn a,.pill,.bt,.chip{text-align:center}
+@media (max-width:760px){
+.mt>button>span:nth-child(2){white-space:normal!important;line-height:1.15;padding:0 2px;text-align:center}
+html:lang(ja) .md>button>span:first-child{font-size:min(26px,6.6vw)!important;line-height:1.25!important;white-space:nowrap}
+html:lang(ko) .yl b{font-size:21px}
+html:lang(en) .rb{font-size:11px;letter-spacing:-.4px;padding-left:2px}
+}
+@media (max-width:350px){html:lang(en) .rb span{display:none}}
+
+/* ---------- 國家名稱 ---------- */
+@media (max-width:760px){
+html:lang(en) .land b{font-size:16px}html:lang(ja) .land b{font-size:14px}html:lang(ko) .land b{font-size:16px}
+html:lang(ja) .ls button{font-size:13.5px}html:lang(en) .ct{font-size:15px!important}html:lang(ja) .ct{width:116px!important;font-size:15px!important}
+}
+@media (max-width:350px){html:lang(en) .land b{font-size:13.5px}html:lang(ja) .land b{font-size:12px}}
+
+/* ---------- 報告書、公式頁、網站說明 ---------- */
+.r7,.r1{white-space:normal;line-height:1.25}
+.tm b{white-space:normal}html:lang(en) .tm{max-width:210px}html:lang(en) .tm b{font-size:20px}
+.raw td:first-child{white-space:normal}
+/* 24 國的小卡片放不下「Environment」，改成 E、S、G。文字還在，只是看不到 */
+html:lang(en) .l3,html:lang(ja) .l3{gap:15px}html:lang(en) .l3 span,html:lang(ja) .l3 span{font-size:0}
+html:lang(en) .l3 span::after,html:lang(ja) .l3 span::after{content:"E";font-size:14px;line-height:1.3}html:lang(en) .l3 span:nth-child(2)::after,html:lang(ja) .l3 span:nth-child(2)::after{content:"S"}html:lang(en) .l3 span:nth-child(3)::after,html:lang(ja) .l3 span:nth-child(3)::after{content:"G"}
+@media (min-width:1081px),print{html:lang(en) .rw{grid-template-columns:156px minmax(0,1fr) 148px 100px 118px 116px 102px;gap:0 12px}html:lang(ja) .rw{grid-template-columns:140px minmax(0,1fr) 160px 96px 112px 122px 98px}}
+@media screen and (min-width:761px) and (max-width:1080px){html:lang(en) .rw,html:lang(ja) .rw{grid-template-columns:130px minmax(0,1fr) 96px 74px 88px 86px 88px}html:lang(en) .r1,html:lang(ja) .r1{font-size:15px}}
+@media (max-width:760px){html:lang(en) .tm{max-width:none}}
+
+/* ---------- 頁首：外語的字比較長，寬度不夠時先收起次要的字 ---------- */
+@media (min-width:761px) and (max-width:900px){.hd .nm,.hd .sc1>span{display:none}}
+@media (min-width:1081px) and (max-width:1300px){#hd .lx{display:none}}
+@media (max-width:760px){.hd .qc{min-width:0;flex:0 1 auto;white-space:normal;line-height:1.1;text-align:left;word-break:normal}html:lang(ja) .hd .qc,html:lang(ko) .hd .qc{word-break:normal;overflow-wrap:anywhere;font-size:15px}.hd .qc svg{flex:none}}
+@media (max-width:430px){.hd.stuck .lang{display:none}html:lang(ja) .hd .nm,html:lang(en) #hd .nm{display:none}}
+@media (max-width:370px){html:lang(ja) #hd .tw2 .bt{font-size:14px;padding:0 6px}}
+@media (max-width:400px){html:lang(ja) #hd.stuck .bt{font-size:13px;padding:0 5px}html:lang(ja) #hd.stuck .qc svg{display:none}}
+@media (max-width:330px){html:lang(ja) #hd .tw2 .bt{padding:0 4px}}
+@media (min-width:901px) and (max-width:1080px){html:lang(en) .hd .tg{font-size:15px}}

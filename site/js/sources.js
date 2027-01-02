@@ -3,6 +3,7 @@ import { mount, load, fail, before, day } from './page.js';
 import { help } from './help.js';
 import { TITLE } from './goals.js';
 import { SRC, TINT, sum, divide, wait, percent } from './mix.js';
+import { HOME } from './lang.js';
 
 const OWID = 'https://ourworldindata.org/grapher/';
 // 17 項目標各看哪一個數字（scripts/build.py 的 GOALS 是同一份順序）
@@ -31,7 +32,7 @@ function start([H, E, C, M, L]) {
   const newest = (d) => { const y = Math.max(...Object.keys(d).map(Number)); return [y, d[y]]; };
   const fine = (r) => r.poor < 1 && r.hun < 5 && r.le >= H.life;
   const ok = H.use.flatMap((e) => H.clean.map((c) => fine(e) && heat(e.kwh * c.ci / 1e6) < 1.5)).filter(Boolean).length;
-  const want = new URLSearchParams(location.search).get('c'), list = E.countries;
+  const want = new URLSearchParams(location.search).get('c'), list = E.countries, spot = (c) => list.findIndex((q) => q.c === c), home0 = spot(HOME);
   const old = new Set((C.kept_old || []).map((q) => (typeof q === 'string' ? q : q.name || q[0])));
   const groups = GROUPS.map(([t, keys]) => ({ t, rows: keys.filter((k) => C.detail[k]).map((k) => ({ n: TITLE[k], by: by(k), y: k.startsWith('population') ? '推估到 2100' : C.detail[k].latest_year, href: OWID + k, old: old.has(k) })) }));
 
@@ -71,7 +72,7 @@ function start([H, E, C, M, L]) {
       goalNote: '「' + c.n + '」的 17 項',
     };
   }
-  mount(view, { date: H.date, state: { k: Math.max(0, list.findIndex((q) => q.c === want)), ...before().state }, after: (state) => history.replaceState(null, '', (state.k || want ? '?c=' + list[state.k].c : location.pathname) + location.hash) });
+  mount(view, { date: H.date, state: { k: spot(want) < 0 ? home0 : spot(want), ...before().state }, after: (state) => history.replaceState(null, '', (state.k !== home0 || want ? '?c=' + list[state.k].c : location.pathname) + location.hash) });
   help('sources');
 }
 

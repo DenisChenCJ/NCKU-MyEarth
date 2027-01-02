@@ -17,6 +17,15 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 5. 檢查學者的影片和相關網站還在不在。影片下架時，網頁會自動標示。
 6. 更新網站。主要的網站放在 Azure，同樣的內容也會放一份到 [GitHub Pages](https://denischencj.github.io/NCKU-MyEarth/)。
 
+## 英文、日文和韓文
+
+網站有四種語言：中文、[English](https://myearth.denis.tw/en/)、[日本語](https://myearth.denis.tw/ja/)、[한국어](https://myearth.denis.tw/ko/)。中文是原稿，其他三種由 AI 自動翻譯，每一頁底部都有註明可能不精確。
+
+- 頁面只寫一份，放在 `site/`。部署的時候，`scripts/pages.py` 會從中文頁面做出另外三種語言的頁面，不用自己改。
+- 翻譯寫在 `lang/en.json`、`lang/ja.json`、`lang/ko.json`，左邊是中文，右邊是翻譯。`#` 代表數字，`@` 代表國家，`*` 代表另一段文字，翻譯裡用 `{1}`、`{2}` 照順序放回去。
+- 改了中文句子，這三個檔案也要跟著改。漏掉的句子會先顯示中文，GitHub Actions 也會出現黃色提醒。
+- 還沒選國家的時候，中文版先看台灣，英文版看英國，日文版看日本，韓文版看南韓。
+
 ## 網站會不會用到上限
 
 一般上課和分享離上限很遠。一個人把七頁全部看過一次，大約用 0.5 MB，所以 100 GB 大約夠 20 萬人次。
@@ -83,10 +92,11 @@ python3 scripts/update.py
 python3 scripts/build.py
 ```
 
-要看網頁，先把資料複製到網站資料夾，再打開 <http://localhost:8000>：
+要看網頁，先把資料複製到網站資料夾、做出其他語言的頁面，再打開 <http://localhost:8000>：
 
 ```
 cp -r data site/data
+python3 scripts/pages.py
 python3 -m http.server 8000 --directory site
 ```
 
@@ -100,6 +110,9 @@ python3 -m http.server 8000 --directory site
 | `scripts/licences.json` | 外部資料是誰的、有什麼規定。加了新資料，也要在這裡寫上單位，不然更新會停下來 |
 | `scripts/links.py` | 檢查影片和網站還在不在 |
 | `scripts/make_map.py` | 產生地球的地圖，平常不用執行 |
+| `scripts/pages.py` | 從中文頁面做出英文、日文、韓文的頁面 |
+| `scripts/words.mjs` | 每週檢查新資料裡有沒有還沒翻譯的句子 |
+| `lang/` | 三種語言的翻譯，還有外語頁面才會用到的樣式 |
 | `site/` | 網頁，不用安裝任何套件 |
 
 ## 授權

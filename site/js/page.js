@@ -7,27 +7,31 @@
 //   <x-part name="名稱">  每頁共用的區塊，內容在 parts.js
 // 資料一變，只改有變的地方，拉桿和動畫才不會中斷。
 import { PARTS } from './parts.js';
+import { ROOT, link, tr, mid, join, done, html, fix, languages, moved, settle } from './lang.js';
 
 const get = (path, scope) => path.reduce((o, k) => (o == null ? undefined : o[k]), scope);
 
-function words(text) {
+// 屬性裡只有這幾種是給人看的文字，其他的（樣式、網址、插圖）不經過翻譯
+const SEEN = /^:(aria-label|placeholder|title|alt)$/;
+
+function words(text, raw) {
   const bits = text.split(/\{\{\s*([\w$.]+)\s*\}\}/);
   const paths = bits.map((b, i) => (i % 2 ? b.split('.') : b));
   const alone = bits.length === 3 && !bits[0] && !bits[2];
   return (scope) => {
-    if (alone) return get(paths[1], scope);
+    if (alone) return raw ? get(paths[1], scope) : tr(get(paths[1], scope));
     let out = '';
-    for (let i = 0; i < paths.length; i++) out += i % 2 ? get(paths[i], scope) ?? '' : paths[i];
-    return out;
+    for (let i = 0; i < paths.length; i++) { const v = i % 2 ? get(paths[i], scope) ?? '' : paths[i]; out = raw ? out + v : join(out, i % 2 ? mid(v) : v); }
+    return raw ? out : done(out);
   };
 }
 
 function setter(el, name) {
-  if (name === 'html') return (v) => { el.innerHTML = v ?? ''; };
+  if (name === 'html') return (v) => { el.innerHTML = html(v ?? ''); };
   if (name === 'value') return (v) => { if (el.value !== String(v)) el.value = v; };
   return (v) => {
     if (v === false || v == null) el.removeAttribute(name);
-    else el.setAttribute(name, v === true ? '' : v);
+    else el.setAttribute(name, v === true ? '' : name === 'href' ? link(v) : v);
   };
 }
 
@@ -75,7 +79,7 @@ function build(list, parent, before) {
         updates.push(inside.update);
       }
       for (const a of live) {
-        if (a.name[0] === ':') { watch(words(a.value), setter(el, a.name.slice(1))); continue; }
+        if (a.name[0] === ':') { watch(words(a.value, !SEEN.test(a.name)), setter(el, a.name.slice(1))); continue; }
         const path = a.value.split('.');
         let now;
         updates.push((scope) => { now = get(path, scope); });
@@ -94,7 +98,7 @@ export const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); retu
 // 聯絡信箱。拆開寫，到處收集信箱的程式比較不容易抓到
 const MAIL = ['gtr6gb836', 'gmail.com'].join('@');
 
-export const load = (path) => fetch(path, { cache: 'no-cache' }).then((r) => {
+export const load = (path) => fetch(ROOT + path, { cache: 'no-cache' }).then((r) => {
   if (!r.ok) throw new Error(path + ' ' + r.status);
   return r.json();
 });
@@ -170,10 +174,12 @@ export function dialogs(state, set) {
 }
 
 // 從本站其他頁面進來的，才有「回上一頁」
-const here = new URL('.', location.href).href, came = document.referrer.startsWith(here) && document.referrer.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0] && history.length > 1;
-// 按「回上一頁」回來的時候，把剛才的狀態和捲到哪裡還原
-const again = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward', slot = 'at:' + location.pathname.split('/').pop();
-export const before = () => { try { return again ? JSON.parse(sessionStorage.getItem(slot)) || {} : {}; } catch { return {}; } };
+const page = (url) => url.split(/[?#]/)[0].replace(/\/(en|ja|ko)\//, '/');
+const came = moved ? moved.came : document.referrer.startsWith(ROOT) && page(document.referrer) !== page(location.href) && history.length > 1;
+// 按「回上一頁」回來，或是換了語言的時候，把剛才的狀態和捲到哪裡還原
+const again = moved || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward', slot = 'at:' + location.pathname.split('/').pop();
+// 換語言的時候，網址上沒有國家，就是還沒自己選過，改用新語言的預設國家
+export const before = () => { try { const was = (again && JSON.parse(sessionStorage.getItem(slot))) || {}; return moved && !new URLSearchParams(location.search).get('c') ? { y: was.y } : was; } catch { return {}; } };
 const note = (state) => { try { sessionStorage.setItem(slot, JSON.stringify({ state, y: Math.round(scrollY) })); } catch { /* 瀏覽器不給存也沒關係 */ } };
 
 // 頁面裡面的連結（#開頭）只捲動，不多留一筆瀏覽紀錄，「回上一頁」才會真的回到上一頁
@@ -190,15 +196,17 @@ document.addEventListener('click', (ev) => {
 export function mount(view, { state = {}, date = '', after } = {}) {
   const mark = location.hash.slice(1), root = document.getElementById('app'), from = document.getElementById('view').content;
   from.querySelectorAll('x-part').forEach((p) => { p.outerHTML = PARTS[p.getAttribute('name')]; });
+  fix(from);
   root.textContent = '';
   const tree = build(from.childNodes, root, null);
   const set = (change) => { Object.assign(state, change); draw(); };
   const draw = () => { tree.update({ mail: MAIL, date: date && day(date), home: homeLink(), came, back: () => history.back(), ...view(state, set) }); if (after) after(state, set); };
   draw();
+  languages(came);
   addEventListener('pagehide', () => note(state));
   const was = before();
   const spot = mark && document.getElementById(mark);
-  if (was.y) { const go = () => scrollTo(0, was.y); go(); document.fonts.ready.then(go); }
+  if (moved && moved.id) { settle(); document.fonts.ready.then(settle); } else if (was.y) { const go = () => scrollTo(0, was.y); go(); document.fonts.ready.then(go); }
   // 內容是後來才長出來的，所以要自己捲到網址指定的那一段
   else if (spot) document.fonts.ready.then(() => spot.scrollIntoView());
   return { state, set };
@@ -206,5 +214,5 @@ export function mount(view, { state = {}, date = '', after } = {}) {
 
 export function fail(error) {
   console.error(error);
-  document.getElementById('app').innerHTML = '<div class="wait"><p>資料讀不到。請檢查網路，再重新整理一次。</p><button type="button" class="pill" onclick="location.reload()">重新整理</button></div>';
+  document.getElementById('app').innerHTML = html('<div class="wait"><p>資料讀不到。請檢查網路，再重新整理一次。</p><button type="button" class="pill" onclick="location.reload()">重新整理</button></div>');
 }

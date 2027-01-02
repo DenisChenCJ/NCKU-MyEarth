@@ -6,6 +6,7 @@ import { ICON } from './icons.js';
 import { TILES, TILE_INK, LOOKS } from './goals.js';
 import { FACES, levelOf, crowd, town, artName } from './ring.js';
 import { finder } from './picker.js';
+import { HOME } from './lang.js';
 
 const YES = 'M5 9.5L8 12.5L13 6', NO = 'M6 6L12 12M12 6L6 12';
 const PLAY = 'M8 4 L24 14 L8 24Z', PAUSE = 'M7 5V23M21 5V23';
@@ -175,7 +176,7 @@ function start(D) {
   };
   const app = mount(view, {
     date: D.date, after,
-    state: { c: from, last: from === 'WLD' ? 'TWN' : from, tune, en: nearest(D.use, 'kwh', D.places[from].kwh), cl: nearest(D.clean, 'ci', D.places[from].ci), year: LAST, ...saved, open: '', pick: false, goal: 0, q: '', area: '全部', tip: '' },
+    state: { c: from, last: from === 'WLD' ? HOME : from, tune, en: nearest(D.use, 'kwh', D.places[from].kwh), cl: nearest(D.clean, 'ci', D.places[from].ci), year: LAST, ...saved, open: '', pick: false, goal: 0, q: '', area: '全部', tip: '' },
   });
   // 17 項捲走以後，頁首下面補一條線；手機會把網站名稱換成現在看的國家
   stick('#sdg');

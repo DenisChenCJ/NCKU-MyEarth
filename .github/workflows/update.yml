@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # 也可以在 Actions 頁面手動執行
   push:
     branches: [main]
-    paths: ["scripts/**", "site/**", ".github/workflows/update.yml"]
+    paths: ["scripts/**", "site/**", "lang/**", ".github/workflows/update.yml"]
 
 permissions:
   contents: write
@@ -68,9 +68,14 @@ jobs:
         with:
           ref: main # 要拿到上一步剛寫回來的新資料
 
-      - name: 把網頁和資料放在一起
+      - name: 看看新資料裡有沒有還沒翻譯的句子（缺了也不影響更新）
+        continue-on-error: true
+        run: node scripts/words.mjs data
+
+      - name: 把網頁和資料放在一起，再做出英文、日文、韓文的頁面
         run: |
           cp -r data site/data
+          python3 scripts/pages.py --site site
           cd site && zip -qr ../site.zip . && cd ..
           gh release upload data site.zip --clobber
 

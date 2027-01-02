@@ -1,4 +1,6 @@
 // 每頁右上角「？」的內容：這一頁在看什麼、怎麼操作
+import { html } from './lang.js';
+
 const HELP = {
   home: ['地球旁邊站著 100 個人，代表全部的人。這一頁要回答一個問題：能不能讓這 100 個人都過得好，地球又不發燒？', [
     ['看', '轉動地球，點一個深綠色的國家，就會看到那裡的人過得怎麼樣。'],
@@ -30,8 +32,8 @@ export function help(page) {
   const d = document.createElement('dialog');
   d.className = 'dlg small hp';
   d.setAttribute('aria-labelledby', 'help-t');
-  d.innerHTML = '<div class="dh"><h2 id="help-t">這一頁怎麼用</h2><button type="button" class="x" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div><div class="db" tabindex="0" role="group" aria-labelledby="help-t"><p>'
-    + about + '</p><dl>' + rows.map(([t, b]) => '<div><dt><span>' + t + '</span></dt><dd>' + b + '</dd></div>').join('') + '</dl></div>';
+  d.innerHTML = html('<div class="dh"><h2 id="help-t">這一頁怎麼用</h2><button type="button" class="x" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3L15 15M15 3L3 15" stroke="#17344C" stroke-width="3" stroke-linecap="round"></path></svg></button></div><div class="db" tabindex="0" role="group" aria-labelledby="help-t"><p>'
+    + about + '</p><dl>' + rows.map(([t, b]) => '<div><dt><span>' + t + '</span></dt><dd>' + b + '</dd></div>').join('') + '</dl></div>');
   document.body.append(d);
   d.addEventListener('click', (ev) => { if (ev.target === d || ev.target.closest('.x')) d.close(); });
   document.querySelector('[data-help]').addEventListener('click', () => d.showModal());

@@ -4,6 +4,7 @@ import { mount, load, fail, homeLink, stick, before } from './page.js';
 import { help } from './help.js';
 import { ICON } from './icons.js';
 import { SRC, TINT, sum, join, divide, wait, percent } from './mix.js';
+import { HOME } from './lang.js';
 
 const names = { coal: '煤', oil: '石油', gas: '天然氣' }, order = ['coal', 'oil', 'gas'];
 const colors = { coal: '#55606B', oil: '#D08A45', gas: '#8CC4EE', nuc: '#8466C4', ren: '#7ED08A', other: '#D3DAE0' };
@@ -15,7 +16,9 @@ function start(D) {
   // 要靠人更新的數字寫在 scripts/manual.json。台灣的冷氣都調高 1 度，一年可以省幾度電
   const M = D.hand, AC = M.home.yi * 1e8 * M.ac.share / 100 * M.ac.save / 100;
   const K = D.countries, race = D.race.map((r) => r.v), want = new URLSearchParams(location.search).get('c');
-  const first0 = Math.max(0, K.findIndex((q) => q.c === want));
+  const home0 = K.findIndex((q) => q.c === HOME), asked = K.findIndex((q) => q.c === want), first0 = asked < 0 ? home0 : asked;
+  // 按鈕的順序：預設國家排第一個，其他照原本的順序
+  const row0 = K.map((q, i) => i); [row0[0], row0[home0]] = [row0[home0], row0[0]];
 
   function view(state, set) {
     const c = K[state.k], tot = c.co2[0] + c.co2[1] + c.co2[2] + c.rest, cap = D.cap;
@@ -119,7 +122,7 @@ function start(D) {
     hasGap: gap > 0, noGap: gap <= 0, cutAny: burnt > 0, moreAll: gap > 0 && times >= 1.15,
     k: { n: c.n, c: c.c, day: Math.round(day), life, tot: n1(tot),
     say: inMix === null ? c.n + '排的碳有 ' + share + '% 來自' + names[big] + '，是最大的來源。' : share - inMix >= 5 && inMix < 50 ? names[big] + '只提供' + c.n + ' ' + inMix + '% 的能源，卻占了全部排碳的 ' + share + '%。' : names[big] + '提供' + c.n + ' ' + inMix + '% 的能源，占了全部排碳的 ' + share + '%。' },
-    countries: K.map((q, i) => ({ n: q.n, icon: ICON[q.c], ...press(i === state.k, { k: i, coal: null, oil: null, gas: null, f: null }), d: state.more || i < 6 || i === state.k ? 'flex' : 'none' })),
+    countries: row0.map((i, at) => ({ n: K[i].n, icon: ICON[K[i].c], ...press(i === state.k, { k: i, coal: null, oil: null, gas: null, f: null }), d: state.more || at < 6 || i === state.k ? 'flex' : 'none' })),
     more: { on: state.more ? 'true' : 'false', t: state.more ? '收起來' : '看全部 24 國', pick: () => set({ more: !state.more }) },
     mix, air, hasMix: !!c.mix, noMix: !c.mix,
     a1: adv[0], a2: adv[1], a3: adv[2],
@@ -166,7 +169,7 @@ function start(D) {
   mount(view, {
     date: D.date,
     state: { k: first0, first: first0, coal: null, oil: null, gas: null, f: null, pick: [true, true, false], way: 'fast', copy: 0, mine: [0.5, 0.5, 0], u: 0, more: false, ...before().state },
-    after: (state) => { const to = state.k ? '?c=' + K[state.k].c : ''; if (to !== location.search) history.replaceState(null, '', to || location.pathname); },
+    after: (state) => { const to = state.k !== home0 ? '?c=' + K[state.k].c : ''; if (to !== location.search) history.replaceState(null, '', to || location.pathname); },
   });
   stick('.who');
   help('energy');

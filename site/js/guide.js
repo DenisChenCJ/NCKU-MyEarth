@@ -4,6 +4,7 @@ import { DATA, RULES, MORE, TOOLS, TAIWAN } from './sites.js';
 import { PEOPLE } from './people.js';
 import { FACES, levelOf, crowd } from './ring.js';
 import { draw } from './marks.js';
+import { HOME } from './lang.js';
 
 const INK = '#17344C', com = (v) => Math.round(v).toLocaleString('en-US');
 const P = (d, f, w) => `<path d="${d}" fill="${f}"${w === undefined ? '' : ` stroke-width="${w}"`}></path>`;
@@ -61,13 +62,14 @@ const ideas = [['bubbles', '先看數據，再下判斷', 'Hans Rosling 發現�
 
 function start([H, E, C]) {
   const poor = H.places.WLD.poor, years = Object.keys(poor).map(Number).sort((a, b) => a - b), last = years[years.length - 1], sad = Math.round(poor[last]), sad0 = Math.round(poor[1990]);
-  const T = H.places.TWN, tw = E.countries.find((c) => c.c === 'TWN'), ty = Math.max(...Object.keys(T.co2).map(Number)), tons = T.co2[ty];
+  const T = H.places[HOME], tw = E.countries.find((c) => c.c === HOME), ty = Math.max(...Object.keys(T.co2).map(Number)), tons = T.co2[ty];
   const people = Object.values(H.people).reduce((a, b) => a + b, 0), warm = H.base + H.best * tons * people / 1000;
-  const mills = tw.fos[0] * E.swap * tw.pop / E.turbine, cell = (rows) => rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  // 幾乎不燒煤的國家（例如英國），改用天然氣當例子
+  const fi = tw.fos[0] > 1000 ? 0 : 2, fuel = ['煤', '石油', '天然氣'][fi], mills = tw.fos[fi] * E.swap * tw.pop / E.turbine, cell = (rows) => rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
   const cases = [
     { from: '全世界有多少人赤貧（一天能用的錢不到 3 美元）', raw: cell(years.slice(-3).map((y) => [y + ' 年', poor[y] + '%'])), art: grid(20, sad), say: '把全世界縮成 100 個人，裡面有 ' + sad + ' 個人還在赤貧。', go: '看看這 100 個人', href: 'index.html' },
-    { from: '台灣一年燒掉多少煤', raw: cell([['每人一年燒的煤', com(tw.fos[0]) + ' 度'], ['台灣的人口', com(tw.pop) + ' 人'], ['一支海上大風車一年發的電', com(E.turbine) + ' 度']]), art: MILLS, say: '想把這些煤全部換成風力發電，大約要再蓋 ' + com(Math.round(mills / 100) * 100) + ' 支海上大風車。', go: '自己算算看', href: 'energy.html?c=TWN#swap' },
-    { from: '排碳和升溫的關係', raw: cell([['台灣每人一年排的二氧化碳', tons + ' 噸'], ['全世界每多排 1 兆噸', '升溫 ' + H.best + '°C'], ['2050 年全世界的人口', Math.round(H.people[2050] * 10) + ' 億人']]), art: hot(warm, FACES[levelOf(warm)]), say: '如果全世界每個人都像台灣人這樣排碳，2050 年地球會升溫 ' + warm.toFixed(1) + '°C。', go: '換成別的國家', href: 'index.html?c=TWN' },
+    { from: T.n + '一年燒掉多少' + fuel, raw: cell([['每人一年燒的' + fuel, com(tw.fos[fi]) + ' 度'], [T.n + '的人口', com(tw.pop) + ' 人'], ['一支海上大風車一年發的電', com(E.turbine) + ' 度']]), art: MILLS, say: '想把這些' + fuel + '全部換成風力發電，大約要再蓋 ' + com(Math.round(mills / 100) * 100) + ' 支海上大風車。', go: '自己算算看', href: 'energy.html?c=' + HOME + '#swap' },
+    { from: '排碳和升溫的關係', raw: cell([[T.n + '每人一年排的二氧化碳', tons + ' 噸'], ['全世界每多排 1 兆噸', '升溫 ' + H.best + '°C'], ['2050 年全世界的人口', Math.round(H.people[2050] * 10) + ' 億人']]), art: hot(warm, FACES[levelOf(warm)]), say: '如果全世界每個人都像' + T.n + '人這樣排碳，2050 年地球會升溫 ' + warm.toFixed(1) + '°C。', go: '換成別的國家', href: 'index.html?c=' + HOME },
     { from: '每週檢查的全部資料', raw: cell([['有幾項資料', C.series + ' 項'], ['有幾筆數字', com(C.rows) + ' 筆'], ['最近檢查的日期', C.checked_at_taipei.slice(0, 10)]]), art: SHEETS, say: '電腦每週寫好 ' + Object.keys(H.places).length + ' 份報告書。打開任何一份，標題就是結論。', go: '讀讀看地球的報告書', href: 'report.html' },
   ];
   const old = grid(10, sad0), now = grid(10, sad), dark = grid(10, -1), names = ['變多了', '差不多', '變少了'];

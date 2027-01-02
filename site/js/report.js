@@ -7,6 +7,7 @@ import { ICON } from './icons.js';
 import { TILES, TILE_INK, LOOKS, TITLE } from './goals.js';
 import { FACES, levelOf, crowd, town } from './ring.js';
 import { finder } from './picker.js';
+import { HOME, LANG, tr, mid } from './lang.js';
 
 const SIDES = ['E', 'S', 'G'], NAME = { E: '環境', S: '社會', G: '治理與經濟' }, FILL = { E: '#8FD6AC', S: '#FFABC8', G: '#A5C8F3' }, SOFT = { E: '#E6F6EC', S: '#FFEAF1', G: '#E8F0FC' };
 const UP = LOOKS[1][1], DOWN = LOOKS['-1'][1], FLAT = LOOKS[0][1], NONE = LOOKS.null[1], BOTH = 'M6.2 13.5V5M3.6 7.6L6.2 5L8.8 7.6M11.8 4.5V13M9.2 10.4L11.8 13L14.4 10.4';
@@ -60,7 +61,7 @@ function start([D, R]) {
     const sum = '和 2015 年比，17 項目標裡有 ' + join(counts()) + (lost ? '，' + lost + ' 項沒有資料可以比' : '') + '。'
       + (bad.length > 1 && bad.every((q) => q.p === bad[0].p) ? '變差的都在' + NAME[bad[0].p] + '。' : '');
     const blocks = SIDES.map((p, i) => ({ p, t: NAME[p], v: SAY[Q.v[i]][1], ink: SAY[Q.v[i]][2], bg: SOFT[p], dot: FILL[p], href: '#' + p,
-      list: goals.filter((q) => q.p === p).map((q) => ({ n: q.n, b: LOOKS[q.s][0], a: LOOKS[q.s][1], say: q.n + ' ' + q.t + '，' + LOOKS[q.s][2] })) }));
+      list: goals.filter((q) => q.p === p).map((q) => ({ n: q.n, b: LOOKS[q.s][0], a: LOOKS[q.s][1], say: q.n + ' ' + goalOf[q.n].t + '，' + LOOKS[q.s][2] })) }));
 
     // ---- 最該改的事
     const some1 = Q.todo.some((q) => q.who.length);
@@ -131,7 +132,7 @@ function start([D, R]) {
     const tab = (on, pick) => ({ on: String(on), bg: on ? '#17344C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#17344C', pick }), shown = D.places[s.last].n, tail = isW ? '' : '?c=' + c;
     return {
       home: homeLink(c === s.first ? '' : c), ask: '這份報告看的是', w: tab(isW, () => go('WLD')), c: { ...tab(!isW, () => go(s.last)), n: shown, say: '看' + shown + '的報告', now: n },
-      n, isW, notW: !isW, t1: title[0], t2: title[1], sum, blocks,
+      n, isW, notW: !isW, t1: title[0], t2: LANG === 'en' ? mid(title[1]) : title[1], sum, blocks,
       best: B ? '進步最多的是「' + B.n + ' ' + goalOf[B.n].t + '」：' + TITLE[B.src] + '，從 ' + B.ay + ' 年的 ' + B.a + '，變成 ' + B.by + ' 年的 ' + B.b + '。' : '',
       print: () => window.print(), url: location.origin + location.pathname + (isW ? '' : '?c=' + c),
       halo: { a: face[1], b: face[2] }, people: crowd(poor < 1 ? 0 : Math.round(poor)), town: town(c), tip: s.tip,
@@ -155,10 +156,10 @@ function start([D, R]) {
     if (globe) globe.select(state.c === 'WLD' ? null : state.c);
     const to = state.c === 'WLD' ? '' : '?c=' + state.c;
     if (to !== location.search) history.replaceState(null, '', to || location.pathname);
-    document.title = (state.c === 'WLD' ? '地球' : D.places[state.c].n) + ' ESG 報告書｜我的地球'; // 存成 PDF 時，檔名會用這一行
+    document.title = tr((state.c === 'WLD' ? '地球' : D.places[state.c].n) + ' ESG 報告書｜我的地球'); // 存成 PDF 時，檔名會用這一行
   };
   const was = before().state || {};
-  const app = mount(view, { date: D.date, after, state: { c: from, last: from === 'WLD' ? 'TWN' : from, first: from, ...(was.c === from ? was : {}), pick: false, q: '', area: '全部', tip: '' } });
+  const app = mount(view, { date: D.date, after, state: { c: from, last: from === 'WLD' ? HOME : from, first: from, ...(was.c === from ? was : {}), pick: false, q: '', area: '全部', tip: '' } });
   stick('#cover');
   help('report');
 
