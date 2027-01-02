@@ -23,6 +23,8 @@ for (const lang of ['en', 'ja', 'ko']) {
   copyFileSync(new URL('site/js/lang.js', root), file);
   const { tr } = await import(pathToFileURL(file));
   all.forEach((v) => tr(v));
-  console.log(`${lang}：檢查 ${all.size} 句，缺 ${window.WORDS.miss.size} 句`);
-  for (const v of [...window.WORDS.miss].slice(0, 20)) console.log(`::warning::${lang} 還沒有翻譯（加到 lang/${lang}.json）：${v.slice(0, 120)}`);
+  // 有些句子在頁面上和連結合成一段，翻譯也寫成一整段，這種不算缺
+  const keys = Object.keys(window.WORDS.t).join('\n'), lost = [...window.WORDS.miss].filter((v) => !keys.includes(v.replace(/。$/, '')));
+  console.log(`${lang}：檢查 ${all.size} 句，缺 ${lost.length} 句`);
+  for (const v of lost.slice(0, 20)) console.log(`::warning::${lang} 還沒有翻譯（加到 lang/${lang}.json）：${v.slice(0, 120)}`);
 }

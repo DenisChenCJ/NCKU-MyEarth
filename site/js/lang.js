@@ -10,6 +10,8 @@ export const HOME = HOMES[LANG];
 const NAMES = [['zh', '中文', 'zh-Hant'], ['en', 'English', 'en'], ['ja', '日本語', 'ja'], ['ko', '한국어', 'ko']];
 // 網站最外層的網址。資料只放一份，每種語言都從這裡拿
 export const ROOT = new URL('..', import.meta.url).href;
+// 網址打成 /ja、少了最後的斜線，頁面裡的連結會接錯地方，先補上
+if (W && location.pathname.split('/').pop() === LANG) location.replace(ROOT + LANG + '/' + location.search + location.hash);
 
 // ---------- 對照表 ----------
 // 左邊是中文，右邊是翻譯。# 代表數字，@ 代表國家，* 代表其他字（要在表裡查得到）。
