@@ -188,7 +188,7 @@
   "治理與經濟": "Governance & Economy || governance and economy",
   "和 2015 年比：": "Since 2015:",
   "這 17 項目標是聯合國在 2015 年訂的，各國約好在 2030 年以前做到": "The UN set these 17 goals in 2015, to be met by 2030",
-  "能不能讓 100 個人都過得好，地球又不發燒？": "Can 100 people live well without giving the Earth a fever?",
+  "能不能讓 100 個人都過得好，地球又不發燒？": "Can 100 people live well on a fever-free Earth?",
   "看": "Look",
   "轉動地球，點一個國家": "Spin the Earth and tap a country",
   "換": "Swap",
@@ -285,7 +285,7 @@
   "比 2015 年好": "Better than in 2015",
   "每 # 人有 # 人喝得到安全的水": "{2} in every {1} people have safe drinking water",
   "地球旁邊站著 100 個人，代表全部的人": "The 100 people standing around the Earth stand for everyone in the world",
-  "這一頁要回答一個問題：能不能讓這 100 個人都過得好，地球又不發燒？": "This page asks one question: can all 100 of them live well without giving the Earth a fever?",
+  "這一頁要回答一個問題：能不能讓這 100 個人都過得好，地球又不發燒？": "This page asks one question: can these 100 people live well on a fever-free Earth?",
   "轉動地球，點一個深綠色的國家，就會看到那裡的人過得怎麼樣": "Spin the Earth and tap a dark green country to see how people live there",
   "假設全世界每個人都過得像這個國家的人，看看 2050 年地球會變多熱": "Imagine everyone in the world lived like the people of this country, and see how hot the Earth would be in 2050",
   "拉動兩條拉桿，決定每個人用多少能源、能源有多乾淨，自己配出一顆地球": "Move two sliders to decide how much energy each person uses and how clean it is, and mix your own Earth",
@@ -970,7 +970,7 @@
   "這個國家目前沒有資料": "No data for this country yet",
   "不比較": "Not compared",
   "也謝謝 <1>{{ groups }} 組學者</1>，把研究說成大家都聽得懂的演講。每個單位做了什麼，寫在<2>相關網站</2>。": "Thank you too to the <1>{{ groups }} groups of scholars</1> who turned their research into talks that everyone can follow. You can read what each organisation does on <2>Related sites</2>.",
-  "能不能讓 <1>100 個人都過得好</1>，<2>地球又不發燒</2>？": "Can <1>100 people live well</1> <2>without giving the Earth a fever</2>?",
+  "能不能讓 <1>100 個人都過得好</1>，<2>地球又不發燒</2>？": "Can <1>100 people live well</1> <2>on a fever-free Earth</2>?",
   "<1/>讓資料的價值看得見": "<1/>Showing what data is worth",
   "換算的方法全部寫在<1>數據來源和公式</1>，每一個數字都查得到是誰做的、哪一年的。": "Every conversion is explained on <1>Sources and formulas</1>, where you can look up who made each number and which year it is from.",
   "<1/>寓教於樂，一邊玩一邊學": "<1/>Learning while you play",
@@ -1937,7 +1937,7 @@
   "這個網站需要打開瀏覽器的 JavaScript 才看得到。": "Please turn on JavaScript in your browser to see this site.",
   "我的地球：網站說明": "My Earth: About this site",
   "感謝提供資料的單位，說明我們為什麼做這個網站、它有什麼價值，以及老師可以怎麼用。": "A thank you to the organisations that provide the data, why we made this site, why it matters, and how teachers can use it.",
-  "我的地球：能不能讓 100 個人都過得好，地球又不發燒？": "My Earth: can 100 people live well without giving the Earth a fever?",
+  "我的地球：能不能讓 100 個人都過得好，地球又不發燒？": "My Earth: can 100 people live well on a fever-free Earth?",
   "用公開資料看整個地球和 24 個國家過得好不好、地球有多熱，再自己配一顆地球。每週自動更新。": "Use public data to see how well people live on the whole Earth and in 24 countries, and how hot the Earth is, then mix your own Earth. Updated automatically every week.",
   "我的地球：隱私權聲明": "My Earth: Privacy notice",
   "這個網站不用註冊、沒有廣告，也不使用 cookie。": "This site needs no sign-up, has no adverts and doesn’t use cookies.",
@@ -2066,6 +2066,7 @@
   "每人一年燒的*": "{1} burned per person per year",
   "想把這些*全部換成風力發電，大約要再蓋 # 支海上大風車": "To replace all this {1} with wind power, we would need to build about {2} more offshore wind turbines",
   "為了讓你按「回上一頁」時回到剛才的地方，瀏覽器會暫時記下你看到哪個國家、用哪種語言、拉桿停在哪裡、網頁捲到哪裡": "So that “Back” can return you to where you were, your browser remembers for a while which country you were looking at, which language you were using, where the sliders were and how far you had scrolled",
-  "地球上方的三個圖：鬱金香、風車、腳踏車": "The three pictures above the Earth: tulip, windmill, bicycle"
+  "地球上方的三個圖：鬱金香、風車、腳踏車": "The three pictures above the Earth: tulip, windmill, bicycle",
+  "回到最上面": "Back to top"
  }
 }

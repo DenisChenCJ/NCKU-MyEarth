@@ -1,5 +1,7 @@
 // 會轉的地球。拖一下就轉，點國家就選。
 // 只有地球轉，站在外圈的人和建築不動。
+import { LANG, tr } from './lang.js';
+
 const CX = 430, CY = 392, R = 262, RAD = Math.PI / 180;
 const GREEN = '#A6E08A', PALE = '#CDEBBB', PICKED = '#FFD34D', HOVER = '#FFF3A8', INK = '#17344C', SEA = '#86D3F2';
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,10 +87,12 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
     const c = places[code], p = c && spot(...point(...c.at));
     el.style.display = p && p[2] > 0.12 ? '' : 'none';
     if (!p) return;
-    const name = names[code], w = name.length * 12 + 16;
+    // 中文每個字一樣寬；其他語言的字有寬有窄，要量過才知道牌子多寬
+    const name = tr(names[code]);
+    el.lastChild.textContent = name;
+    const w = LANG === 'zh' ? name.length * 12 + 16 : Math.round(el.lastChild.getComputedTextLength() / 2 + 16);
     el.setAttribute('transform', 'translate(' + r1(CX + R * p[0]) + ' ' + r1(CY - R * p[1]) + ')');
     el.firstChild.setAttribute('d', 'M' + -w + ' -54H' + w + 'V-18H9L0 -4L-9 -18H' + -w + 'Z');
-    el.lastChild.textContent = name;
   }
 
   function draw() {
@@ -193,5 +197,6 @@ export function makeGlobe({ svg, grab, world, names, onPick, onMiss }) {
   });
 
   draw(); requestAnimationFrame(frame);
+  document.fonts.ready.then(() => { dirty = true; }); // 字型換好以後，牌子的寬度再量一次
   return { select(code) { const next = places[code] ? code : null; if (next === picked) return; picked = next; over = null; dirty = true; if (next) goTo(next); else touch(); } };
 }

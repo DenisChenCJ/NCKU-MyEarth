@@ -4,7 +4,7 @@
 const W = window.WORDS;
 
 export const LANG = W ? W.lang : 'zh';
-// 每種語言的預設國家。只有在訪客還沒有自己選國家的時候才會用到
+// 每種語言的預設國家。換語言的時候，正在看原本語言的預設國家，就換成新語言的預設國家；特地選了別的國家，就留著
 const HOMES = { zh: 'TWN', en: 'GBR', ja: 'JPN', ko: 'KOR' };
 export const HOME = HOMES[LANG];
 const NAMES = [['zh', '中文', 'zh-Hant'], ['en', 'English', 'en'], ['ja', '日本語', 'ja'], ['ko', '한국어', 'ko']];
@@ -199,16 +199,21 @@ export function html(v) {
 
 // ---------- 換語言 ----------
 const file = location.pathname.split('/').pop(), store = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* 瀏覽器不給存也沒關係 */ } }, drop: (k) => { try { sessionStorage.removeItem(k); } catch { /* 同上 */ } } };
-const url = (to) => ROOT + (to === 'zh' ? '' : to + '/') + file + location.search + location.hash;
+// 網址上的國家是不是這個語言的預設國家。是的話，換語言要跟著換
+const ours = () => new URLSearchParams(location.search).get('c') === HOMES[LANG];
+const url = (to) => ROOT + (to === 'zh' ? '' : to + '/') + file + (ours() ? location.search.replace('c=' + HOMES[LANG], 'c=' + HOMES[to]) : location.search) + location.hash;
 // 換過去以後要接著看同一個地方：記下畫面最上面是哪一段。用 replace，「回上一頁」才不會回到同一頁的另一種語言
 function move(to, came) {
   const top = document.querySelector('.hd'), line = (top ? top.offsetHeight : 0) + 8;
   const mark = scrollY > 40 ? [...document.querySelectorAll('#app [id]')].filter((e) => e.offsetHeight && !e.closest('.hd,dialog') && e.getBoundingClientRect().top <= line).pop() : null;
   const box = mark && mark.getBoundingClientRect();
-  store.set('move', { file, from: LANG, to, came: Boolean(came), id: mark ? mark.id : '', part: mark ? (line - box.top) / box.height : 0 });
+  store.set('move', { file, from: LANG, to, came: Boolean(came), ours: ours(), id: mark ? mark.id : '', part: mark ? (line - box.top) / box.height : 0 });
   store.set('lang', to);
   location.replace(url(to));
 }
+
+// 按上一頁回到另一種語言的頁面時，自動換成現在的語言。auto：首頁記得的國家早就換過了，不用再換一次
+const catchUp = (to) => { store.set('move', { file, from: LANG, to, came: false, ours: ours(), auto: true, id: '', part: 0 }); location.replace(url(to)); };
 
 // 剛從另一種語言換過來的時候，moved 會有東西
 export let moved = store.get('move');
@@ -217,11 +222,12 @@ if (moved && (moved.file !== file || moved.to !== LANG)) moved = null;
 const last = store.get('lang'), back = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
 // 換過語言以後按瀏覽器的上一頁，也留在現在的語言
 const other = last && last !== LANG && last in HOMES, prev = moved ? moved.from : last;
-if (back && other) { store.set('move', { file, from: LANG, to: last, came: false, id: '', part: 0 }); location.replace(url(last)); } else store.set('lang', LANG);
-addEventListener('pageshow', (ev) => { const now = store.get('lang'); if (ev.persisted && now && now !== LANG) { store.set('move', { file, from: LANG, to: now, came: false, id: '', part: 0 }); location.replace(url(now)); } });
-// 還沒有自己選國家的人，切換鈕上的國家跟著語言走
-const old = prev && prev !== LANG && store.get('home');
-if (old && old.c === 'WLD' && old.last === HOMES[prev]) store.set('home', { ...old, last: HOME });
+const late = back && other;
+if (late) catchUp(last); else store.set('lang', LANG);
+addEventListener('pageshow', (ev) => { const now = store.get('lang'); if (ev.persisted && now && now !== LANG) catchUp(now); });
+// 首頁記得的國家也用同一個規則
+const old = !late && !(moved && moved.auto) && prev && prev !== LANG && store.get('home'), follow = (c) => (c === HOMES[prev] ? HOME : c);
+if (old) store.set('home', { ...old, c: follow(old.c), last: follow(old.last) });
 export const settle = () => { const el = moved && moved.id && document.getElementById(moved.id), top = document.querySelector('.hd'); if (el) scrollTo(0, scrollY + el.getBoundingClientRect().top - top.offsetHeight - 8 + el.offsetHeight * moved.part); };
 
 const GLOBE = '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#17344C" stroke-width="2.3"><circle cx="13" cy="13" r="10.6"></circle><ellipse cx="13" cy="13" rx="4.7" ry="10.6"></ellipse><path d="M3.4 9H22.6M3.4 17H22.6"></path></svg>';

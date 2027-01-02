@@ -161,6 +161,25 @@ export function follow() {
   look();
 }
 
+// 電腦版右下角的「回到最上面」：往下滑超過一個畫面才出現，手機和窄的視窗不放（樣式在 site.css）
+function upward() {
+  const b = document.createElement('button'), LOW = 20, SIZE = 46;
+  b.type = 'button'; b.className = 'totop'; b.title = tr('回到最上面'); b.setAttribute('aria-label', b.title);
+  b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#17344C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5H20M12 21V9M6 14.5L12 8.5L18 14.5"></path></svg>';
+  b.addEventListener('click', () => { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); document.querySelector('.hd a').focus({ preventScroll: true }); });
+  document.body.append(b);
+  const look = () => {
+    b.classList.toggle('on', scrollY > innerHeight);
+    // 底部有時間拉桿、旋鈕，或頁尾那排連結的時候，往上讓開
+    let up = LOW;
+    for (const el of document.querySelectorAll('#time,#knobs,.ft .end')) { const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > innerHeight - LOW - SIZE) up = Math.max(up, innerHeight - r.top + 12); }
+    b.style.bottom = Math.round(up) + 'px';
+  };
+  addEventListener('scroll', look, { passive: true });
+  addEventListener('resize', look);
+  look();
+}
+
 // <dialog data-open="名稱">：狀態裡的同名欄位有值就打開，關掉就清成 0
 export function dialogs(state, set) {
   for (const d of document.querySelectorAll('dialog[data-open]')) {
@@ -178,8 +197,8 @@ const page = (url) => url.split(/[?#]/)[0].replace(/\/(en|ja|ko)\//, '/');
 const came = moved ? moved.came : document.referrer.startsWith(ROOT) && page(document.referrer) !== page(location.href) && history.length > 1;
 // 按「回上一頁」回來，或是換了語言的時候，把剛才的狀態和捲到哪裡還原
 const again = moved || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward', slot = 'at:' + location.pathname.split('/').pop();
-// 換語言的時候，網址上沒有國家，就是還沒自己選過，改用新語言的預設國家
-export const before = () => { try { const was = (again && JSON.parse(sessionStorage.getItem(slot))) || {}; return moved && !new URLSearchParams(location.search).get('c') ? { y: was.y } : was; } catch { return {}; } };
+// 換語言的時候，原本看的是預設國家（網址上沒有國家，或寫的就是預設國家），就改看新語言的預設國家，不還原舊的
+export const before = () => { try { const was = (again && JSON.parse(sessionStorage.getItem(slot))) || {}; return moved && (moved.ours || !new URLSearchParams(location.search).get('c')) ? { y: was.y } : was; } catch { return {}; } };
 const note = (state) => { try { sessionStorage.setItem(slot, JSON.stringify({ state, y: Math.round(scrollY) })); } catch { /* 瀏覽器不給存也沒關係 */ } };
 
 // 頁面裡面的連結（#開頭）只捲動，不多留一筆瀏覽紀錄，「回上一頁」才會真的回到上一頁
@@ -203,6 +222,7 @@ export function mount(view, { state = {}, date = '', after } = {}) {
   const draw = () => { tree.update({ mail: MAIL, date: date && day(date), home: homeLink(), came, back: () => history.back(), ...view(state, set) }); if (after) after(state, set); };
   draw();
   languages(came);
+  upward();
   addEventListener('pagehide', () => note(state));
   const was = before();
   const spot = mark && document.getElementById(mark);

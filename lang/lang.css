@@ -8,11 +8,20 @@ html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:760px){.ainote{order:0}}
 
 /* ---------- 首頁 ---------- */
+/* 標語要放得進左右兩欄的中間，不能換行，換行會把地球往下推 */
+@media (min-width:761px){.hero .h1{font-size:30px!important}}
+@media (min-width:1081px){.hero .h1{font-size:min(28px,2.17vw)!important}}
 html:lang(en) .tile>span:nth-of-type(2){font-size:12px;letter-spacing:-.4px}
 html:lang(ja) .tile>span:nth-of-type(2){font-size:13.5px;letter-spacing:-.5px}
-html:lang(ja) .md>button>span+span{word-break:normal}
+@media (min-width:1081px) and (max-width:1340px){html:lang(ja) .tile>span:nth-of-type(2){font-size:12.5px;letter-spacing:-1.1px}html:lang(en) .tile>span:nth-of-type(2){font-size:11px;letter-spacing:-.8px}}
+@media (min-width:761px){html:lang(ja) .md>button>span+span{word-break:auto-phrase}}
+@media (max-width:760px){html:lang(ja) .md>button>span+span{word-break:normal}}
+@media (min-width:761px){html:lang(en) #time .th{width:146px;font-size:15px}}
+@media (min-width:1081px){html:lang(en) .cr .bx>div:first-child{white-space:normal!important;font-size:22px!important}}
+@media (min-width:1081px) and (max-width:1340px){html:lang(en) .cr .bx>div:first-child{font-size:18px!important}html:lang(ja) .cr .bx>div:first-child,html:lang(ko) .cr .bx>div:first-child{font-size:19px!important}}
 .yl b{white-space:nowrap}
 .td .tx{box-sizing:border-box;padding-right:38px;font-size:14px;line-height:1.4}
+@media (max-width:760px){.cl2 .bt{white-space:normal;justify-content:center;padding:6px 16px}.hero .h1{text-wrap:balance}}
 .pc a,.pc button,.fn a,.pill,.bt,.chip{text-align:center}
 @media (max-width:760px){
 .mt>button>span:nth-child(2){white-space:normal!important;line-height:1.15;padding:0 2px;text-align:center}
@@ -31,14 +40,15 @@ html:lang(ja) .ls button{font-size:13.5px}html:lang(en) .ct{font-size:15px!impor
 
 /* ---------- 報告書、公式頁、網站說明 ---------- */
 .r7,.r1{white-space:normal;line-height:1.25}
-.tm b{white-space:normal}html:lang(en) .tm{max-width:210px}html:lang(en) .tm b{font-size:20px}
+/* 首頁的時間拉桿也叫 .tm、「相關網站」的清單也叫 .rw，所以這裡要寫明是公式（.eq）和報告書表格（.tb）裡面的 */
+.eq .tm b{white-space:normal}html:lang(en) .eq .tm{max-width:210px}html:lang(en) .eq .tm b{font-size:20px}
 .raw td:first-child{white-space:normal}
 /* 24 國的小卡片放不下「Environment」，改成 E、S、G。文字還在，只是看不到 */
 html:lang(en) .l3,html:lang(ja) .l3{gap:15px}html:lang(en) .l3 span,html:lang(ja) .l3 span{font-size:0}
 html:lang(en) .l3 span::after,html:lang(ja) .l3 span::after{content:"E";font-size:14px;line-height:1.3}html:lang(en) .l3 span:nth-child(2)::after,html:lang(ja) .l3 span:nth-child(2)::after{content:"S"}html:lang(en) .l3 span:nth-child(3)::after,html:lang(ja) .l3 span:nth-child(3)::after{content:"G"}
-@media (min-width:1081px),print{html:lang(en) .rw{grid-template-columns:156px minmax(0,1fr) 148px 100px 118px 116px 102px;gap:0 12px}html:lang(ja) .rw{grid-template-columns:140px minmax(0,1fr) 160px 96px 112px 122px 98px}}
-@media screen and (min-width:761px) and (max-width:1080px){html:lang(en) .rw,html:lang(ja) .rw{grid-template-columns:130px minmax(0,1fr) 96px 74px 88px 86px 88px}html:lang(en) .r1,html:lang(ja) .r1{font-size:15px}}
-@media (max-width:760px){html:lang(en) .tm{max-width:none}}
+@media (min-width:1081px),print{html:lang(en) .tb .rw{grid-template-columns:156px minmax(0,1fr) 148px 100px 118px 116px 102px;gap:0 12px}html:lang(ja) .tb .rw{grid-template-columns:140px minmax(0,1fr) 160px 96px 112px 122px 98px}}
+@media screen and (min-width:761px) and (max-width:1080px){html:lang(en) .tb .rw,html:lang(ja) .tb .rw{grid-template-columns:130px minmax(0,1fr) 96px 74px 88px 86px 88px}html:lang(en) .r1,html:lang(ja) .r1{font-size:15px}}
+@media (max-width:760px){html:lang(en) .eq .tm{max-width:none}}
 
 /* ---------- 頁首：外語的字比較長，寬度不夠時先收起次要的字 ---------- */
 @media (min-width:761px) and (max-width:900px){.hd .nm,.hd .sc1>span{display:none}}

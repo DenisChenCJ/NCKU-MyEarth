@@ -88,3 +88,8 @@ html{scroll-padding-top:86px}
 @media (max-width:385px){#hd .nm{display:none}#hd.stuck{gap:4px}#hd.stuck .bt{padding:0 5px;gap:3px}}
 @media (max-width:350px){.hd.stuck .lang,.hd .nm{display:none}}
 @media print{.lang{display:none}}
+
+/* 回到最上面：只有夠寬的電腦畫面才有，放在內容的右邊，不蓋到字 */
+.totop{position:fixed;right:max(8px,calc(50vw - 760px));bottom:20px;z-index:7;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border:3px solid #17344C;border-radius:50%;background:#FFFFFF;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.totop.on{opacity:1;visibility:visible}.totop:hover{background:#FFF3C9}
+@media (max-width:1199px),print{.totop{display:none}}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
