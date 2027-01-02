@@ -8,6 +8,7 @@
 <title>我的地球：數據來源和公式</title>
 <meta name="description" content="升溫、要再蓋多少風車和太陽能板、17 項變好還是變差：每個公式怎麼算、數字從哪裡來，都寫在這一頁。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
@@ -22,64 +23,12 @@
 .tm{align-self:stretch;box-sizing:border-box;min-width:112px;max-width:190px;padding:10px 13px 11px;border-radius:15px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}.tm b{font-size:22px;line-height:1.25;font-weight:400;white-space:nowrap}.tm small{font-size:15px;line-height:1.35}
 .tm.an{background:#FFD34D}
 .sn{display:flex;gap:11px;align-items:flex-start}.sn>i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#17344C;color:#FFFFFF;font-size:17px}
-.st{display:inline-block;padding:1px 11px;border-radius:12px;white-space:nowrap}
+.gr{display:grid;grid-template-columns:170px minmax(0,1fr) 190px 190px 74px;gap:4px 14px;padding:9px 0;border-bottom:1px solid #AEBECB;font-size:16px;line-height:1.5}.gh{border-bottom:3px solid #17344C}
+.st{font-weight:400;display:inline-block;padding:1px 11px;border-radius:12px;white-space:nowrap}
 .br{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;align-items:center;gap:6px 12px;font-size:16px;line-height:1.4}.br>i{height:20px;box-sizing:border-box;border:2px solid #17344C;border-radius:10px;background:#A5C8F3}.br small{grid-column:2/-1;font-size:14px;margin-top:-4px}
-.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.dr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #AEBECB;font-size:16px}.dr span:last-child{white-space:nowrap}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.dr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #AEBECB;font-size:16px}.dr span:last-child{white-space:nowrap}.dr small{display:block;font-size:15px;line-height:1.4;color:#33506A}
 @media (max-width:760px){
 .eq{padding:12px;gap:8px;flex-direction:column}.gp{width:100%}.op{width:24px;text-align:center}.gp:first-child{padding-left:0}.tm{flex:1;max-width:none;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:9px 13px}.tm b{order:2;font-size:20px}.tm small{min-width:0}
-.br{grid-template-columns:minmax(0,1fr) auto}.br>i{grid-column:1/-1;grid-row:2}.br small{grid-column:1/-1;margin-top:0}.dg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<link rel="preload" href="data/energy.json" as="fetch" crossorigin>
-<style>
-html{scroll-padding-top:69px}
-.sx{border-top:3px solid #17344C;padding:26px 24px 32px}.sx:first-child{border-top:0}.sx:nth-child(even){background:#FFF8E3}.sx:nth-child(odd){background:#FFFFFF}.sx.top{background:#BFE7F7}
-.in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.65}.in p{margin:0}
-.in h1{margin:0;font-size:36px;line-height:1.25;font-weight:400}.in h2{margin:0;font-size:29px;line-height:1.3;font-weight:400}.in h3{margin:10px 0 0;font-size:21px;line-height:1.35;font-weight:400}
-.in a:not(.tc){text-decoration:underline;text-underline-offset:3px}
-.pkc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:18px}.pkc select{min-height:48px;padding:0 14px;border:3px solid #17344C;border-radius:24px;background:#FFFFFF;color:#17344C;font-family:inherit;font-size:18px}.pkc select:focus-visible{outline:3px solid #17344C;outline-offset:2px}
-.toc{display:flex;flex-wrap:wrap;gap:8px}.tc{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:2px solid #17344C;border-radius:22px;background:#FFFFFF;font-size:16px}.tc:hover{background:#FFF3C9}
-/* 算式：答案是黃色，其他每一格都寫清楚是什麼 */
-.eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 8px;padding:16px;border:3px solid #17344C;border-radius:22px;background:#E1ECFB}
-.gp{display:flex;align-items:center;gap:8px;min-width:0}.op{flex:none;font-style:normal;font-size:26px;line-height:1}
-.tm{align-self:stretch;box-sizing:border-box;min-width:112px;max-width:190px;padding:10px 13px 11px;border-radius:15px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}.tm b{font-size:22px;line-height:1.25;font-weight:400;white-space:nowrap}.tm small{font-size:15px;line-height:1.35}
-.tm.an{background:#FFD34D}
-.sn{display:flex;gap:11px;align-items:flex-start}.sn>i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#17344C;color:#FFFFFF;font-size:17px}
-.ls{margin:0;padding-left:1.4em}.ls li{margin:3px 0}
-.tb{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.tb th{font-weight:400;text-align:left;padding:8px 12px 8px 0;border-bottom:3px solid #17344C;white-space:nowrap}.tb td{padding:10px 12px 10px 0;border-bottom:1px solid #AEBECB;vertical-align:top}
-.gr{display:grid;grid-template-columns:170px minmax(0,1fr) 190px 190px 74px;gap:4px 14px;padding:9px 0;border-bottom:1px solid #AEBECB;font-size:16px;line-height:1.5}.gh{border-bottom:3px solid #17344C}
-.st{font-weight:400;display:inline-block;padding:1px 11px;border-radius:12px;white-space:nowrap}
-.br{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;align-items:center;gap:6px 12px;font-size:16px;line-height:1.4}.br>i{height:20px;box-sizing:border-box;border:2px solid #17344C;border-radius:10px;background:#A5C8F3}.br small{grid-column:2/-1;font-size:14px;margin-top:-4px}
-.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.dr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #AEBECB;font-size:16px}.dr span:last-child{white-space:nowrap}
-@media (max-width:760px){html{scroll-padding-top:62px}.sx{padding:20px 15px 26px}.in h1{font-size:28px}.in h2{font-size:24px}.in h3{font-size:20px}
-.eq{padding:12px;gap:8px;flex-direction:column}.gp{width:100%}.op{width:24px;text-align:center}.gp:first-child{padding-left:0}.tm{flex:1;max-width:none;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:9px 13px}.tm b{order:2;font-size:20px}.tm small{min-width:0}
-.tb.card thead{display:none}.tb.card tr{display:block;padding:11px 0;border-bottom:1px solid #AEBECB}.tb.card td{display:block;padding:0;border:0}
-.gh{display:none}.gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gr span:nth-child(2){grid-column:1/-1;grid-row:2}.gr span:nth-child(5){grid-column:2;grid-row:1;text-align:right}
-.br{grid-template-columns:minmax(0,1fr) auto}.br>i{grid-column:1/-1;grid-row:2}.br small{grid-column:1/-1;margin-top:0}.dg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<link rel="preload" href="data/energy.json" as="fetch" crossorigin>
-<style>
-html{scroll-padding-top:69px}
-.sx{border-top:3px solid #17344C;padding:26px 24px 32px}.sx:first-child{border-top:0}.sx:nth-child(even){background:#FFF8E3}.sx:nth-child(odd){background:#FFFFFF}.sx.top{background:#BFE7F7}
-.in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.65}.in p{margin:0}
-.in h1{margin:0;font-size:36px;line-height:1.25;font-weight:400}.in h2{margin:0;font-size:29px;line-height:1.3;font-weight:400}.in h3{margin:10px 0 0;font-size:21px;line-height:1.35;font-weight:400}
-.in a:not(.tc){text-decoration:underline;text-underline-offset:3px}
-.pkc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:18px}.pkc select{min-height:48px;padding:0 14px;border:3px solid #17344C;border-radius:24px;background:#FFFFFF;color:#17344C;font-family:inherit;font-size:18px}.pkc select:focus-visible{outline:3px solid #17344C;outline-offset:2px}
-.toc{display:flex;flex-wrap:wrap;gap:8px}.tc{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:2px solid #17344C;border-radius:22px;background:#FFFFFF;font-size:16px}.tc:hover{background:#FFF3C9}
-/* 算式：答案是黃色，其他每一格都寫清楚是什麼 */
-.eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 8px;padding:16px;border:3px solid #17344C;border-radius:22px;background:#E1ECFB}
-.gp{display:flex;align-items:center;gap:8px;min-width:0}.op{flex:none;font-style:normal;font-size:26px;line-height:1}
-.tm{align-self:stretch;box-sizing:border-box;min-width:112px;max-width:190px;padding:10px 13px 11px;border-radius:15px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}.tm b{font-size:22px;line-height:1.25;font-weight:400;white-space:nowrap}.tm small{font-size:15px;line-height:1.35}
-.tm.an{background:#FFD34D}
-.sn{display:flex;gap:11px;align-items:flex-start}.sn>i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#17344C;color:#FFFFFF;font-size:17px}
-.ls{margin:0;padding-left:1.4em}.ls li{margin:3px 0}
-.tb{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.tb th{font-weight:400;text-align:left;padding:8px 12px 8px 0;border-bottom:3px solid #17344C;white-space:nowrap}.tb td{padding:10px 12px 10px 0;border-bottom:1px solid #AEBECB;vertical-align:top}
-.gr{display:grid;grid-template-columns:170px minmax(0,1fr) 190px 190px 74px;gap:4px 14px;padding:9px 0;border-bottom:1px solid #AEBECB;font-size:16px;line-height:1.5}.gh{border-bottom:3px solid #17344C}
-.st{font-weight:400;display:inline-block;padding:1px 11px;border-radius:12px;white-space:nowrap}
-.br{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;align-items:center;gap:6px 12px;font-size:16px;line-height:1.4}.br>i{height:20px;box-sizing:border-box;border:2px solid #17344C;border-radius:10px;background:#A5C8F3}.br small{grid-column:2/-1;font-size:14px;margin-top:-4px}
-.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.dr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #AEBECB;font-size:16px}.dr span:last-child{white-space:nowrap}
-@media (max-width:760px){html{scroll-padding-top:62px}.sx{padding:20px 15px 26px}.in h1{font-size:28px}.in h2{font-size:24px}.in h3{font-size:20px}
-.eq{padding:12px;gap:8px;flex-direction:column}.gp{width:100%}.op{width:24px;text-align:center}.gp:first-child{padding-left:0}.tm{flex:1;max-width:none;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:9px 13px}.tm b{order:2;font-size:20px}.tm small{min-width:0}
-.tb.card thead{display:none}.tb.card tr{display:block;padding:11px 0;border-bottom:1px solid #AEBECB}.tb.card td{display:block;padding:0;border:0}
 .gh{display:none}.gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gr span:nth-child(2){grid-column:1/-1;grid-row:2}.gr span:nth-child(5){grid-column:2;grid-row:1;text-align:right}
 .br{grid-template-columns:minmax(0,1fr) auto}.br>i{grid-column:1/-1;grid-row:2}.br small{grid-column:1/-1;margin-top:0}.dg{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -94,7 +43,7 @@ html{scroll-padding-top:69px}
 <h1>數據來源和公式</h1>
 <p>這個網站的每一個數字，都是用公開的免費資料算出來的。公式怎麼算、數字從哪裡來，都寫在這一頁。</p>
 <div class="pkc"><label for="who">用哪一個國家當例子？</label><select id="who" :value="{{ k }}" @change="pick"><x-for each="list" as="q"><option :value="{{ q.i }}">{{ q.n }}</option></x-for></select><span>下面的算式都會換成它的數字</span></div>
-<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#warm">升溫怎麼算</a><a class="tc" href="#good">怎樣算過得好</a><a class="tc" href="#sdg">17 項變好還是變差</a><a class="tc" href="#build">要再蓋多少才夠</a><a class="tc" href="#mix">怎麼分配最快蓋好</a><a class="tc" href="#star">誰是資優生</a><a class="tc" href="#report">報告書的結論</a><a class="tc" href="#hand">要靠人更新的東西</a><a class="tc" href="#data">自動更新的資料</a><a class="tc" href="#limit">沒有算到的事</a></nav>
+<nav class="toc" aria-label="這一頁有什麼"><a class="tc" href="#warm">升溫怎麼算</a><a class="tc" href="#good">怎樣算過得好</a><a class="tc" href="#sdg">17 項變好還是變差</a><a class="tc" href="#build">要再蓋多少才夠</a><a class="tc" href="#mix">怎麼分配最快蓋好</a><a class="tc" href="#star">誰是資優生</a><a class="tc" href="#report">報告書的結論</a><a class="tc" href="#hand">要靠人更新的東西</a><a class="tc" href="#data">自動更新的資料</a><a class="tc" href="#limit">資料的限制</a></nav>
 </div></section>
 
 <section class="sx" id="warm"><div class="in">
@@ -205,14 +154,17 @@ html{scroll-padding-top:69px}
 <section class="sx" id="data"><div class="in">
 <h2>自動更新的資料</h2>
 <p>電腦每週一凌晨會去抓最新的資料，最近一次是 {{ when }}（台灣時間），一共 {{ rows }} 筆。抓不到或數字看起來不對的時候，會先沿用上一次的資料。</p>
-<x-for each="groups" as="g"><h3>{{ g.t }}</h3><div class="dg"><x-for each="g.rows" as="r"><div class="dr"><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><span>{{ r.y }}<x-if test="r.old">（沿用上次）</x-if></span></div></x-for></div></x-for>
+<x-for each="groups" as="g"><h3>{{ g.t }}</h3><div class="dg"><x-for each="g.rows" as="r"><div class="dr"><div><a :href="{{ r.href }}" target="_blank" rel="noopener">{{ r.n }}</a><small>{{ r.by }}</small></div><span>{{ r.y }}<x-if test="r.old">（沿用上次）</x-if></span></div></x-for></div></x-for>
 <h3>其他來源</h3>
-<ul class="ls"><li>各國的煤、石油、天然氣、核能和再生能源：<a href="https://github.com/owid/energy-data" target="_blank" rel="noopener">Our World in Data 能源資料庫</a></li><li>各種燃料排的碳，以及連進口商品一起算的排碳：<a href="https://github.com/owid/co2-data" target="_blank" rel="noopener">Our World in Data 排碳資料庫</a></li><li>各國的溫室氣體來自哪些部門：<a href="https://climatetrace.org" target="_blank" rel="noopener">Climate TRACE</a></li><li>地圖：<a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>，再改畫成圓圓的樣子</li></ul>
-<p>上面兩份清單的資料都來自 <a href="https://ourworldindata.org" target="_blank" rel="noopener">Our World in Data</a>，採 CC BY 授權。有些資料是其他機構做的，原本的單位寫在每個連結的頁面裡。全部資料整理好的檔案，可以在<a href="https://github.com/DenisChenCJ/NCKU-MyEarth/releases/tag/data" target="_blank" rel="noopener">這裡下載</a>。</p>
+<ul class="ls"><li>各國的煤、石油、天然氣、核能和再生能源：<a href="https://github.com/owid/energy-data" target="_blank" rel="noopener">Our World in Data 能源資料庫</a>，原始資料來自 {{ byEnergy }}</li><li>各種燃料排的碳，以及連進口商品一起算的排碳：<a href="https://github.com/owid/co2-data" target="_blank" rel="noopener">Our World in Data 排碳資料庫</a>，原始資料來自 {{ byCo2 }}</li><li>各國的溫室氣體來自哪些部門：<a href="https://climatetrace.org" target="_blank" rel="noopener">Climate TRACE</a></li><li>地圖：<a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>，再改畫成圓圓的樣子</li></ul>
+<p>每一項資料下面寫的，是原本做這份資料的單位。我們透過 <a href="https://ourworldindata.org" target="_blank" rel="noopener">Our World in Data</a> 拿到整理好的版本。能不能轉載、能不能用來賺錢，每個單位的規定不一樣，都列在<a href="terms.html#data">使用與授權</a>。全部資料整理好的檔案，可以在<a href="https://github.com/DenisChenCJ/NCKU-MyEarth/releases/tag/data" target="_blank" rel="noopener">這裡下載</a>，下載以後也要照這些規定使用。</p>
 </div></section>
 
 <section class="sx" id="limit"><div class="in">
-<h2>沒有算到的事</h2>
+<h2>資料的限制，和沒有算到的事</h2>
+<h3>資料本身的限制</h3>
+<ul class="ls"><li>很多數字是估計出來的，不是一個一個數出來的。例如吃不飽的人、失業率和 PM2.5，都是各單位用調查、衛星和模型推算的。</li><li>清廉分數問的是專家和企業人士的看法，不是真的去數有多少貪污案件。</li><li>17 項目標，每一項只選一個數字來代表。這個數字變好，不代表整個目標都變好。</li><li>有些國際資料沒有收錄台灣，所以台灣有幾項目前沒有數字。</li></ul>
+<h3>我們沒有算到的事</h3>
 <ul class="ls"><li>升溫只算二氧化碳，沒有算甲烷等其他溫室氣體，所以實際可能更熱。</li><li>沒有算以後用電會增加多少，也沒有算電池、電網要蓋多少。</li><li>沒有算製造風車、太陽能板和核電廠時排的碳。</li><li>全國平均看不出城市和鄉下、有錢人和窮人的差別。</li><li>所有「要再蓋多少」都是粗略的估計，用來比較大小，不能拿來做工程規劃。</li></ul>
 </div></section>
 </main>

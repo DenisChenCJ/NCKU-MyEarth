@@ -43,7 +43,10 @@ const SHEETS = pic(800, 200, P('M0 0H800V200H0Z', '#EAF6EC') + sheet(150, 104, -
 const hot = (t, face) => pic(800, 200, P('M0 0H800V200H0Z', '#BFE7F7') + at(250, 100, 1, earth(62, face)) + ink(P('M397 36A15 15 0 0 1 427 36V122A27 27 0 1 1 397 122Z', '#FFFFFF') + '<circle cx="412" cy="143" r="14" fill="#FF7F5C"></circle>' + `<path d="M412 138V${(128 - Math.min(4, t) * 22).toFixed(0)}" stroke="#FF7F5C" stroke-width="9"></path>`, 4.5) + `<text x="468" y="124" font-size="76" fill="${INK}">+${t.toFixed(1)}°C</text>`);
 const desk = ink(P('M14 138H286V150H14Z', '#E0A569') + P('M34 150V168M266 150V168', 'none'));
 const pc = (x, tint) => at(x, 138, 1, ink(P('M-27 0V-34H27V0Z', tint) + P('M-34 0H34', 'none', 5)));
-const TEAM = at(40, 46, 2, who(happy[9])) + at(178, 46, 2, who(happy[22])) + at(150, 52, 1, earth(30, FACES[0])) + pc(80, '#FFD34D') + pc(218, '#8FD6AC') + desk + at(118, 14, 0.42, P(heart, '#FF8FB4')) + at(184, 18, 0.34, P(heart, '#FF8FB4'));
+// Claude 畫成一台小機器人，和 Denis 坐在一起
+const robot = ink(P('M7 47C7 29 33 29 33 47Z', '#E3DAF7') + P('M20 7V0', 'none') + '<circle cx="20" cy="0" r="2.6" fill="#FFD34D"></circle><rect x="5" y="7" width="30" height="24" rx="9" fill="#F9C39F"></rect>', 2.4)
+  + `<circle cx="14.5" cy="18" r="2.2" fill="${INK}"></circle><circle cx="25.5" cy="18" r="2.2" fill="${INK}"></circle><ellipse cx="10.5" cy="23" rx="2.4" ry="1.5" fill="#FF9DB8"></ellipse><ellipse cx="29.5" cy="23" rx="2.4" ry="1.5" fill="#FF9DB8"></ellipse>` + ink(P('M16.5 22.5q3.5 4 7 0', 'none'), 2);
+const TEAM = at(40, 46, 2, who(happy[9])) + at(178, 46, 2, robot) + at(150, 52, 1, earth(30, FACES[0])) + pc(80, '#FFD34D') + pc(218, '#8FD6AC') + desk + at(118, 14, 0.42, P(heart, '#FF8FB4')) + at(184, 18, 0.34, P(heart, '#FF8FB4'));
 
 // ---- 感謝名單
 const pick = (names, list) => names.map((n) => list.find((r) => r[0] === n)).map(([n, href]) => ({ n, href }));

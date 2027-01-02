@@ -33,7 +33,9 @@ def main():
     a = a.parse_args()
     text = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(HERE, "../site/js/people.js")) + glob.glob(os.path.join(HERE, "../site/js/sites.js"))))
     videos = sorted(set(re.findall(r"\['([A-Za-z0-9_-]{11})',", text)))
-    sites = sorted(set(re.findall(r"'(https://[^'\s]+)'", text)))
+    with open(os.path.join(HERE, "licences.json"), encoding="utf-8") as f:
+        rules = [r["href"] for g in json.load(f)["groups"] for r in g["rows"]]  # 各單位寫授權的網頁
+    sites = sorted(set(re.findall(r"'(https://[^'\s]+)'", text) + rules))
     ask = ["https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v for v in videos]
     with cf.ThreadPoolExecutor(16) as pool:
         got = list(pool.map(code, ask + sites))

@@ -8,6 +8,7 @@
 <title>我的地球：網站說明</title>
 <meta name="description" content="感謝提供資料的單位，說明我們為什麼做這個網站、它有什麼價值，以及老師可以怎麼用。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
@@ -122,20 +123,19 @@
 
 <section class="sx" id="faq"><div class="in">
 <h2>常見問題</h2>
-<dl class="qa"><div><dt><span>網站打不開怎麼辦？</span></dt><dd><p>請改用備用網址，內容完全一樣。先把兩個網址都存起來，就不怕找不到：</p><p><a href="https://black-cliff-0bbbfa200.5.azurestaticapps.net/">https://black-cliff-0bbbfa200.5.azurestaticapps.net</a><br>備用：<a href="https://denischencj.github.io/NCKU-MyEarth/">https://denischencj.github.io/NCKU-MyEarth/</a></p><p>這個網站放在免費的主機，每個月能送出去的資料有上限。平常離上限很遠，但是如果有一個月來看的人特別多，網站可能會先停下來。</p></dd></div>
-<div><dt><span>資料多久更新一次？</span></dt><dd>每週一凌晨，電腦會自動去抓最新的資料，檢查有沒有不對勁，再重新計算、重新寫報告。最近一次更新是 {{ date }}，一共檢查了 {{ series }} 項資料。少數查不到免費資料的數字由人來更新，列在<a href="sources.html#hand">這張清單</a>。</dd></div>
+<dl class="qa"><div><dt><span>資料多久更新一次？</span></dt><dd>每週一凌晨，電腦會自動去抓最新的資料，檢查有沒有不對勁，再重新計算、重新寫報告。最近一次更新是 {{ date }}，一共檢查了 {{ series }} 項資料。少數查不到免費資料的數字由人來更新，列在<a href="sources.html#hand">這張清單</a>。</dd></div>
 <div><dt><span>為什麼數字和上次看到的不一樣？</span></dt><dd>各國常常會修正以前的統計，所以同一年的數字也可能改變。引用的時候，記得寫上你看到的日期。</dd></div>
 <div><dt><span>2050 年的數字是預言嗎？</span></dt><dd>不是。那是「如果大家一直這樣做，會變成怎樣」的推算。只要做法改變，結果就會不一樣，這也是「換」和「調」想讓你看到的事。</dd></div>
 <div><dt><span>為什麼只有 24 個國家？</span></dt><dd>我們先放資料比較齊全、各大洲都有的國家，以後會再增加。「整個地球」的數字，用的是各單位算好的全世界統計。</dd></div>
-<div><dt><span>發現錯誤要告訴誰？</span></dt><dd>請到 <a href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a>告訴我們，或寄信到 <a :href="mailto:{{ mail }}">{{ mail }}</a>。請附上是哪一頁、哪一個數字，我們會更快找到。</dd></div></dl>
+<div><dt><span>發現錯誤要告訴誰？</span></dt><dd>請寄信到 <a :href="mailto:{{ mail }}">{{ mail }}</a>，附上是哪一頁、哪一個數字，我們會更快找到。</dd></div></dl>
 </div></section>
 
 <section class="sx" id="who"><div class="in">
 <h2>這是誰做的</h2>
 <div class="wo"><div>
-<p>這是國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的學生作品。我們決定要做什麼、挑選資料，再一頁一頁看過、一次一次修改。Claude 幫我們查資料、畫圖和寫程式。</p>
+<p>這是 Denis 在國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的個人期末報告，由 Denis 和 Claude 一起完成。Denis 決定要做什麼、挑選資料，再一頁一頁看過、一次一次修改。Claude 負責查資料、畫圖和寫程式。</p>
 <p>聯合國的第 4 項目標是「優質教育」。把看不懂的數據，變成每個人都能動手玩的地球，是我們現在做得到的一件事。如果你玩完以後，也想把它分享給一個朋友，這個網站就有價值了。</p>
-<div class="ct"><a class="pill" href="index.html">開始玩</a><a class="pill" style="background: #FFFFFF" href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a><a class="pill" style="background: #FFFFFF" :href="mailto:{{ mail }}">寫信給我們</a></div>
+<div class="ct"><a class="pill" href="index.html">開始玩</a><a class="pill" style="background: #FFFFFF" href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a></div>
 </div><svg viewBox="0 0 300 170" aria-hidden="true" :html="{{ team }}"></svg></div>
 </div></section>
 </main>

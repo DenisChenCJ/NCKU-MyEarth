@@ -6,8 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <title>我的地球：使用與授權</title>
-<meta name="description" content="歡迎拿來上課、寫作業和分享。這一頁寫明怎麼註明出處，以及資料和圖片是誰的。">
+<meta name="description" content="歡迎拿來上課、寫作業和分享。這一頁寫明授權、怎麼寫出處，以及每一種外部資料是誰的、有什麼規定。">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
@@ -15,6 +16,8 @@
 <link rel="stylesheet" href="doc.css">
 <style>
 .qt{margin:0;padding:14px 18px;border-left:6px solid #FFD34D;background:#F4F8FB;font-size:17px;line-height:1.7;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.own{table-layout:fixed}.own th:nth-child(1){width:27%}.own th:nth-child(2){width:33%}.own i{font-style:normal;padding:1px 9px;border-radius:10px;background:#E1ECFB}
+@media (max-width:760px){.own td:nth-child(2){color:#33506A}.own td:last-child{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -25,48 +28,49 @@
 <main>
 <section class="sx top"><div class="in">
 <h1>使用與授權</h1>
-<p>歡迎拿這個網站來上課、寫作業、做簡報，或分享給朋友。只要記得寫上出處。</p>
+<p>歡迎拿這個網站來上課、寫作業、做簡報，或分享給朋友。寫上出處，不拿去賺錢，就不用先問我們。</p>
 <p>從 2027 年 1 月 2 日開始適用。</p>
 </div></section>
 
-<section class="sx"><div class="in">
-<h2>這是誰做的</h2>
-<p>這是國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的學生作品，不是成功大學、聯合國或其他單位的官方網站。網站上的內容，也沒有請這些單位審查過。</p>
+<section class="sx" id="own"><div class="in">
+<h2>我們做的內容，採用創用 CC 授權</h2>
+<p>網站上的文字、插畫、圖表和報告書，採用<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC「姓名標示─非商業性 4.0 國際」（CC BY-NC 4.0）</a>授權。意思是：</p>
+<div class="g3"><div class="gc"><h3 style="border-color: #8FD6AC">你可以</h3><ul class="ls"><li>複製、列印，和別人分享。</li><li>放進課堂、作業、簡報和報告。</li><li>修改它，做成自己的版本。</li></ul></div>
+<div class="gc"><h3 style="border-color: #FFD34D">你要做到</h3><ul class="ls"><li>寫上出處，附上授權的連結。</li><li>改過的話，寫清楚改了什麼。</li><li>不要讓人以為我們替你的作品掛保證。</li></ul></div>
+<div class="gc"><h3 style="border-color: #FF9A7F">你不可以</h3><ul class="ls"><li>用來賺錢，例如放進要賣的書、商品或廣告。</li><li>把下面「別人的東西」當成我們授權給你的。</li></ul></div></div>
+<p>網站的程式碼不包含在這個授權裡，因為創用 CC 不適合用在程式。程式碼公開放在 <a href="https://github.com/DenisChenCJ/NCKU-MyEarth" target="_blank" rel="noopener">GitHub</a> 讓大家看，想拿去用請先問我們。</p>
 <h2>怎麼寫出處</h2>
 <p>數字每週會更新，所以請寫上你看到的資料日期。可以直接複製這一句：</p>
-<p class="qt">我的地球，成功大學 Smart Technology and Sustainable Living 課程作品，資料更新日期 {{ date }}，https://black-cliff-0bbbfa200.5.azurestaticapps.net</p>
-<p>如果你用的是某一個數字，最好也寫上原本的資料來源。每個數字的來源都在<a href="sources.html">數據來源和公式</a>。</p>
-<h2>想拿來賣或大量改作</h2>
-<p>想放進要賣的書或商品、或大量修改以後再發表，請先和我們聯絡。可以到 <a href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a>，或寄信到 <a :href="mailto:{{ mail }}">{{ mail }}</a>。</p>
+<p class="qt">「我的地球」，Denis 和 Claude 製作，資料更新日期 {{ date }}，https://denischencj.github.io/NCKU-MyEarth/ ，採用 CC BY-NC 4.0 授權（https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant）</p>
+<p>如果你用的是某一個數字，也請寫上原本的單位，例如「原始資料：世界銀行」。每個數字是哪個單位做的，寫在<a href="sources.html#data">數據來源和公式</a>。</p>
 </div></section>
 
-<section class="sx"><div class="in">
+<section class="sx" id="data"><div class="in">
 <h2>別人的東西，照別人的規定</h2>
-<p>網站上有些東西不是我們做的。想單獨拿出來用，要照原本的授權。</p>
-<table class="tb card"><thead><tr><th>內容</th><th>誰的</th><th>怎麼用</th></tr></thead><tbody>
-<tr><td>大部分的統計資料</td><td><a href="https://ourworldindata.org/faqs" target="_blank" rel="noopener">Our World in Data</a></td><td>他們自己整理的採 CC BY，寫出處就能用。其他單位提供的資料，要看那個單位的規定</td></tr>
-<tr><td>各國哪些部門排最多溫室氣體</td><td><a href="https://climatetrace.org/terms" target="_blank" rel="noopener">Climate TRACE</a></td><td>CC BY 4.0，寫出處就能用。少數外部資料另有規定</td></tr>
+<p>這些東西不是我們做的，所以不包含在上面的授權裡。想單獨拿出來用，要照原本單位的規定。</p>
+<p>我們只把它們用在這個免費、沒有廣告的教學網站：把數字拿來比較、換算、畫成圖，沒有更改原本的數字，也沒有拿來賣。單位列在這裡，不代表他們支持或審查過這個網站。</p>
+<x-for each="rules" as="g"><h3>{{ g.t }}</h3><table class="tb card own"><thead><tr><th>誰的</th><th>我們用在哪裡</th><th>授權和規定</th></tr></thead><tbody :html="{{ g.rows }}"></tbody></table></x-for>
+<h3>不是統計資料的東西</h3>
+<table class="tb card own"><thead><tr><th>內容</th><th>誰的</th><th>授權和規定</th></tr></thead><tbody>
 <tr><td>地圖的原始形狀</td><td><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></td><td>公眾領域，任何人都能用</td></tr>
-<tr><td>圓圓的字型「jf open 粉圓」</td><td><a href="https://github.com/justfont/open-huninn-font" target="_blank" rel="noopener">justfont</a></td><td>SIL 開放字型授權（OFL 1.1），可以免費使用</td></tr>
+<tr><td>圓圓的字型「jf open 粉圓」</td><td><a href="https://github.com/justfont/open-huninn-font" target="_blank" rel="noopener">justfont</a></td><td>SIL 開放字型授權 1.1，可以免費使用</td></tr>
 <tr><td>演講影片</td><td>講者和主辦單位</td><td>我們只放連結，沒有重新上傳</td></tr>
-<tr><td>單位的名稱和商標</td><td>各個單位</td><td>我們只寫名稱，沒有放他們的商標。列出來不代表他們支持這個網站</td></tr>
+<tr><td>報告和論文裡的數字</td><td>IPCC、台灣政府和研究人員</td><td>只引用少數幾個數字，出處列在<a href="sources.html#hand">要靠人更新的東西</a></td></tr>
+<tr><td>單位的名稱</td><td>各個單位</td><td>只寫名稱，沒有放他們的商標</td></tr>
 </tbody></table>
-<h2>圖和程式</h2>
-<p>網站上的地球、人物、建築和小圖都是我們和 Claude 一起畫的。程式和整理好的資料，公開放在 <a href="https://github.com/DenisChenCJ/NCKU-MyEarth" target="_blank" rel="noopener">GitHub</a>。</p>
 </div></section>
 
-<section class="sx"><div class="in">
+<section class="sx" id="care"><div class="in">
 <h2>用這些數字的時候要注意</h2>
-<ul class="ls"><li>這是拿來學習的網站。2050 年的升溫、要蓋多少風車，都是簡單的估計，不能拿來做工程、投資或政策的決定。</li><li>資料會修正。同一個國家、同一年的數字，下週可能會有一點不一樣。</li><li>每個國家調查的年份和方法不完全一樣，有些數字不能直接比。</li><li>地圖是插畫。形狀都簡化過，有些小島沒有畫出來，不能拿來量距離或當成正式的國界圖。</li><li>我們會盡量檢查，但是不能保證完全沒有錯。看到不對的地方，請到 <a href="https://denischencj.github.io/" target="_blank" rel="noopener">Denis 的網站</a>告訴我們，或寄信到 <a :href="mailto:{{ mail }}">{{ mail }}</a>。</li></ul>
-<h2>網站有時候可能打不開</h2>
-<p>這個網站放在免費的主機，每個月能送出去的資料有上限。平常離上限很遠。如果有一個月來看的人特別多，網站可能會先停下來，所以我們不能保證隨時都打得開。</p>
-<p>打不開的時候，請改用備用網址，內容完全一樣：<a href="https://denischencj.github.io/NCKU-MyEarth/">https://denischencj.github.io/NCKU-MyEarth/</a></p>
+<ul class="ls"><li>這是課程的個人期末報告，不是成功大學、聯合國或其他單位的官方網站。要寫正式的報告，請回到原本的單位查數字。</li><li>這些數字適合拿來認識世界、比較大小、開始討論。2050 年的升溫、要蓋多少風車，都是簡單的估計，不能拿來做工程、投資或政策的決定。</li><li>資料會修正。同一個國家、同一年的數字，下週可能會有一點不一樣。</li><li>每個國家調查的年份和方法不完全一樣，有些數字不能直接比。</li><li>地圖是插畫。形狀都簡化過，有些小島沒有畫出來，不能拿來量距離或當成正式的國界圖。</li><li>我們會盡量檢查，但是不能保證完全沒有錯。網站放在免費的主機，也不能保證隨時都打得開。</li></ul>
+<h2>什麼時候要找我們</h2>
+<p>想用在商業用途、想使用程式碼、看到不對的地方，或你是資料的主人，覺得我們用得不對，都請寄信到 <a :href="mailto:{{ mail }}">{{ mail }}</a>。</p>
 </div></section>
 </main>
 <footer class="ft"><div class="fw"><x-part name="links"></x-part></div>
 <x-part name="end"></x-part>
 </footer>
 </template>
-<script type="module" src="js/plain.js"></script>
+<script type="module" src="js/terms.js"></script>
 </body>
 </html>

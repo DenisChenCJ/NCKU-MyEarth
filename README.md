@@ -1,11 +1,10 @@
 # 我的地球
 
-把公開的環境、社會和經濟資料，做成看得懂、可以動手玩的地球。這是成功大學的課程作品。
+把公開的環境、社會和經濟資料，做成看得懂、可以動手玩的地球。
 
-- 網站：<https://black-cliff-0bbbfa200.5.azurestaticapps.net>
-- 備用網址：<https://denischencj.github.io/NCKU-MyEarth/>
+網站：<https://denischencj.github.io/NCKU-MyEarth/>
 
-為什麼做這個網站、老師可以怎麼用，寫在[網站說明](https://black-cliff-0bbbfa200.5.azurestaticapps.net/guide.html)。發現錯誤，請到 [Denis 的網站](https://denischencj.github.io/)告訴我們。
+這是 Denis 在國立成功大學「Smart Technology and Sustainable Living（115-1）」課程的個人期末報告，由 Denis 和 Claude 一起完成。為什麼做、老師可以怎麼用、發現錯誤要告訴誰，都寫在[網站說明](https://denischencj.github.io/NCKU-MyEarth/guide.html)。
 
 ## 資料怎麼更新
 
@@ -16,17 +15,14 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 3. 存檔，並記下這次檢查的時間和結果。
 4. 算出網頁上要用的數字。算出來不合理就停下來，網站維持上一版。
 5. 檢查學者的影片和相關網站還在不在。影片下架時，網頁會自動標示。
-6. 把網站放到上面兩個網址。
+6. 更新網站。同樣的內容也會放一份到 [Azure](https://black-cliff-0bbbfa200.5.azurestaticapps.net)。
 
 ## 網站會不會用到上限
 
-網站放在 Azure 的免費方案，每個月最多送出 100 GB，超過以後[網站會停下來](https://azure.microsoft.com/en-us/pricing/details/app-service/static/)。同一個 Azure 帳號（訂閱）裡的其他免費網站，會一起算在這 100 GB 裡。
+一般上課和分享離上限很遠。一個人把七頁全部看過一次，大約用 0.5 MB，所以 100 GB 大約夠 20 萬人次。
 
-一個人把七頁全部看過一次，大約用 0.5 MB，所以 100 GB 大約夠 20 萬人次。一般上課和分享離上限很遠。
-
-- 分享網站的時候，把上面兩個網址都寫上去。兩邊的內容一樣，也會一起更新。
-- Azure 停下來的時候，網站裡的說明也看不到，所以要靠分享時附上的備用網址。
-- 備用網址放在 GitHub Pages，[每個月也是 100 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)，但是比較有彈性，不是一到就停。
+- GitHub Pages：[每個月建議不要超過 100 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)，比較有彈性，不是一到就停。
+- Azure 免費方案：每個月最多 100 GB，[超過以後會停下來](https://azure.microsoft.com/en-us/pricing/details/app-service/static/)。同一個帳號（訂閱）裡的其他免費網站，會一起算。
 
 ## 哪些要靠人更新
 
@@ -41,6 +37,7 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 | 發生戰爭或危機、不能當成榜樣的國家 | 每半年 | `scripts/build.py` 的 `CRISIS`、`NOT_A_MODEL`、`NOT_HERE` |
 | 學者的職稱、新的影片和網站 | 每半年 | `site/js/people.js`、`site/js/sites.js` |
 | 資優生「為什麼做得到」 | 每年，或名單換人的時候 | `scripts/build.py` 的 `STORY` |
+| 外部資料的授權有沒有改 | 每年 | `scripts/licences.json` |
 | 2030 年的目標 | 2030 年年底 | `scripts/build.py` 的 `TARGETS` |
 
 完整的清單在 [scripts/manual.json](scripts/manual.json)，規則只有三條：
@@ -60,6 +57,9 @@ GitHub 每週一凌晨（台灣時間）會自動執行一次：
 | [data/home.json](data/home.json)、[data/energy.json](data/energy.json)、[data/report.json](data/report.json) | 首頁、能源頁和報告書用的數字。報告書的結論由規則算出來，不是人寫的 |
 | [data/check.json](data/check.json) | 每一項資料的最新年份，以及這次有沒有沿用舊資料 |
 | [data/manual.json](data/manual.json)、[data/links.json](data/links.json) | 要靠人更新的清單，以及影片和網站的檢查結果 |
+| [data/licences.json](data/licences.json) | 每一項資料是哪個單位做的，以及授權和規定 |
+
+這些檔案裡有其他單位的資料，使用前請先看最下面的「授權」。
 
 例如，查台灣每人一年排多少二氧化碳：
 
@@ -92,12 +92,15 @@ python3 -m http.server 8000 --directory site
 | `scripts/update.py` | 抓資料、檢查、存成 SQLite |
 | `scripts/build.py` | 從 SQLite 算出網頁用的數字 |
 | `scripts/manual.json` | 要靠人更新的數字，還有下次什麼時候要看 |
+| `scripts/licences.json` | 外部資料是誰的、有什麼規定。加了新資料，也要在這裡寫上單位，不然更新會停下來 |
 | `scripts/links.py` | 檢查影片和網站還在不在 |
 | `scripts/make_map.py` | 產生地球的地圖，平常不用執行 |
 | `site/` | 網頁，不用安裝任何套件 |
 
-## 資料來源
+## 授權
 
-- [Our World in Data](https://ourworldindata.org)：能源、排碳、健康、教育等指標。Our World in Data 的資料採 CC BY 授權，但其中有些來自其他機構，使用前請看各圖表頁的說明。
-- [Climate TRACE](https://climatetrace.org)：各國各部門的溫室氣體排放。
-- [Natural Earth](https://www.naturalearthdata.com)：地圖，公眾領域。
+- 我們做的文字、插畫、圖表和報告書：[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant)。寫上出處就可以分享和修改，不能用在商業用途。
+- 外部資料：照原本單位的規定。大多寫上出處就能用；聯合國環境署、UNICEF、國際透明組織等單位另有條件，全部列在[使用與授權](https://denischencj.github.io/NCKU-MyEarth/terms.html#data)。
+- 程式碼：不包含在 CC BY-NC 4.0 裡，目前只開放閱讀。
+
+完整的範圍寫在 [LICENSE.md](LICENSE.md)。

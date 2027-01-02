@@ -1,4 +1,4 @@
-// 只有文字的頁面：隱私權聲明、使用與授權
+// 只有文字的頁面：隱私權聲明
 import { mount, load } from './page.js';
 import { NAMES } from './names.js';
 

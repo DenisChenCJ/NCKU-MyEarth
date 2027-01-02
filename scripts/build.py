@@ -10,6 +10,8 @@ import argparse, datetime as dt, json, os, sqlite3, sys
 # ---------- 要靠人更新的數字，都寫在 manual.json ----------
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "manual.json"), encoding="utf-8") as f:
     MANUAL = json.load(f)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "licences.json"), encoding="utf-8") as f:
+    LICENCES = json.load(f)  # 外部資料的單位和授權
 HAND = {q["id"]: q["v"] for q in MANUAL["numbers"]}
 BEST, LOW, HIGH = (HAND["heat"][k] for k in ("best", "low", "high"))  # 每多排 1 兆噸 CO₂ 升溫幾度
 TURBINE = HAND["wind"]["yi"] * 1e8 / HAND["wind"]["count"]            # 一支大風車一年發幾度
@@ -573,6 +575,17 @@ def manual(date):
     return dict(date=date, numbers=numbers, words=words)
 
 
+def licences(names):
+    """外部資料是誰的、怎麼規定。每一項資料都要查得到單位，少了就停下來。"""
+    groups, owners = LICENCES["groups"], LICENCES["series"]
+    known = {r["id"]: r["n"] for g in groups for r in g["rows"]}
+    owner = lambda name: owners.get(name) or owners.get(name.split(":")[0] + ":")
+    bad = ["%s 沒有寫是哪個單位的（改 scripts/licences.json）" % n for n in names if not owner(n)]
+    bad += ["licences.json 沒有 %s 這個單位" % i for ids in owners.values() for i in ids if i not in known]
+    bad += ["%s 沒有用在任何資料" % n for i, n in known.items() if not any(i in ids for ids in owners.values())]
+    return dict(groups=groups, by={n: [known[i] for i in ids] for n, ids in owners.items()} if not bad else {}), bad
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--db", default="earth.sqlite")
@@ -584,11 +597,12 @@ def main():
             a.date = json.load(f)["checked_at_taipei"][:10]
     site = Site(Data(a.db), dt.date.fromisoformat(a.date))
     home, energy, report = site.home(), site.energy(), site.report()
-    bad = check(home, energy, report)
+    rules, missing = licences(sorted(site.d.s))
+    bad = check(home, energy, report) + missing
     if bad:
         print("::error::網站的數字沒過檢查：" + "；".join(bad[:10]))
         return 1
-    for name, body in (("home", home), ("energy", energy), ("report", report), ("manual", manual(a.date))):
+    for name, body in (("home", home), ("energy", energy), ("report", report), ("manual", manual(a.date)), ("licences", rules)):
         path = os.path.join(a.out, name + ".json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(body, f, ensure_ascii=False, separators=(",", ":"))

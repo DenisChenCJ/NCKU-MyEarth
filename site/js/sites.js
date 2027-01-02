@@ -6,6 +6,7 @@ export const DATA = [
     ['Global Carbon Budget', 'https://globalcarbonbudget.org/', '每個國家一年排多少二氧化碳'],
     ['英國氣象局 HadCRUT5', 'https://www.metoffice.gov.uk/hadobs/hadcrut5/', '1850 年到現在，地球變熱了多少'],
     ['英國能源學會', 'https://www.energyinst.org/statistical-review', '各國燒掉多少煤、石油和天然氣'],
+    ['美國能源資訊署（EIA）', 'https://www.eia.gov/', '各國每個人用掉多少能源'],
     ['Ember', 'https://ember-energy.org/', '各國的電從哪裡來'],
     ['國際再生能源總署（IRENA）', 'https://www.irena.org/', '各國蓋了多少風車和太陽能板'],
     ['SatPM', 'https://www.satpm.org/', '用衛星估計各國空氣裡的 PM2.5'],
@@ -17,6 +18,7 @@ export const DATA = [
     ['世界銀行貧窮與不平等平台', 'https://pip.worldbank.org/', '有多少人赤貧，貧富差距多大'],
     ['世界銀行資料庫', 'https://data.worldbank.org/', '有多少人用得到電'],
     ['聯合國世界人口推估', 'https://population.un.org/wpp/', '每個國家有多少人，能活到幾歲'],
+    ['Human Mortality Database', 'https://www.mortality.org/', '各國的人能活到幾歲'],
     ['聯合國兒童死亡率推估小組', 'https://childmortality.org/', '有多少孩子活不到 5 歲'],
     ['聯合國教科文組織統計所', 'https://uis.unesco.org/', '有多少人識字、讀完國中'],
     ['世界衛生組織和聯合國兒童基金會（JMP）', 'https://washdata.org/', '有多少人喝得到安全的水'],
@@ -69,9 +71,9 @@ export const MORE = [
 export const TOOLS = [
   ['jf open 粉圓', 'https://github.com/justfont/open-huninn-font', '網站用的圓圓字型，justfont 免費開放大家使用'],
   ['Natural Earth', 'https://www.naturalearthdata.com/', '地球上的地圖，再改畫成圓圓的樣子'],
-  ['GitHub', 'https://github.com/DenisChenCJ/NCKU-MyEarth', '放程式和資料的地方，也負責每週自動更新'],
-  ['Microsoft Azure', 'https://azure.microsoft.com/zh-tw/products/app-service/static', '放這個網站的主機'],
-  ['Claude', 'https://www.anthropic.com/', '和我們一起畫圖、寫程式的 AI'],
+  ['GitHub', 'https://github.com/DenisChenCJ/NCKU-MyEarth', '放這個網站、程式和資料的地方，也負責每週自動更新'],
+  ['Microsoft Azure', 'https://azure.microsoft.com/zh-tw/products/app-service/static', '同樣的內容在這裡也放了一份'],
+  ['Claude', 'https://www.anthropic.com/', '和 Denis 一起查資料、畫圖、寫程式的 AI'],
 ];
 // 學者做的其他計畫，接在學者的個人網站後面
 export const ALSO = [

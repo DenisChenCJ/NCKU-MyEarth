@@ -24,7 +24,8 @@ const ym = (v) => { const [y, m] = v.split('-').map(Number); return y + ' 年 ' 
 const next = (q) => '<td class="nx">' + (q.late ? '<b>該再確認了</b>' : q.next ? ym(q.next) : '平常不用看') + '</td>';
 const from = ([text, link]) => (link ? '<a href="' + link + '" target="_blank" rel="noopener">' + text + '</a>' : text);
 
-function start([H, E, C, M]) {
+function start([H, E, C, M, L]) {
+  const by = (k) => L.by[k].join('、');
   const total = sum(Object.entries(H.people).filter(([y]) => y >= H.start).map((q) => q[1])), race = E.race.map((r) => r.v);
   const heat = (tons, k = H.best) => H.base + k * tons * total / 1000;
   const newest = (d) => { const y = Math.max(...Object.keys(d).map(Number)); return [y, d[y]]; };
@@ -32,7 +33,7 @@ function start([H, E, C, M]) {
   const ok = H.use.flatMap((e) => H.clean.map((c) => fine(e) && heat(e.kwh * c.ci / 1e6) < 1.5)).filter(Boolean).length;
   const want = new URLSearchParams(location.search).get('c'), list = E.countries;
   const old = new Set((C.kept_old || []).map((q) => (typeof q === 'string' ? q : q.name || q[0])));
-  const groups = GROUPS.map(([t, keys]) => ({ t, rows: keys.filter((k) => C.detail[k]).map((k) => ({ n: TITLE[k], y: k.startsWith('population') ? '推估到 2100' : C.detail[k].latest_year, href: OWID + k, old: old.has(k) })) }));
+  const groups = GROUPS.map(([t, keys]) => ({ t, rows: keys.filter((k) => C.detail[k]).map((k) => ({ n: TITLE[k], by: by(k), y: k.startsWith('population') ? '推估到 2100' : C.detail[k].latest_year, href: OWID + k, old: old.has(k) })) }));
 
   function view(state, set) {
     const c = list[state.k], P = H.places[c.c], [cy, tons] = newest(P.co2), out = tons * total / 1000;
@@ -64,7 +65,7 @@ function start([H, E, C, M]) {
       ways: ways.map((q) => ({ t: q.t, y: years(q.y), w: Math.max(2, q.y / max * 100) + '%', p: q.q.filter(Boolean).length > 1 ? percent(q.q).map((z, i) => z && SRC[i] + ' ' + z + '%').filter(Boolean).join('、') : '' })),
       even: years(evenly), better: n1(evenly - best),
       t1: eq(['', '照' + c.n + '自己的速度', mine < 1 ? '超過 100 年' : years(need / mine)], ['＝', '每人每年要補的電', com(need) + ' 度'], ['÷', '最近五年，每人每年平均增加的風力和太陽能電', n1(mine) + ' 度']),
-      groups, when: C.checked_at_taipei, rows: com(C.rows),
+      groups, byEnergy: by('energy:'), byCo2: by('co2:'), when: C.checked_at_taipei, rows: com(C.rows),
       numbers: M.numbers.map((q) => '<tr><td>' + q.n + '</td><td>' + q.use + '</td><td>' + q.src.map(from).join('；') + (q.tip ? '。' + q.tip : '') + '</td>' + next(q) + '</tr>').join(''),
       words: M.words.map((q) => '<tr><td>' + q.n + '</td><td>' + q.when + '</td>' + next(q) + '</tr>').join(''), seen: day([...M.numbers, ...M.words].map((q) => q.checked).sort()[0]),
       goalNote: '「' + c.n + '」的 17 項',
@@ -74,4 +75,4 @@ function start([H, E, C, M]) {
   help('sources');
 }
 
-Promise.all(['home', 'energy', 'check', 'manual'].map((n) => load('data/' + n + '.json'))).then(start).catch(fail);
+Promise.all(['home', 'energy', 'check', 'manual', 'licences'].map((n) => load('data/' + n + '.json'))).then(start).catch(fail);
